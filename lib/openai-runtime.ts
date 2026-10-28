@@ -10,10 +10,10 @@ type OpenAITextResponse = {
   output_text?: string;
 };
 
-const DEFAULT_OPENAI_MODEL = "gpt-5.5-2026-04-23";
-const DEFAULT_OPENAI_FALLBACK_MODEL = "gpt-5.5";
+const DEFAULT_OPENAI_MODEL = "gpt-4o-mini";
+const DEFAULT_OPENAI_FALLBACK_MODEL = "gpt-4o";
 const OPENAI_MIN_OUTPUT_TOKENS = 16;
-const BUILT_IN_FALLBACK_MODELS = ["gpt-5.5", "gpt-5", "gpt-4.1", "gpt-4o-mini"];
+const BUILT_IN_FALLBACK_MODELS = ["gpt-4o-mini", "gpt-4o", "gpt-4-turbo"];
 
 export function getOpenAIModel() {
   return (process.env.OPENAI_CHAT_MODEL || process.env.OPENAI_MODEL || DEFAULT_OPENAI_MODEL).trim();

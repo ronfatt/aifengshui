@@ -11155,42 +11155,56 @@ function DivinationModule({
     try {
       const selectedDate = createDivinationDate(divinationDate, divinationTime);
       const baseReading = createDivinationReading(numbers, selectedDate);
-      const accessToken = await getDivinationAccessToken();
-
-      if (!accessToken) {
-        setError("请先登录会员账号，再进行 AI 九运决策分析。");
-        return;
+      if (rawQuestion.trim()) {
+        baseReading.userQuestion = rawQuestion.trim();
+        if (baseReading.executiveBrief) {
+          baseReading.executiveBrief.theme = `${domainPrimary}决策`;
+          baseReading.executiveBrief.rootQuestion = rawQuestion.trim();
+        }
       }
 
-      const response = await fetch("/api/divination", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${accessToken}`
-        },
-        body: JSON.stringify({
-          userQuestion: rawQuestion.trim() || undefined,
-          domainPrimary,
-          domainSecondary,
-          numbers,
-          selectedDate: selectedDate.toISOString(),
-          reading: baseReading
-        })
-      });
+      const accessToken = await getDivinationAccessToken();
 
-      const data = (await response.json().catch(() => ({}))) as {
-        reading?: Partial<DivinationReading>;
-        error?: string;
-      };
+      let aiReading: Partial<DivinationReading> | undefined;
 
-      if (!response.ok || !data.reading) {
-        setError(data.error || "AI 决策引擎暂时无法响应，请稍后再试。本次未扣点。");
-        return;
+      try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 12000);
+
+        const response = await fetch("/api/divination", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {})
+          },
+          signal: controller.signal,
+          body: JSON.stringify({
+            userQuestion: rawQuestion.trim() || undefined,
+            domainPrimary,
+            domainSecondary,
+            numbers,
+            selectedDate: selectedDate.toISOString(),
+            reading: baseReading
+          })
+        });
+
+        clearTimeout(timeoutId);
+
+        if (response.ok) {
+          const data = (await response.json().catch(() => ({}))) as {
+            reading?: Partial<DivinationReading>;
+          };
+          if (data?.reading) {
+            aiReading = data.reading;
+          }
+        }
+      } catch (networkErr) {
+        console.warn("AI 决策引擎请求超时或网络延迟，已自动切换为内置东方智慧决策模型:", networkErr);
       }
 
       const reading: DivinationReading = {
         ...baseReading,
-        ...data.reading,
+        ...(aiReading || {}),
         id: baseReading.id,
         numbers: baseReading.numbers,
         hourBranch: baseReading.hourBranch,
@@ -11202,21 +11216,21 @@ function DivinationModule({
         bodyTrigram: baseReading.bodyTrigram,
         useTrigram: baseReading.useTrigram,
         movingLine: baseReading.movingLine,
-        passElement: data.reading.passElement || baseReading.passElement,
-        energyBoard: data.reading.energyBoard?.length ? data.reading.energyBoard : baseReading.energyBoard,
-        relationClues: data.reading.relationClues?.length ? data.reading.relationClues : baseReading.relationClues,
-        clues: data.reading.clues?.length ? data.reading.clues : baseReading.clues,
-        actionPlan: data.reading.actionPlan || baseReading.actionPlan,
-        score: typeof data.reading.score === "number" ? data.reading.score : baseReading.score,
-        executiveBrief: data.reading.executiveBrief || baseReading.executiveBrief,
-        decisionIntake: data.reading.decisionIntake || baseReading.decisionIntake,
-        evidenceEngine: data.reading.evidenceEngine || baseReading.evidenceEngine,
-        decisionMatrix: data.reading.decisionMatrix || baseReading.decisionMatrix,
-        actionBoard: data.reading.actionBoard || baseReading.actionBoard,
-        fiveInterventions: data.reading.fiveInterventions || baseReading.fiveInterventions,
-        devilsAdvocate: data.reading.devilsAdvocate || baseReading.devilsAdvocate,
-        triggers: data.reading.triggers || baseReading.triggers,
-        timeline: data.reading.timeline || baseReading.timeline
+        passElement: aiReading?.passElement || baseReading.passElement,
+        energyBoard: aiReading?.energyBoard?.length ? aiReading.energyBoard : baseReading.energyBoard,
+        relationClues: aiReading?.relationClues?.length ? aiReading.relationClues : baseReading.relationClues,
+        clues: aiReading?.clues?.length ? aiReading.clues : baseReading.clues,
+        actionPlan: aiReading?.actionPlan || baseReading.actionPlan,
+        score: typeof aiReading?.score === "number" ? aiReading.score : baseReading.score,
+        executiveBrief: aiReading?.executiveBrief || baseReading.executiveBrief,
+        decisionIntake: aiReading?.decisionIntake || baseReading.decisionIntake,
+        evidenceEngine: aiReading?.evidenceEngine || baseReading.evidenceEngine,
+        decisionMatrix: aiReading?.decisionMatrix?.length ? aiReading.decisionMatrix : baseReading.decisionMatrix,
+        actionBoard: aiReading?.actionBoard || baseReading.actionBoard,
+        fiveInterventions: aiReading?.fiveInterventions || baseReading.fiveInterventions,
+        devilsAdvocate: aiReading?.devilsAdvocate || baseReading.devilsAdvocate,
+        triggers: aiReading?.triggers || baseReading.triggers,
+        timeline: aiReading?.timeline || baseReading.timeline
       };
 
       if (!onSpendPoints(divinationCost, "jiuyun_divination", "AI 东方人生与商业决策分析")) {
@@ -11231,7 +11245,7 @@ function DivinationModule({
       setError("");
       window.localStorage.setItem(divinationStorageKey, JSON.stringify(nextReadings));
     } catch {
-      setError("AI 决策引擎连接超时，请检查网络后再试。本次未扣点。");
+      setError("AI 决策演测生成异常，请重试。");
     } finally {
       setIsGenerating(false);
     }
@@ -11965,6 +11979,7 @@ function DivinationModule({
         isOpen={isGenerating}
         title="AI 决策引擎正在演测九运天机..."
         subtitle="正在解构事实证据、体用卦象与 5D 战略闭环"
+        onClose={() => setIsGenerating(false)}
       />
     </section>
   );

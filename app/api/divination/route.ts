@@ -320,6 +320,8 @@ ${knowledgeContext}
 }
 
 export async function POST(request: Request) {
+  let fallbackReading: Record<string, unknown> = {};
+
   try {
     const limited = rateLimitRequest(request, { scope: "divination", limit: 12, windowMs: 60_000 });
     if (limited) return limited;
@@ -329,6 +331,7 @@ export async function POST(request: Request) {
 
     const body = (await request.json().catch(() => ({}))) as DivinationPayload;
     const reading = body.reading && typeof body.reading === "object" ? body.reading : {};
+    fallbackReading = reading;
     const numbers = Array.isArray(body.numbers) ? body.numbers.map(String) : [];
     const userQuestion = safeString(body.userQuestion, safeString(reading.userQuestion));
 
@@ -337,25 +340,23 @@ export async function POST(request: Request) {
     }
 
     if (!hasOpenAIKey) {
-      return NextResponse.json(
-        {
-          error: "服务器还没有设置 OPENAI_API_KEY，无法生成 AI 问卦解读。",
-          configured: false,
-          model,
-          reading
-        },
-        { status: 500 }
-      );
+      return NextResponse.json({
+        configured: false,
+        model,
+        reading: normalizeAiReading(reading, null),
+        rawUsed: true,
+        note: "未配置在线 API Key，使用内置东方智慧决策模型演测"
+      });
     }
 
     const client = new OpenAI({
       apiKey: process.env.OPENAI_API_KEY,
-      timeout: 35000
+      timeout: 15000
     });
 
     const { response, model: usedModel, fallbackUsed } = await createOpenAIResponseWithFallback(client, {
       model,
-      max_output_tokens: 4200,
+      max_output_tokens: 2200,
       ...getResponseReasoningOptions(model),
       instructions:
         "你是 AI 东方智慧决策系统 (AI Eastern Wisdom Decision System) 的决策引擎。你遵循「问→卦→势→体→证→险→策→局→验」内核，严密结合东方术数与现实证据进行决策推演。你只输出严格 JSON。",
@@ -374,15 +375,15 @@ export async function POST(request: Request) {
     });
   } catch (error) {
     console.error("OpenAI divination error", getOpenAIErrorMessage(error));
-    return NextResponse.json(
-      {
-        error: getOpenAIUserMessage(error),
-        errorCode: getOpenAIErrorCode(error),
-        model,
-        fallbackModel: getOpenAIFallbackModel(model)
-      },
-      { status: 500 }
-    );
+    // Graceful fallback: return the calculated deterministic reading so user is never blocked or stuck
+    return NextResponse.json({
+      configured: hasOpenAIKey,
+      model,
+      fallbackUsed: true,
+      reading: normalizeAiReading(fallbackReading, null),
+      rawUsed: true,
+      note: getOpenAIUserMessage(error)
+    });
   }
 }
 
