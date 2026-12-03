@@ -32,7 +32,8 @@ import { SigilModule } from "@/components/dashboard/sigil-module";
 import { DestinyProfileModule } from "@/components/dashboard/destiny-profile-module";
 import { InviteFriendsModule, PartnerCommandCenter } from "@/components/dashboard/partner-modules";
 import { MembershipPlanPanel, WalletAndReports } from "@/components/dashboard/wallet-and-reports";
-import { confirmCreditSpend, type ReportDemandPreset } from "@/components/dashboard/report-helpers";
+import { CreditConfirmProvider } from "@/components/dashboard/credit-confirm-sheet";
+import type { ReportDemandPreset } from "@/components/dashboard/report-helpers";
 
 type WalletSubView = "wallet" | "membership" | "profile" | "invite" | "team" | "partner";
 
@@ -187,10 +188,6 @@ export default function DashboardPage() {
       return false;
     }
 
-    if (source !== "ai_chat" && !confirmCreditSpend(amount, description, pointBalance)) {
-      return false;
-    }
-
     setPointBalance((current) => current - amount);
     syncCreditDelta(-amount, source, description);
     return true;
@@ -327,7 +324,8 @@ export default function DashboardPage() {
 
   return (
     <AppShell>
-      <main className="premium-dashboard-bg min-h-screen px-3 pb-24 pt-3 sm:px-5 sm:pb-10 sm:pt-6">
+      <CreditConfirmProvider>
+        <main className="premium-dashboard-bg min-h-screen px-3 pb-24 pt-0 sm:px-5 sm:pb-10 sm:pt-6">
         <div className="mx-auto max-w-6xl">
           {/* 1. 精简顶部状态栏 */}
           <DashboardTopBar
@@ -382,6 +380,7 @@ export default function DashboardPage() {
               <TodayFortune
                 currentTier={currentTier}
                 memberProfile={memberProfile}
+                points={pointBalance}
                 onSpendPoints={spendPoints}
               />
             ) : null}
@@ -481,6 +480,7 @@ export default function DashboardPage() {
 
       {/* 5. 手机端 WebApp 底部 5-Tab 固定导航 */}
       <MobileBottomNav activeModule={activeModule} onSelectTab={handleSelectTab} />
+      </CreditConfirmProvider>
     </AppShell>
   );
 }

@@ -21,7 +21,7 @@ export function DashboardTopBar({
   const dailyScore = buildDailyFortuneMatrix(memberProfile, planName).overall;
 
   return (
-    <header className="rounded-2xl border border-white/10 bg-[#0D1012]/90 px-3.5 py-3 backdrop-blur-xl shadow-[0_12px_32px_rgba(0,0,0,0.45)] sm:px-5 sm:py-3.5">
+    <header className="sticky top-0 z-30 -mx-3 border-b border-white/10 bg-[#050607]/90 px-3 py-2.5 backdrop-blur-xl sm:static sm:mx-0 sm:rounded-2xl sm:border sm:bg-[#0D1012]/90 sm:px-5 sm:py-3.5 sm:shadow-[0_12px_32px_rgba(0,0,0,0.45)]">
       <div className="flex items-center justify-between gap-2.5">
         {/* Left: Avatar + Name + Tier */}
         <button

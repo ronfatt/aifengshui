@@ -292,17 +292,17 @@ export function EmptyStateCard({
   onAction?: () => void;
 }) {
   return (
-    <div className="rounded-2xl border border-dashed border-[#C79A54]/45 bg-gradient-to-br from-white to-[#F5FAFA] p-5 text-center shadow-[0_14px_34px_rgba(6,63,74,0.06)]">
-      <span className="mx-auto grid size-12 place-items-center rounded-2xl bg-[#DDEFF2] text-[#063F4A] text-[#0F172A] font-bold">
+    <div className="rounded-2xl border border-dashed border-[#C79A54]/40 bg-[#13171A]/85 p-5 text-center shadow-[0_14px_34px_rgba(0,0,0,0.35)]">
+      <span className="mx-auto grid size-12 place-items-center rounded-2xl bg-[#C79A54]/15 text-[#E8D4A8]">
         <Icon className="size-5" />
       </span>
-      <h3 className="mt-4 font-semibold text-[#063F4A] text-[#0F172A] font-bold">{title}</h3>
-      <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-[#334155] font-medium">{desc}</p>
+      <h3 className="mt-4 font-semibold text-white">{title}</h3>
+      <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-white/65">{desc}</p>
       {action && onAction ? (
         <button
           type="button"
           onClick={onAction}
-          className="mt-4 inline-flex items-center gap-1 rounded-full bg-[#063F4A] px-4 py-2 text-sm font-semibold text-white"
+          className="mt-4 inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#E8D4A8] to-[#C79A54] px-4 py-2 text-sm font-bold text-[#050607]"
         >
           {action} <ChevronRight className="size-4" />
         </button>

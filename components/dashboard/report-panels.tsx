@@ -67,11 +67,11 @@ export function HexagramLines({ lines }: { lines: number[] }) {
       {lines.map((solid, index) => (
         <div key={`${solid}-${index}`} className="flex justify-center gap-3">
           {solid ? (
-            <span className="h-2 w-36 rounded bg-[#102F38] text-[#0F172A] font-bold" />
+            <span className="h-2 w-36 rounded bg-[#102F38] text-white font-bold" />
           ) : (
             <>
-              <span className="h-2 w-16 rounded bg-[#102F38] text-[#0F172A] font-bold" />
-              <span className="h-2 w-16 rounded bg-[#102F38] text-[#0F172A] font-bold" />
+              <span className="h-2 w-16 rounded bg-[#102F38] text-white font-bold" />
+              <span className="h-2 w-16 rounded bg-[#102F38] text-white font-bold" />
             </>
           )}
         </div>
@@ -128,13 +128,13 @@ export function BaziReportPanel({ report, memberProfile }: { report: SavedReport
       <section className="overflow-hidden rounded-[1.75rem] border border-[#C79A54]/28 bg-[#0B1020] p-4 text-white shadow-[0_28px_80px_rgba(6,63,74,0.24)] sm:p-6">
         <div className="mb-6 text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.34em] text-[#C79A54]">Bazi Destiny Console</p>
-          <h3 className="mt-2 text-3xl font-semibold tracking-wide text-[#F7E7A6] sm:text-4xl text-[#0F172A] font-bold">八字论命系统</h3>
+          <h3 className="mt-2 text-3xl font-semibold tracking-wide text-[#F7E7A6] sm:text-4xl text-white font-bold">八字论命系统</h3>
           <p className="mt-2 text-xs tracking-[0.28em] text-white/70 font-medium">天干地支 · 五行能量 · 大运流程 · AI 命盘推演</p>
         </div>
 
         <div className="grid gap-5 xl:grid-cols-[0.72fr_1.28fr]">
           <aside className="grid gap-4">
-            <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+            <div className="rounded-2xl border border-white/10 bg-[#0D1012]/90/[0.04] p-4">
               <div className="flex items-center gap-3">
                 <span className="grid size-9 place-items-center rounded-xl bg-gradient-to-br from-[#F7E7A6] to-[#C79A54] text-sm font-bold text-[#0B1020]">壹</span>
                 <div>
@@ -157,7 +157,7 @@ export function BaziReportPanel({ report, memberProfile }: { report: SavedReport
               </div>
             </div>
 
-            <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+            <div className="rounded-2xl border border-white/10 bg-[#0D1012]/90/[0.04] p-4">
               <div className="flex items-center gap-3">
                 <span className="grid size-9 place-items-center rounded-xl bg-gradient-to-br from-[#F7E7A6] to-[#C79A54] text-sm font-bold text-[#0B1020]">肆</span>
                 <div>
@@ -173,7 +173,7 @@ export function BaziReportPanel({ report, memberProfile }: { report: SavedReport
             </div>
           </aside>
 
-          <main className="rounded-2xl border border-white/10 bg-white/[0.045] p-4 sm:p-5">
+          <main className="rounded-2xl border border-white/10 bg-[#0D1012]/90/[0.045] p-4 sm:p-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="flex items-center gap-3">
                 <span className="grid size-9 place-items-center rounded-xl bg-gradient-to-br from-[#F7E7A6] to-[#C79A54] text-sm font-bold text-[#0B1020]">命</span>
@@ -191,8 +191,8 @@ export function BaziReportPanel({ report, memberProfile }: { report: SavedReport
                   <p className="text-sm font-semibold text-[#C79A54]">{pillar.label}</p>
                   <div className="mt-3 rounded-lg border border-white/8 bg-black/20 px-3 py-4">
                     <p className="text-xs text-white/70 font-medium">{pillar.tenGods.split(" ")[0] || "十神"}</p>
-                    <p className="mt-1 text-5xl font-semibold text-[#F7E7A6] text-[#0F172A] font-bold">{pillar.stem}</p>
-                    <p className="mt-1 text-5xl font-semibold text-[#9ED8DF] text-[#0F172A] font-bold">{pillar.branch}</p>
+                    <p className="mt-1 text-5xl font-semibold text-[#F7E7A6] text-white font-bold">{pillar.stem}</p>
+                    <p className="mt-1 text-5xl font-semibold text-[#9ED8DF] text-white font-bold">{pillar.branch}</p>
                   </div>
                   <p className="mt-3 text-xs leading-5 text-white/70 font-medium">{pillar.hiddenStems} · {pillar.naYin}</p>
                 </div>
@@ -208,8 +208,8 @@ export function BaziReportPanel({ report, memberProfile }: { report: SavedReport
                     return (
                       <div key={`console-${item.element}`} className="grid grid-cols-[32px_1fr_38px] items-center gap-3 text-xs">
                         <span className="font-semibold text-white/72">{item.element}</span>
-                        <span className="h-3 rounded-full bg-black/40 text-[#0F172A] font-bold">
-                          <span className="block h-full rounded-full text-[#0F172A] font-bold" style={{ width: `${Math.max(item.value, 5)}%`, backgroundColor: palette[index % palette.length] }} />
+                        <span className="h-3 rounded-full bg-black/40 text-white font-bold">
+                          <span className="block h-full rounded-full text-white font-bold" style={{ width: `${Math.max(item.value, 5)}%`, backgroundColor: palette[index % palette.length] }} />
                         </span>
                         <span className="text-right text-white/70 font-medium">{item.value}%</span>
                       </div>
@@ -225,7 +225,7 @@ export function BaziReportPanel({ report, memberProfile }: { report: SavedReport
                     <div key={`console-luck-${row.join("-")}`} className={`min-w-[118px] rounded-lg border px-3 py-3 text-center lg:min-w-0 ${index === 4 ? "border-[#C79A54] bg-[#C79A54]/12" : "border-white/10 bg-black/20"}`}>
                       <p className="text-[11px] text-white/70 font-medium">{row[0]}</p>
                       <p className="mt-2 text-lg font-semibold text-white">{row[2]}{row[3]}</p>
-                      <p className="mt-1 text-[10px] text-[#C79A54] text-[#0F172A] font-bold">{row[1]}</p>
+                      <p className="mt-1 text-[10px] text-[#C79A54] text-white font-bold">{row[1]}</p>
                     </div>
                   ))}
                 </div>
@@ -239,15 +239,15 @@ export function BaziReportPanel({ report, memberProfile }: { report: SavedReport
         <section className="rounded border border-[#C79A54]/40 bg-white/85 p-4">
           <div className="flex items-center justify-between gap-3">
             <h4 className="rounded bg-[#7A1F16] px-4 py-2 font-semibold text-white">一、八字排盘</h4>
-            <span className="text-sm font-semibold text-[#063F4A]">日主：{dayMaster}</span>
+            <span className="text-sm font-semibold text-[#E8D4A8]">日主：{dayMaster}</span>
           </div>
           <div className="mt-4 grid gap-3 text-center sm:grid-cols-2 xl:grid-cols-4">
             {pillars.map((pillar) => (
-              <div key={pillar.label} className="overflow-hidden rounded border border-[#C79A54]/35 bg-white">
-                <p className="bg-[#F5FAFA] py-2 text-sm font-semibold">{pillar.label}</p>
-                <p className="py-3 text-5xl font-semibold text-[#C79A54] text-[#0F172A] font-bold">{pillar.stem}</p>
-                <p className="py-3 text-5xl font-semibold text-[#7A1F16] text-[#0F172A] font-bold">{pillar.branch}</p>
-                <div className="border-t border-[#C79A54]/25 px-2 py-3 text-xs leading-5 text-[#1E293B] font-semibold">
+              <div key={pillar.label} className="overflow-hidden rounded border border-[#C79A54]/35 bg-[#0D1012]/90">
+                <p className="bg-[#13171A] py-2 text-sm font-semibold">{pillar.label}</p>
+                <p className="py-3 text-5xl font-semibold text-[#C79A54] text-white font-bold">{pillar.stem}</p>
+                <p className="py-3 text-5xl font-semibold text-[#E8D4A8] text-white font-bold">{pillar.branch}</p>
+                <div className="border-t border-[#C79A54]/25 px-2 py-3 text-xs leading-5 text-white/90 font-semibold">
                   <p>藏干：{pillar.hiddenStems}</p>
                   <p>十神：{pillar.tenGods}</p>
                   <p>纳音：{pillar.naYin}</p>
@@ -256,10 +256,10 @@ export function BaziReportPanel({ report, memberProfile }: { report: SavedReport
               </div>
             ))}
           </div>
-          <p className="mt-3 text-center text-sm leading-6 text-[#334155] font-medium">
+          <p className="mt-3 text-center text-sm leading-6 text-white/75 font-medium">
             分析对象：{displayName} · 公历 {displayBirthDate} {displayBirthTime} · 出生地：{displayBirthLocation}
           </p>
-          <p className="mt-2 rounded bg-[#fff4d6] p-3 text-xs leading-5 text-[#334155] font-medium">
+          <p className="mt-2 rounded bg-[#fff4d6] p-3 text-xs leading-5 text-white/75 font-medium">
             当前四柱由系统按公历日期、节气切换与出生时辰自动推算。{analysis?.verification?.note || "若出生地涉及真太阳时或节气交界日，建议以专业万年历复核。"}
           </p>
         </section>
@@ -269,32 +269,32 @@ export function BaziReportPanel({ report, memberProfile }: { report: SavedReport
           <div className="mt-4 grid gap-4 md:grid-cols-[180px_1fr]">
             <div className="grid place-items-center">
               <div className="grid size-40 place-items-center rounded-full shadow-inner" style={pieStyle}>
-                <div className="grid size-24 place-items-center rounded-full bg-[#fffaf0] text-center">
-                  <p className="text-3xl font-semibold text-[#063F4A] text-[#0F172A] font-bold">82</p>
-                  <p className="text-[10px] uppercase tracking-[0.18em] text-[#64748B] font-medium text-[#0F172A] font-bold">Score</p>
+                <div className="grid size-24 place-items-center rounded-full bg-[#13171A] text-center">
+                  <p className="text-3xl font-semibold text-[#E8D4A8] text-white font-bold">82</p>
+                  <p className="text-[10px] uppercase tracking-[0.18em] text-white/60 font-medium text-white font-bold">Score</p>
                 </div>
               </div>
             </div>
             <div className="grid gap-2">
               {elements.map((item) => (
                 <div key={item.element} className="grid grid-cols-[36px_1fr_42px] items-center gap-3 text-sm">
-                  <span className="font-semibold text-[#0F172A] font-bold">{item.element}</span>
-                  <span className="h-3 rounded-full bg-[#DDEFF2] text-[#0F172A] font-bold">
-                    <span className="block h-full rounded-full bg-[#C79A54] text-[#0F172A] font-bold" style={{ width: `${Math.max(item.value, 4)}%` }} />
+                  <span className="font-semibold text-white font-bold">{item.element}</span>
+                  <span className="h-3 rounded-full bg-[#C79A54]/15 text-white font-bold">
+                    <span className="block h-full rounded-full bg-[#C79A54] text-white font-bold" style={{ width: `${Math.max(item.value, 4)}%` }} />
                   </span>
-                  <span className="text-right text-[#334155] font-medium">{item.value}%</span>
+                  <span className="text-right text-white/75 font-medium">{item.value}%</span>
                 </div>
               ))}
             </div>
           </div>
           <div className="mt-4 grid gap-3 md:grid-cols-2">
-            <div className="rounded border border-[#C79A54]/25 bg-[#F5FAFA] p-3">
-              <p className="text-sm font-semibold text-[#063F4A]">喜用神</p>
-              <p className="mt-1 text-sm leading-6 text-[#1E293B] font-semibold">{usefulGods} 为主要调候方向，用来补节奏、开资源、化压力。</p>
+            <div className="rounded border border-[#C79A54]/25 bg-[#13171A] p-3">
+              <p className="text-sm font-semibold text-[#E8D4A8]">喜用神</p>
+              <p className="mt-1 text-sm leading-6 text-white/90 font-semibold">{usefulGods} 为主要调候方向，用来补节奏、开资源、化压力。</p>
             </div>
-            <div className="rounded border border-[#C79A54]/25 bg-[#F5FAFA] p-3">
-              <p className="text-sm font-semibold text-[#063F4A]">忌神提醒</p>
-              <p className="mt-1 text-sm leading-6 text-[#1E293B] font-semibold">{avoidGods} 过旺时容易消耗承载力，重大决定需先做风险复盘。</p>
+            <div className="rounded border border-[#C79A54]/25 bg-[#13171A] p-3">
+              <p className="text-sm font-semibold text-[#E8D4A8]">忌神提醒</p>
+              <p className="mt-1 text-sm leading-6 text-white/90 font-semibold">{avoidGods} 过旺时容易消耗承载力，重大决定需先做风险复盘。</p>
             </div>
           </div>
         </section>
@@ -308,8 +308,8 @@ export function BaziReportPanel({ report, memberProfile }: { report: SavedReport
           ["六、落地提醒", "适合把命理结果转为行动清单：现金流表、合约边界、复盘制度、健康节律。命理只作文化参考，不构成专业建议。"]
         ].map(([title, content]) => (
           <article key={title} className="rounded border border-[#C79A54]/35 bg-white/85 p-4">
-            <h4 className="font-semibold text-[#7A1F16] text-[#0F172A] font-bold">{title}</h4>
-            <p className="mt-3 text-sm leading-6 text-[#1E293B] font-semibold">{content}</p>
+            <h4 className="font-semibold text-[#E8D4A8] text-white font-bold">{title}</h4>
+            <p className="mt-3 text-sm leading-6 text-white/90 font-semibold">{content}</p>
           </article>
         ))}
       </section>
@@ -318,12 +318,12 @@ export function BaziReportPanel({ report, memberProfile }: { report: SavedReport
         <h4 className="rounded bg-[#7A1F16] px-4 py-2 font-semibold text-white">七、十年大运表</h4>
         <div className="mt-4 overflow-x-auto rounded border border-[#C79A54]/25">
           <table className="w-full min-w-[860px] text-left text-sm">
-            <thead className="bg-[#F5FAFA] text-[#063F4A]">
+            <thead className="bg-[#13171A] text-[#E8D4A8]">
               <tr>{["年龄", "年份", "天干", "地支", "十神", "运势简评"].map((head) => <th key={head} className="px-3 py-2">{head}</th>)}</tr>
             </thead>
             <tbody className="divide-y divide-[#C79A54]/15">
               {luckRows.map((row) => (
-                <tr key={row.join("-")}>{row.map((cell, index) => <td key={`${cell}-${index}`} className="px-3 py-2 text-[#1E293B] font-semibold">{cell}</td>)}</tr>
+                <tr key={row.join("-")}>{row.map((cell, index) => <td key={`${cell}-${index}`} className="px-3 py-2 text-white/90 font-semibold">{cell}</td>)}</tr>
               ))}
             </tbody>
           </table>
@@ -334,19 +334,19 @@ export function BaziReportPanel({ report, memberProfile }: { report: SavedReport
         <h4 className="rounded bg-[#7A1F16] px-4 py-2 font-semibold text-white">八、未来十年流年运势</h4>
         <div className="mt-4 overflow-x-auto rounded border border-[#C79A54]/25">
           <table className="w-full min-w-[980px] text-left text-sm">
-            <thead className="bg-[#F5FAFA] text-[#063F4A]">
+            <thead className="bg-[#13171A] text-[#E8D4A8]">
               <tr>{["年份", "干支", "主题", "事业", "财运", "感情", "提醒"].map((head) => <th key={head} className="px-3 py-2">{head}</th>)}</tr>
             </thead>
             <tbody className="divide-y divide-[#C79A54]/15">
               {annualRows.map((row) => (
                 <tr key={row.year}>
                   <td className="px-3 py-2 font-semibold">{row.year}</td>
-                  <td className="px-3 py-2 text-[#7A1F16]">{row.stemBranch}</td>
+                  <td className="px-3 py-2 text-[#E8D4A8]">{row.stemBranch}</td>
                   <td className="px-3 py-2">{row.theme}</td>
-                  <td className="px-3 py-2 text-[#1E293B] font-semibold">{row.career}</td>
-                  <td className="px-3 py-2 text-[#1E293B] font-semibold">{row.wealth}</td>
-                  <td className="px-3 py-2 text-[#1E293B] font-semibold">{row.relationship}</td>
-                  <td className="px-3 py-2 text-[#1E293B] font-semibold">{row.reminder}</td>
+                  <td className="px-3 py-2 text-white/90 font-semibold">{row.career}</td>
+                  <td className="px-3 py-2 text-white/90 font-semibold">{row.wealth}</td>
+                  <td className="px-3 py-2 text-white/90 font-semibold">{row.relationship}</td>
+                  <td className="px-3 py-2 text-white/90 font-semibold">{row.reminder}</td>
                 </tr>
               ))}
             </tbody>
@@ -359,9 +359,9 @@ export function BaziReportPanel({ report, memberProfile }: { report: SavedReport
           <h4 className="rounded bg-[#7A1F16] px-4 py-2 font-semibold text-white">九、综合评分</h4>
           <div className="mt-4 grid grid-cols-2 gap-3">
             {scoreRows.map(([label, score]) => (
-              <div key={label} className="rounded border border-[#C79A54]/20 bg-[#F5FAFA] p-3 text-center">
-                <p className="text-3xl font-semibold text-[#063F4A] text-[#0F172A] font-bold">{score}</p>
-                <p className="mt-1 text-xs text-[#334155] font-medium">{label}</p>
+              <div key={label} className="rounded border border-[#C79A54]/20 bg-[#13171A] p-3 text-center">
+                <p className="text-3xl font-semibold text-[#E8D4A8] text-white font-bold">{score}</p>
+                <p className="mt-1 text-xs text-white/75 font-medium">{label}</p>
               </div>
             ))}
           </div>
@@ -375,13 +375,13 @@ export function BaziReportPanel({ report, memberProfile }: { report: SavedReport
               ["适合行业", "顾问咨询、教育培训、地产空间、系统服务、管理与品牌运营。"],
               ["提升建议", "建立现金流表、合作边界、复盘制度；先稳住结构，再扩大规模。"]
             ].map(([label, content]) => (
-              <div key={label} className="rounded border border-[#C79A54]/20 bg-[#F5FAFA] p-3">
-                <p className="font-semibold text-[#063F4A] text-[#0F172A] font-bold">{label}</p>
-                <p className="mt-1 text-sm leading-6 text-[#1E293B] font-semibold">{content}</p>
+              <div key={label} className="rounded border border-[#C79A54]/20 bg-[#13171A] p-3">
+                <p className="font-semibold text-[#E8D4A8] text-white font-bold">{label}</p>
+                <p className="mt-1 text-sm leading-6 text-white/90 font-semibold">{content}</p>
               </div>
             ))}
           </div>
-          <p className="mt-4 rounded bg-[#fff4d6] p-3 text-xs leading-5 text-[#1E293B] font-semibold">{baziDisclaimer}</p>
+          <p className="mt-4 rounded bg-[#fff4d6] p-3 text-xs leading-5 text-white/90 font-semibold">{baziDisclaimer}</p>
         </div>
       </section>
     </div>
@@ -412,12 +412,12 @@ export function NumerologyReportPanel({ report }: { report: SavedReport }) {
       <section className="overflow-hidden rounded border border-[#C79A54]/40 bg-[#102F38] text-white">
         <div className="grid gap-5 p-5 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
-            <h4 className="rounded bg-[#C79A54] px-4 py-2 font-semibold text-[#102F38] text-[#0F172A] font-bold">一、核心数字计算</h4>
+            <h4 className="rounded bg-[#C79A54] px-4 py-2 font-semibold text-[#102F38] text-white font-bold">一、核心数字计算</h4>
             <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3">
               {coreNumbers.map(([label, value, hint]) => (
                 <div key={label} className="rounded border border-white/15 bg-white/8 p-3">
                   <p className="text-xs text-white/85 font-medium">{label}</p>
-                  <p className="mt-1 text-4xl font-semibold text-[#E8D4A8] text-[#0F172A] font-bold">{value}</p>
+                  <p className="mt-1 text-4xl font-semibold text-[#E8D4A8] text-white font-bold">{value}</p>
                   <p className="mt-1 text-xs text-white/60">{hint}</p>
                 </div>
               ))}
@@ -428,7 +428,7 @@ export function NumerologyReportPanel({ report }: { report: SavedReport }) {
             <div className="mt-5 grid grid-cols-3 gap-2">
               {energyRows.map((row) => (
                 <div key={row.number} className="grid aspect-square place-items-center rounded border border-white/15 bg-[#0A0A0A]/25 text-center">
-                  <span className="text-3xl font-semibold text-[#C79A54] text-[#0F172A] font-bold">{row.number}</span>
+                  <span className="text-3xl font-semibold text-[#C79A54] text-white font-bold">{row.number}</span>
                   <span className="text-xs text-white/85 font-medium">{row.count} 次</span>
                 </div>
               ))}
@@ -446,13 +446,13 @@ export function NumerologyReportPanel({ report }: { report: SavedReport }) {
           {coreNumbers.slice(0, 6).map(([label, value]) => {
             const meaning = getNumerologyMeaning(value);
             return (
-              <article key={label} className="rounded border border-[#C79A54]/25 bg-[#F5FAFA] p-4">
+              <article key={label} className="rounded border border-[#C79A54]/25 bg-[#13171A] p-4">
                 <div className="flex items-center justify-between gap-3">
-                  <p className="font-semibold text-[#102F38] text-[#0F172A] font-bold">{label}</p>
+                  <p className="font-semibold text-[#102F38] text-white font-bold">{label}</p>
                   <span className="grid size-10 place-items-center rounded-full bg-[#C79A54] font-semibold text-white">{value}</span>
                 </div>
-                <p className="mt-3 font-semibold text-[#3B1B66] text-[#0F172A] font-bold">{meaning.title}</p>
-                <p className="mt-2 text-sm leading-6 text-[#1E293B] font-semibold">优势：{meaning.strength}。挑战：{meaning.weakness}。课题：{meaning.lesson}。</p>
+                <p className="mt-3 font-semibold text-[#3B1B66] text-white font-bold">{meaning.title}</p>
+                <p className="mt-2 text-sm leading-6 text-white/90 font-semibold">优势：{meaning.strength}。挑战：{meaning.weakness}。课题：{meaning.lesson}。</p>
               </article>
             );
           })}
@@ -463,13 +463,13 @@ export function NumerologyReportPanel({ report }: { report: SavedReport }) {
         <h4 className="rounded bg-[#102F38] px-4 py-2 font-semibold text-white">三、1-9 数字能量分布</h4>
         <div className="mt-4 grid gap-3">
           {energyRows.map((row) => (
-            <div key={row.number} className="grid gap-3 rounded border border-[#C79A54]/20 bg-[#F5FAFA] p-3 md:grid-cols-[60px_1fr_90px] md:items-center">
-              <p className="text-2xl font-semibold text-[#3B1B66] text-[#0F172A] font-bold">{row.number}</p>
+            <div key={row.number} className="grid gap-3 rounded border border-[#C79A54]/20 bg-[#13171A] p-3 md:grid-cols-[60px_1fr_90px] md:items-center">
+              <p className="text-2xl font-semibold text-[#3B1B66] text-white font-bold">{row.number}</p>
               <div>
-                <div className="h-3 overflow-hidden rounded-full bg-white">
+                <div className="h-3 overflow-hidden rounded-full bg-[#0D1012]/90">
                   <div className="h-full rounded-full bg-gradient-to-r from-[#3B1B66] via-[#1495A0] to-[#C79A54]" style={{ width: `${row.strength}%` }} />
                 </div>
-                <p className="mt-1 text-xs text-[#334155] font-medium">{getNumerologyMeaning(row.number).title}</p>
+                <p className="mt-1 text-xs text-white/75 font-medium">{getNumerologyMeaning(row.number).title}</p>
               </div>
               <p className="text-sm font-semibold text-[#102F38]">{row.label}</p>
             </div>
@@ -484,9 +484,9 @@ export function NumerologyReportPanel({ report }: { report: SavedReport }) {
           ["六、灵魂渴望分析", core.soulUrge, "内在动力来自真实感与意义感。越能把选择和价值观对齐，行动越稳定。"]
         ].map(([title, value, content]) => (
           <article key={title} className="rounded border border-[#C79A54]/35 bg-white/85 p-4">
-            <h4 className="font-semibold text-[#3B1B66] text-[#0F172A] font-bold">{title}</h4>
-            <p className="mt-3 text-5xl font-semibold text-[#C79A54] text-[#0F172A] font-bold">{value}</p>
-            <p className="mt-3 text-sm leading-6 text-[#1E293B] font-semibold">{content}</p>
+            <h4 className="font-semibold text-[#3B1B66] text-white font-bold">{title}</h4>
+            <p className="mt-3 text-5xl font-semibold text-[#C79A54] text-white font-bold">{value}</p>
+            <p className="mt-3 text-sm leading-6 text-white/90 font-semibold">{content}</p>
           </article>
         ))}
       </section>
@@ -499,8 +499,8 @@ export function NumerologyReportPanel({ report }: { report: SavedReport }) {
           ["健康 / 生活", "注意睡眠、压力节奏与固定运动。本项为生活提醒，不是医疗建议。"]
         ].map(([title, content]) => (
           <article key={title} className="rounded border border-[#C79A54]/35 bg-white/85 p-4">
-            <h4 className="font-semibold text-[#102F38] text-[#0F172A] font-bold">{title}</h4>
-            <p className="mt-3 text-sm leading-6 text-[#1E293B] font-semibold">{content}</p>
+            <h4 className="font-semibold text-[#102F38] text-white font-bold">{title}</h4>
+            <p className="mt-3 text-sm leading-6 text-white/90 font-semibold">{content}</p>
           </article>
         ))}
       </section>
@@ -509,7 +509,7 @@ export function NumerologyReportPanel({ report }: { report: SavedReport }) {
         <h4 className="rounded bg-[#3B1B66] px-4 py-2 font-semibold text-white">七、人生周期表</h4>
         <div className="mt-4 overflow-x-auto rounded border border-[#C79A54]/25">
           <table className="w-full min-w-[860px] text-left text-sm">
-            <thead className="bg-[#F5FAFA] text-[#3B1B66]">
+            <thead className="bg-[#13171A] text-[#3B1B66]">
               <tr>{["年龄", "年份", "周期数", "主题", "运势分", "建议"].map((head) => <th key={head} className="px-3 py-2">{head}</th>)}</tr>
             </thead>
             <tbody className="divide-y divide-[#C79A54]/15">
@@ -520,7 +520,7 @@ export function NumerologyReportPanel({ report }: { report: SavedReport }) {
                   <td className="px-3 py-2 text-[#3B1B66]">{row.number}</td>
                   <td className="px-3 py-2">{row.theme}</td>
                   <td className="px-3 py-2 text-[#C79A54]">{row.score}</td>
-                  <td className="px-3 py-2 text-[#1E293B] font-semibold">{row.advice}</td>
+                  <td className="px-3 py-2 text-white/90 font-semibold">{row.advice}</td>
                 </tr>
               ))}
             </tbody>
@@ -532,7 +532,7 @@ export function NumerologyReportPanel({ report }: { report: SavedReport }) {
         <h4 className="rounded bg-[#102F38] px-4 py-2 font-semibold text-white">八、未来十年数字流年</h4>
         <div className="mt-4 overflow-x-auto rounded border border-[#C79A54]/25">
           <table className="w-full min-w-[980px] text-left text-sm">
-            <thead className="bg-[#F5FAFA] text-[#102F38]">
+            <thead className="bg-[#13171A] text-[#102F38]">
               <tr>{["年份", "个人年数", "年度主题", "事业建议", "财富建议", "关系建议", "行动提醒"].map((head) => <th key={head} className="px-3 py-2">{head}</th>)}</tr>
             </thead>
             <tbody className="divide-y divide-[#C79A54]/15">
@@ -541,10 +541,10 @@ export function NumerologyReportPanel({ report }: { report: SavedReport }) {
                   <td className="px-3 py-2 font-semibold">{row.year}</td>
                   <td className="px-3 py-2 text-[#3B1B66]">{row.number}</td>
                   <td className="px-3 py-2">{row.theme}</td>
-                  <td className="px-3 py-2 text-[#1E293B] font-semibold">{row.career}</td>
-                  <td className="px-3 py-2 text-[#1E293B] font-semibold">{row.wealth}</td>
-                  <td className="px-3 py-2 text-[#1E293B] font-semibold">{row.relationship}</td>
-                  <td className="px-3 py-2 text-[#1E293B] font-semibold">{row.reminder}</td>
+                  <td className="px-3 py-2 text-white/90 font-semibold">{row.career}</td>
+                  <td className="px-3 py-2 text-white/90 font-semibold">{row.wealth}</td>
+                  <td className="px-3 py-2 text-white/90 font-semibold">{row.relationship}</td>
+                  <td className="px-3 py-2 text-white/90 font-semibold">{row.reminder}</td>
                 </tr>
               ))}
             </tbody>
@@ -557,9 +557,9 @@ export function NumerologyReportPanel({ report }: { report: SavedReport }) {
           <h4 className="rounded bg-[#3B1B66] px-4 py-2 font-semibold text-white">九、评分摘要</h4>
           <div className="mt-4 grid grid-cols-2 gap-3">
             {scoreRows.map(([label, score]) => (
-              <div key={label} className="rounded border border-[#C79A54]/20 bg-[#F5FAFA] p-3 text-center">
-                <p className="text-3xl font-semibold text-[#3B1B66] text-[#0F172A] font-bold">{score}</p>
-                <p className="mt-1 text-xs text-[#334155] font-medium">{label}</p>
+              <div key={label} className="rounded border border-[#C79A54]/20 bg-[#13171A] p-3 text-center">
+                <p className="text-3xl font-semibold text-[#3B1B66] text-white font-bold">{score}</p>
+                <p className="mt-1 text-xs text-white/75 font-medium">{label}</p>
                 <p className="mt-1 text-xs tracking-widest text-[#C79A54]">★★★★★</p>
               </div>
             ))}
@@ -576,16 +576,16 @@ export function NumerologyReportPanel({ report }: { report: SavedReport }) {
               ["适合行业", "顾问、教育、内容、管理、科技服务、品牌运营"],
               ["合作对象", `生命路径 ${core.destiny}、${core.maturity} 或 ${reduceNumerologyNumber(core.lifePath + 2)} 的伙伴`]
             ].map(([label, content]) => (
-              <div key={label} className="rounded border border-[#C79A54]/20 bg-[#F5FAFA] p-3">
-                <p className="font-semibold text-[#102F38] text-[#0F172A] font-bold">{label}</p>
-                <p className="mt-1 text-sm leading-6 text-[#1E293B] font-semibold">{content}</p>
+              <div key={label} className="rounded border border-[#C79A54]/20 bg-[#13171A] p-3">
+                <p className="font-semibold text-[#102F38] text-white font-bold">{label}</p>
+                <p className="mt-1 text-sm leading-6 text-white/90 font-semibold">{content}</p>
               </div>
             ))}
           </div>
-          <p className="mt-4 rounded bg-[#fff4d6] p-3 text-sm leading-6 text-[#1E293B] font-semibold">
+          <p className="mt-4 rounded bg-[#fff4d6] p-3 text-sm leading-6 text-white/90 font-semibold">
             最终建议：先把天赋数字变成可重复的日常节奏。你越能把目标、边界、资源和时间表讲清楚，越容易让机会真正落地。
           </p>
-          <p className="mt-3 rounded bg-[#F5FAFA] p-3 text-xs leading-5 text-[#334155] font-medium">{numerologyDisclaimer}</p>
+          <p className="mt-3 rounded bg-[#13171A] p-3 text-xs leading-5 text-white/75 font-medium">{numerologyDisclaimer}</p>
         </div>
       </section>
 
@@ -593,9 +593,9 @@ export function NumerologyReportPanel({ report }: { report: SavedReport }) {
         <h4 className="rounded bg-[#3B1B66] px-4 py-2 font-semibold text-white">十一、AI 综合解析</h4>
         <div className="mt-4 grid gap-3 md:grid-cols-3">
           {normalizedReportContent(report).sections.map((section) => (
-            <div key={section.title} className="rounded border border-[#C79A54]/20 bg-[#F5FAFA] p-4">
-              <p className="font-semibold text-[#3B1B66] text-[#0F172A] font-bold">{section.title}</p>
-              <p className="mt-2 text-sm leading-6 text-[#1E293B] font-semibold">{section.content}</p>
+            <div key={section.title} className="rounded border border-[#C79A54]/20 bg-[#13171A] p-4">
+              <p className="font-semibold text-[#3B1B66] text-white font-bold">{section.title}</p>
+              <p className="mt-2 text-sm leading-6 text-white/90 font-semibold">{section.content}</p>
             </div>
           ))}
         </div>
@@ -650,9 +650,9 @@ export function IntegratedReportPanel({ report }: { report: SavedReport }) {
     <div className="grid gap-4">
       <section className="overflow-hidden rounded-[1.75rem] border border-[#C79A54]/35 bg-[#0B1020] text-white shadow-2xl">
         <div className="grid gap-6 p-5 md:p-7 xl:grid-cols-[0.95fr_1.25fr]">
-          <div className="rounded-2xl border border-white/10 bg-white/[0.05] p-5">
+          <div className="rounded-2xl border border-white/10 bg-[#0D1012]/90/[0.05] p-5">
             <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#C79A54]">Four Method Command Center</p>
-            <h4 className="mt-4 text-3xl font-semibold leading-tight text-[#F7E7A6] text-[#0F172A] font-bold">综合命理合参决策盘</h4>
+            <h4 className="mt-4 text-3xl font-semibold leading-tight text-[#F7E7A6] text-white font-bold">综合命理合参决策盘</h4>
             <p className="mt-3 text-sm leading-7 text-white/66">
               以命格底盘、宫位阶段、当下问事与个人节奏交叉判断，把复杂命理浓缩成风险、机会和行动路线。
             </p>
@@ -672,13 +672,13 @@ export function IntegratedReportPanel({ report }: { report: SavedReport }) {
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C79A54]">Integrated Score</p>
                 <div className="mx-auto mt-5 grid size-40 place-items-center rounded-full border-[10px] border-[#C79A54] bg-[#111827] shadow-[0_0_40px_rgba(199,154,84,.28)]">
                   <div>
-                    <p className="text-5xl font-semibold text-[#F7E7A6] text-[#0F172A] font-bold">{integratedScore}</p>
+                    <p className="text-5xl font-semibold text-[#F7E7A6] text-white font-bold">{integratedScore}</p>
                     <p className="mt-1 text-xs tracking-[0.22em] text-white/70 font-medium">TOTAL</p>
                   </div>
                 </div>
                 <p className="mt-4 text-sm leading-6 text-white/85 font-medium">综合判断不是单看吉凶，而是看承载力、时机、资源与风险是否同步。</p>
               </div>
-              <div className="rounded-2xl border border-white/10 bg-white/[0.05] p-5">
+              <div className="rounded-2xl border border-white/10 bg-[#0D1012]/90/[0.05] p-5">
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C79A54]">Risk / Opportunity Radar</p>
                 <div className="mt-4 grid gap-3">
                   {scoreRows.map(([label, score]) => (
@@ -701,8 +701,8 @@ export function IntegratedReportPanel({ report }: { report: SavedReport }) {
               </div>
               <div className="mt-4 grid gap-3 md:grid-cols-3">
                 {routePlan.map(([period, title, content]) => (
-                  <div key={period} className="rounded-xl border border-white/10 bg-white/[0.05] p-4">
-                    <p className="text-2xl font-semibold text-[#F7E7A6] text-[#0F172A] font-bold">{period}</p>
+                  <div key={period} className="rounded-xl border border-white/10 bg-[#0D1012]/90/[0.05] p-4">
+                    <p className="text-2xl font-semibold text-[#F7E7A6] text-white font-bold">{period}</p>
                     <p className="mt-2 font-semibold text-white">{title}</p>
                     <p className="mt-2 text-xs leading-5 text-white/85 font-medium">{content}</p>
                   </div>
@@ -717,7 +717,7 @@ export function IntegratedReportPanel({ report }: { report: SavedReport }) {
         <div className="grid gap-5 lg:grid-cols-[1fr_1.1fr] lg:items-center">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C79A54]">Integrated Metaphysics Engine</p>
-            <h4 className="mt-3 text-3xl font-semibold text-[#0F172A] font-bold">个人命理综合分析</h4>
+            <h4 className="mt-3 text-3xl font-semibold text-white font-bold">个人命理综合分析</h4>
             <p className="mt-3 text-sm leading-6 text-white/70">
               本报告把多套命理推演融成一份可执行的个人分析，重点拆解性格底层、当前阶段、关键问题、风险处理、通关方法与行动建议。
             </p>
@@ -742,12 +742,12 @@ export function IntegratedReportPanel({ report }: { report: SavedReport }) {
           <h4 className="rounded bg-[#7A1F16] px-4 py-2 font-semibold text-white">一、四术合参矩阵</h4>
           <div className="mt-4 grid gap-3">
             {systemMatrix.map(([label, value, desc]) => (
-              <div key={label} className="rounded border border-[#C79A54]/20 bg-[#F5FAFA] p-3">
+              <div key={label} className="rounded border border-[#C79A54]/20 bg-[#13171A] p-3">
                 <div className="flex flex-wrap items-start justify-between gap-2">
-                  <p className="font-semibold text-[#063F4A] text-[#0F172A] font-bold">{label}</p>
-                  <span className="rounded bg-white px-2 py-1 text-xs font-semibold text-[#C79A54]">{value}</span>
+                  <p className="font-semibold text-[#E8D4A8] text-white font-bold">{label}</p>
+                  <span className="rounded bg-[#0D1012]/90 px-2 py-1 text-xs font-semibold text-[#C79A54]">{value}</span>
                 </div>
-                <p className="mt-2 text-sm leading-6 text-[#1E293B] font-semibold">{desc}</p>
+                <p className="mt-2 text-sm leading-6 text-white/90 font-semibold">{desc}</p>
               </div>
             ))}
           </div>
@@ -757,14 +757,14 @@ export function IntegratedReportPanel({ report }: { report: SavedReport }) {
           <h4 className="rounded bg-[#063F4A] px-4 py-2 font-semibold text-white">二、专业判断流程</h4>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             {destinyChecklist.map(([label, desc], index) => (
-              <div key={label} className="rounded border border-[#C79A54]/20 bg-[#F5FAFA] p-4">
+              <div key={label} className="rounded border border-[#C79A54]/20 bg-[#13171A] p-4">
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#C79A54]">Step {index + 1}</p>
-                <p className="mt-2 font-semibold text-[#063F4A] text-[#0F172A] font-bold">{label}</p>
-                <p className="mt-2 text-sm leading-6 text-[#1E293B] font-semibold">{desc}</p>
+                <p className="mt-2 font-semibold text-[#E8D4A8] text-white font-bold">{label}</p>
+                <p className="mt-2 text-sm leading-6 text-white/90 font-semibold">{desc}</p>
               </div>
             ))}
           </div>
-          <p className="mt-4 rounded bg-[#fff4d6] p-3 text-sm leading-6 text-[#1E293B] font-semibold">
+          <p className="mt-4 rounded bg-[#fff4d6] p-3 text-sm leading-6 text-white/90 font-semibold">
             本报告不是单一术数的碎片解读，而是先看底层命格，再看阶段触发，最后落到现实行动。重点是帮助你知道“现在该做什么、不该做什么、何时再推进”。
           </p>
         </div>
@@ -774,19 +774,19 @@ export function IntegratedReportPanel({ report }: { report: SavedReport }) {
         <div className="rounded border border-[#C79A54]/40 bg-white/85 p-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h4 className="rounded bg-[#063F4A] px-4 py-2 font-semibold text-white">财富六维体检</h4>
-            <span className="rounded bg-[#DDEFF2] px-3 py-1 text-xs font-semibold text-[#063F4A]">Radar Preview</span>
+            <span className="rounded bg-[#C79A54]/15 px-3 py-1 text-xs font-semibold text-[#E8D4A8]">Radar Preview</span>
           </div>
           <div className="mt-4 grid gap-3">
             {wealthRadar.map(([label, value, desc]) => (
-              <div key={label} className="grid gap-2 rounded border border-[#C79A54]/20 bg-[#F5FAFA] p-3 sm:grid-cols-[96px_1fr_42px] sm:items-center">
-                <p className="font-semibold text-[#063F4A] text-[#0F172A] font-bold">{label}</p>
+              <div key={label} className="grid gap-2 rounded border border-[#C79A54]/20 bg-[#13171A] p-3 sm:grid-cols-[96px_1fr_42px] sm:items-center">
+                <p className="font-semibold text-[#E8D4A8] text-white font-bold">{label}</p>
                 <div>
-                  <div className="h-2 overflow-hidden rounded-full bg-white">
+                  <div className="h-2 overflow-hidden rounded-full bg-[#0D1012]/90">
                     <div className="h-full rounded-full bg-[#C79A54]" style={{ width: `${value}%` }} />
                   </div>
-                  <p className="mt-1 text-xs text-[#334155] font-medium">{desc}</p>
+                  <p className="mt-1 text-xs text-white/75 font-medium">{desc}</p>
                 </div>
-                <p className="text-right text-lg font-semibold text-[#063F4A]">{value}</p>
+                <p className="text-right text-lg font-semibold text-[#E8D4A8]">{value}</p>
               </div>
             ))}
           </div>
@@ -797,12 +797,12 @@ export function IntegratedReportPanel({ report }: { report: SavedReport }) {
             <h4 className="rounded bg-[#7A1F16] px-4 py-2 font-semibold text-white">财运红黑榜</h4>
             <div className="mt-4 grid gap-3">
               {timingBoard.map(([label, window, desc]) => (
-                <div key={label} className="rounded border border-[#C79A54]/20 bg-[#fffaf0] p-3">
+                <div key={label} className="rounded border border-[#C79A54]/20 bg-[#13171A] p-3">
                   <div className="flex items-center justify-between gap-3">
-                    <p className="font-semibold text-[#063F4A] text-[#0F172A] font-bold">{label}</p>
-                    <span className="rounded bg-white px-2 py-1 text-xs font-semibold text-[#C79A54]">{window}</span>
+                    <p className="font-semibold text-[#E8D4A8] text-white font-bold">{label}</p>
+                    <span className="rounded bg-[#0D1012]/90 px-2 py-1 text-xs font-semibold text-[#C79A54]">{window}</span>
                   </div>
-                  <p className="mt-2 text-sm leading-6 text-[#1E293B] font-semibold">{desc}</p>
+                  <p className="mt-2 text-sm leading-6 text-white/90 font-semibold">{desc}</p>
                 </div>
               ))}
             </div>
@@ -812,9 +812,9 @@ export function IntegratedReportPanel({ report }: { report: SavedReport }) {
             <h4 className="rounded bg-[#063F4A] px-4 py-2 font-semibold text-white">贵人与防小人指南</h4>
             <div className="mt-4 grid gap-3">
               {peopleGuide.map(([label, desc]) => (
-                <div key={label} className="rounded border border-[#C79A54]/20 bg-[#F5FAFA] p-3">
-                  <p className="font-semibold text-[#063F4A] text-[#0F172A] font-bold">{label}</p>
-                  <p className="mt-2 text-sm leading-6 text-[#1E293B] font-semibold">{desc}</p>
+                <div key={label} className="rounded border border-[#C79A54]/20 bg-[#13171A] p-3">
+                  <p className="font-semibold text-[#E8D4A8] text-white font-bold">{label}</p>
+                  <p className="mt-2 text-sm leading-6 text-white/90 font-semibold">{desc}</p>
                 </div>
               ))}
             </div>
@@ -832,8 +832,8 @@ export function IntegratedReportPanel({ report }: { report: SavedReport }) {
           ["八、产品仪式", "结合九运香、水晶、五行饰品、办公室布局或课程咨询，给出克制建议。"]
         ].map(([title, content]) => (
           <article key={title} className="rounded border border-[#C79A54]/35 bg-white/85 p-4">
-            <h4 className="font-semibold text-[#063F4A] text-[#0F172A] font-bold">{title}</h4>
-            <p className="mt-3 text-sm leading-6 text-[#1E293B] font-semibold">{content}</p>
+            <h4 className="font-semibold text-[#E8D4A8] text-white font-bold">{title}</h4>
+            <p className="mt-3 text-sm leading-6 text-white/90 font-semibold">{content}</p>
           </article>
         ))}
       </section>
@@ -844,21 +844,21 @@ export function IntegratedReportPanel({ report }: { report: SavedReport }) {
           <h4 className="rounded bg-[#7A1F16] px-4 py-2 font-semibold text-white">九、综合评分</h4>
           <div className="mt-4 grid grid-cols-2 gap-3">
             {scoreRows.map(([label, score]) => (
-              <div key={label} className="rounded border border-[#C79A54]/20 bg-[#F5FAFA] p-3 text-center">
-                <p className="text-3xl font-semibold text-[#063F4A] text-[#0F172A] font-bold">{score}</p>
-                <p className="mt-1 text-xs text-[#334155] font-medium">{label}</p>
+              <div key={label} className="rounded border border-[#C79A54]/20 bg-[#13171A] p-3 text-center">
+                <p className="text-3xl font-semibold text-[#E8D4A8] text-white font-bold">{score}</p>
+                <p className="mt-1 text-xs text-white/75 font-medium">{label}</p>
               </div>
             ))}
           </div>
           </div>
           {actionGroups.length > 0 ? (
             <div className="rounded border border-[#C79A54]/40 bg-white/85 p-4">
-              <h4 className="rounded bg-[#C79A54] px-4 py-2 font-semibold text-[#102F38] text-[#0F172A] font-bold">十、行动清单</h4>
+              <h4 className="rounded bg-[#C79A54] px-4 py-2 font-semibold text-[#102F38] text-white font-bold">十、行动清单</h4>
               <div className="mt-4 grid gap-3">
                 {actionGroups.map(([label, items]) => (
-                  <div key={label} className="rounded border border-[#C79A54]/20 bg-[#F5FAFA] p-3">
-                    <p className="font-semibold text-[#063F4A] text-[#0F172A] font-bold">{label}</p>
-                    <ul className="mt-2 grid gap-1 text-sm leading-6 text-[#1E293B] font-semibold">
+                  <div key={label} className="rounded border border-[#C79A54]/20 bg-[#13171A] p-3">
+                    <p className="font-semibold text-[#E8D4A8] text-white font-bold">{label}</p>
+                    <ul className="mt-2 grid gap-1 text-sm leading-6 text-white/90 font-semibold">
                       {items.slice(0, 4).map((item) => (
                         <li key={item}>• {item}</li>
                       ))}
@@ -873,17 +873,17 @@ export function IntegratedReportPanel({ report }: { report: SavedReport }) {
           <h4 className="rounded bg-[#063F4A] px-4 py-2 font-semibold text-white">十一、完整个人分析与建议</h4>
           <div className="mt-4 grid gap-4">
             {normalizedReportContent(report).sections.map((section) => (
-              <div key={section.title} className="rounded border-l-4 border-[#C79A54] bg-[#F5FAFA] p-4">
-                <p className="text-lg font-semibold text-[#063F4A]">{section.title}</p>
+              <div key={section.title} className="rounded border-l-4 border-[#C79A54] bg-[#13171A] p-4">
+                <p className="text-lg font-semibold text-[#E8D4A8]">{section.title}</p>
                 <div className="mt-3 grid gap-2">
                   {formatStructuredReportContent(section.content).map((line, index) => {
                     const match = line.match(/^(【[^】]+】)(.*)$/);
 
                     return (
-                      <p key={`${section.title}-${index}`} className="text-sm leading-7 text-[#1E293B] font-semibold">
+                      <p key={`${section.title}-${index}`} className="text-sm leading-7 text-white/90 font-semibold">
                         {match ? (
                           <>
-                            <span className="font-semibold text-[#7A1F16] text-[#0F172A] font-bold">{match[1]}</span>
+                            <span className="font-semibold text-[#E8D4A8] text-white font-bold">{match[1]}</span>
                             {match[2]}
                           </>
                         ) : (
@@ -896,7 +896,7 @@ export function IntegratedReportPanel({ report }: { report: SavedReport }) {
               </div>
             ))}
           </div>
-          <p className="mt-4 rounded bg-[#fff4d6] p-3 text-xs leading-5 text-[#1E293B] font-semibold">
+          <p className="mt-4 rounded bg-[#fff4d6] p-3 text-xs leading-5 text-white/90 font-semibold">
             本综合报告为传统命理、易学与数字命理的文化参考和自我规划工具，不构成金融、法律、医疗或其他专业建议。
           </p>
         </div>
@@ -947,12 +947,12 @@ export function ZiweiReportPanel({ report }: { report: SavedReport }) {
         const isWarning = paragraph.startsWith("【警示】") || paragraph.startsWith("【黑榜】");
         const isBasis = paragraph.startsWith("【盘面依据】");
         const toneClass = isAction
-          ? "border-[#C79A54]/25 bg-[#FBF7EE] text-[#1E293B] font-semibold"
+          ? "border-[#C79A54]/25 bg-[#FBF7EE] text-white/90 font-semibold"
           : isWarning
-            ? "border-[#7A1F16]/20 bg-[#FFF7F4] text-[#7A1F16]"
+            ? "border-[#7A1F16]/20 bg-[#FFF7F4] text-[#E8D4A8]"
             : isBasis
               ? "border-[#3B1B66]/15 bg-[#F7F4FF] text-[#3B1B66]"
-              : "border-transparent bg-transparent text-[#1E293B] font-semibold";
+              : "border-transparent bg-transparent text-white/90 font-semibold";
 
         return (
           <p key={paragraph} className={`rounded border px-3 py-2 text-sm leading-7 ${toneClass}`}>
@@ -961,18 +961,18 @@ export function ZiweiReportPanel({ report }: { report: SavedReport }) {
         );
       });
   const renderPalaceCell = (row: (typeof palaceRows)[number], index: number) => (
-    <div key={`${row.palace}-${index}`} className="min-h-44 border border-[#C79A54]/25 bg-white p-3 text-sm shadow-[inset_0_0_0_1px_rgba(199,154,84,0.08)]">
+    <div key={`${row.palace}-${index}`} className="min-h-44 border border-[#C79A54]/25 bg-[#0D1012]/90 p-3 text-sm shadow-[inset_0_0_0_1px_rgba(199,154,84,0.08)]">
       <div className="flex items-start justify-between gap-2">
         <div>
           <p className="text-base font-semibold text-[#3B1B66]">{row.palace}</p>
           <p className="mt-1 text-xs font-semibold text-[#C79A54]">{row.age}</p>
         </div>
-        <span className="rounded bg-[#3B1B66]/8 px-2 py-1 text-[11px] font-semibold text-[#3B1B66] text-[#0F172A] font-bold">{row.transform}</span>
+        <span className="rounded bg-[#3B1B66]/8 px-2 py-1 text-[11px] font-semibold text-[#3B1B66] text-white font-bold">{row.transform}</span>
       </div>
-      <p className="mt-3 text-lg font-semibold leading-6 text-[#7A1F16]">{row.stars}</p>
-      <p className="mt-2 text-xs leading-5 text-[#334155] font-medium">辅曜：{row.minor}</p>
-      {row.flying?.length ? <p className="mt-2 text-[11px] leading-5 text-[#3B1B66]/70 text-[#0F172A] font-bold">飞化：{row.flying.slice(0, 4).join(" · ")}</p> : null}
-      <p className="mt-2 text-xs leading-5 text-[#1E293B] font-semibold">{row.summary}</p>
+      <p className="mt-3 text-lg font-semibold leading-6 text-[#E8D4A8]">{row.stars}</p>
+      <p className="mt-2 text-xs leading-5 text-white/75 font-medium">辅曜：{row.minor}</p>
+      {row.flying?.length ? <p className="mt-2 text-[11px] leading-5 text-[#3B1B66]/70 text-white font-bold">飞化：{row.flying.slice(0, 4).join(" · ")}</p> : null}
+      <p className="mt-2 text-xs leading-5 text-white/90 font-semibold">{row.summary}</p>
     </div>
   );
 
@@ -981,13 +981,13 @@ export function ZiweiReportPanel({ report }: { report: SavedReport }) {
       <section className="overflow-hidden rounded-[1.75rem] border border-[#C79A54]/28 bg-[#0B1020] p-4 text-white shadow-[0_28px_80px_rgba(59,27,102,0.24)] sm:p-6">
         <div className="mb-6 text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.34em] text-[#C79A54]">Zi Wei Destiny Console</p>
-          <h3 className="mt-2 text-3xl font-semibold tracking-wide text-[#F7E7A6] sm:text-4xl text-[#0F172A] font-bold">紫微斗数命盘系统</h3>
+          <h3 className="mt-2 text-3xl font-semibold tracking-wide text-[#F7E7A6] sm:text-4xl text-white font-bold">紫微斗数命盘系统</h3>
           <p className="mt-2 text-xs tracking-[0.28em] text-white/70 font-medium">十二宫位 · 大限流年 · 四化飞星 · AI 命盘推演</p>
         </div>
 
         <div className="grid gap-5 xl:grid-cols-[0.72fr_1.28fr]">
           <aside className="grid gap-4">
-            <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+            <div className="rounded-2xl border border-white/10 bg-[#0D1012]/90/[0.04] p-4">
               <div className="flex items-center gap-3">
                 <span className="grid size-9 place-items-center rounded-xl bg-gradient-to-br from-[#F7E7A6] to-[#C79A54] text-sm font-bold text-[#0B1020]">参</span>
                 <div>
@@ -1012,7 +1012,7 @@ export function ZiweiReportPanel({ report }: { report: SavedReport }) {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+            <div className="rounded-2xl border border-white/10 bg-[#0D1012]/90/[0.04] p-4">
               <div className="flex items-center gap-3">
                 <span className="grid size-9 place-items-center rounded-xl bg-gradient-to-br from-[#F7E7A6] to-[#C79A54] text-sm font-bold text-[#0B1020]">肆</span>
                 <div>
@@ -1035,7 +1035,7 @@ export function ZiweiReportPanel({ report }: { report: SavedReport }) {
             </div>
           </aside>
 
-          <main className="rounded-2xl border border-white/10 bg-white/[0.045] p-4 sm:p-5">
+          <main className="rounded-2xl border border-white/10 bg-[#0D1012]/90/[0.045] p-4 sm:p-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="flex items-center gap-3">
                 <span className="grid size-9 place-items-center rounded-xl bg-gradient-to-br from-[#F7E7A6] to-[#C79A54] text-sm font-bold text-[#0B1020]">命</span>
@@ -1079,7 +1079,7 @@ export function ZiweiReportPanel({ report }: { report: SavedReport }) {
                   <div key={`ziwei-console-luck-${row.join("-")}`} className={`min-w-[122px] rounded-lg border px-3 py-3 text-center lg:min-w-0 ${index === 2 ? "border-[#C79A54] bg-[#C79A54]/12" : "border-white/10 bg-black/20"}`}>
                     <p className="text-[11px] text-white/70 font-medium">{row[0]}</p>
                     <p className="mt-2 text-sm font-semibold text-white">{row[1]}</p>
-                    <p className="mt-1 line-clamp-1 text-[10px] text-[#C79A54] text-[#0F172A] font-bold">{row[2]}</p>
+                    <p className="mt-1 line-clamp-1 text-[10px] text-[#C79A54] text-white font-bold">{row[2]}</p>
                   </div>
                 ))}
               </div>
@@ -1103,17 +1103,17 @@ export function ZiweiReportPanel({ report }: { report: SavedReport }) {
                 ["紫微落宫", chart?.ziweiBranch ? `${chart.ziweiBranch}宫` : "待校准"],
                 ["重点", input ? ziweiFocusLabels[input.focus] : "综合命盘"]
               ].map(([label, value]) => (
-                <p key={label} className="rounded border border-[#C79A54]/20 bg-[#F5FAFA] p-3 text-[#0F172A] font-bold">
-                  <span className="text-[#334155] font-medium text-[#0F172A] font-bold">{label}</span>
-                  <span className="ml-2 font-semibold text-[#3B1B66] text-[#0F172A] font-bold">{value}</span>
+                <p key={label} className="rounded border border-[#C79A54]/20 bg-[#13171A] p-3 text-white font-bold">
+                  <span className="text-white/75 font-medium text-white font-bold">{label}</span>
+                  <span className="ml-2 font-semibold text-[#3B1B66] text-white font-bold">{value}</span>
                 </p>
               ))}
             </div>
           </div>
-          <div className="grid place-items-center rounded border border-[#C79A54]/25 bg-[#F5FAFA] p-5 text-center">
-            <p className="text-7xl text-[#3B1B66] text-[#0F172A] font-bold">✦</p>
-            <p className="mt-3 text-2xl font-semibold text-[#3B1B66] text-[#0F172A] font-bold">紫微星曜 · 洞悉天命</p>
-            <p className="mt-2 max-w-md text-sm leading-6 text-[#1E293B] font-semibold">以十二宫为人生数据桶，读取命宫、身宫、官禄、财帛、夫妻与流年触发，转化为可执行的人生规划。</p>
+          <div className="grid place-items-center rounded border border-[#C79A54]/25 bg-[#13171A] p-5 text-center">
+            <p className="text-7xl text-[#3B1B66] text-white font-bold">✦</p>
+            <p className="mt-3 text-2xl font-semibold text-[#3B1B66] text-white font-bold">紫微星曜 · 洞悉天命</p>
+            <p className="mt-2 max-w-md text-sm leading-6 text-white/90 font-semibold">以十二宫为人生数据桶，读取命宫、身宫、官禄、财帛、夫妻与流年触发，转化为可执行的人生规划。</p>
           </div>
         </div>
       </section>
@@ -1123,7 +1123,7 @@ export function ZiweiReportPanel({ report }: { report: SavedReport }) {
         <div className="mt-4 rounded border border-[#C79A54]/35 bg-[#FBF7EE] p-3">
           <div className="mb-3 grid gap-2 text-xs font-semibold text-[#3B1B66] sm:grid-cols-4">
             {["正南方", "南偏西", "正西方", "北偏西"].map((direction) => (
-              <span key={direction} className="rounded bg-white px-3 py-2 text-center">{direction}</span>
+              <span key={direction} className="rounded bg-[#0D1012]/90 px-3 py-2 text-center">{direction}</span>
             ))}
           </div>
           <div className="grid overflow-hidden rounded border border-[#C79A54]/45 md:grid-cols-4">
@@ -1132,16 +1132,16 @@ export function ZiweiReportPanel({ report }: { report: SavedReport }) {
             <div className="grid min-h-72 place-items-center border border-[#C79A54]/25 bg-gradient-to-br from-white via-[#FBF7EE] to-[#EFE6FF] p-5 text-center md:col-span-2 md:row-span-2">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C79A54]">Zi Wei Core</p>
-                <h5 className="mt-3 text-2xl font-semibold text-[#3B1B66] text-[#0F172A] font-bold">{input?.fullName || reportSubjectName(report)}</h5>
-                <div className="mx-auto mt-4 grid max-w-md gap-2 text-sm text-[#1E293B] font-semibold sm:grid-cols-2">
-                  <span className="rounded border border-[#C79A54]/20 bg-white p-2 text-[#0F172A] font-bold">命宫：{chart?.mainPalaceBranch ? `${chart.mainPalaceBranch}宫` : calendar?.mingGong || "待排盘"}</span>
-                  <span className="rounded border border-[#C79A54]/20 bg-white p-2 text-[#0F172A] font-bold">身宫：{chart?.bodyPalaceBranch ? `${chart.bodyPalaceBranch}宫` : calendar?.shenGong || "待排盘"}</span>
-                  <span className="rounded border border-[#C79A54]/20 bg-white p-2 text-[#0F172A] font-bold">日主：{calendar?.dayMaster || "待排盘"}</span>
-                  <span className="rounded border border-[#C79A54]/20 bg-white p-2 text-[#0F172A] font-bold">生肖：{calendar?.zodiac || "待排盘"}</span>
-                  <span className="rounded border border-[#C79A54]/20 bg-white p-2 text-[#0F172A] font-bold">五行局：{chart?.fiveElementName || "待校准"}</span>
-                  <span className="rounded border border-[#C79A54]/20 bg-white p-2 text-[#0F172A] font-bold">重点：{input ? ziweiFocusLabels[input.focus] : "综合命盘"}</span>
+                <h5 className="mt-3 text-2xl font-semibold text-[#3B1B66] text-white font-bold">{input?.fullName || reportSubjectName(report)}</h5>
+                <div className="mx-auto mt-4 grid max-w-md gap-2 text-sm text-white/90 font-semibold sm:grid-cols-2">
+                  <span className="rounded border border-[#C79A54]/20 bg-[#0D1012]/90 p-2 text-white font-bold">命宫：{chart?.mainPalaceBranch ? `${chart.mainPalaceBranch}宫` : calendar?.mingGong || "待排盘"}</span>
+                  <span className="rounded border border-[#C79A54]/20 bg-[#0D1012]/90 p-2 text-white font-bold">身宫：{chart?.bodyPalaceBranch ? `${chart.bodyPalaceBranch}宫` : calendar?.shenGong || "待排盘"}</span>
+                  <span className="rounded border border-[#C79A54]/20 bg-[#0D1012]/90 p-2 text-white font-bold">日主：{calendar?.dayMaster || "待排盘"}</span>
+                  <span className="rounded border border-[#C79A54]/20 bg-[#0D1012]/90 p-2 text-white font-bold">生肖：{calendar?.zodiac || "待排盘"}</span>
+                  <span className="rounded border border-[#C79A54]/20 bg-[#0D1012]/90 p-2 text-white font-bold">五行局：{chart?.fiveElementName || "待校准"}</span>
+                  <span className="rounded border border-[#C79A54]/20 bg-[#0D1012]/90 p-2 text-white font-bold">重点：{input ? ziweiFocusLabels[input.focus] : "综合命盘"}</span>
                 </div>
-                <p className="mx-auto mt-4 max-w-lg text-sm leading-6 text-[#1E293B] font-semibold">
+                <p className="mx-auto mt-4 max-w-lg text-sm leading-6 text-white/90 font-semibold">
                   十二宫以命宫为主轴，交叉读取官禄、财帛、夫妻、疾厄与福德宫。中心信息用于校准个人格局，外围宫位用于判断人生领域的强弱与流年触发点。
                 </p>
               </div>
@@ -1151,7 +1151,7 @@ export function ZiweiReportPanel({ report }: { report: SavedReport }) {
             {renderPalaceCell(chartPalaceRows[7], 7)}
             {chartPalaceRows.slice(8, 12).map(renderPalaceCell)}
           </div>
-          <p className="mt-3 rounded bg-white p-3 text-xs leading-5 text-[#334155] font-medium">
+          <p className="mt-3 rounded bg-[#0D1012]/90 p-3 text-xs leading-5 text-white/75 font-medium">
             注：{chart?.chartNotes || "当前已接入真实万年历与八字基础引擎，命宫/身宫依据出生资料换算。主星、辅星与四化层已模块化。"} 报告用于文化参考与自我规划，不构成专业建议。
           </p>
         </div>
@@ -1161,27 +1161,27 @@ export function ZiweiReportPanel({ report }: { report: SavedReport }) {
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <h4 className="rounded bg-[#3B1B66] px-4 py-2 font-semibold text-white">三、关键宫位专业拆解</h4>
-            <p className="mt-3 text-sm leading-6 text-[#334155] font-medium">以下内容直接读取本盘十二宫星曜与四化，不使用固定示例文案。</p>
+            <p className="mt-3 text-sm leading-6 text-white/75 font-medium">以下内容直接读取本盘十二宫星曜与四化，不使用固定示例文案。</p>
           </div>
           <span className="rounded bg-[#EFE6FF] px-3 py-2 text-xs font-semibold text-[#3B1B66]">{chart?.engine ? "真实排盘" : "基础预览"}</span>
         </div>
         <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
           {keyPalaceCards.map(({ title, badge, palace, note }) => (
-            <article key={title} className="rounded border border-[#C79A54]/25 bg-[#F5FAFA] p-4">
+            <article key={title} className="rounded border border-[#C79A54]/25 bg-[#13171A] p-4">
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C79A54]">{badge}</p>
                   <h5 className="mt-2 text-lg font-semibold text-[#3B1B66]">{title}</h5>
                 </div>
-                <span className="rounded bg-white px-2 py-1 text-xs font-semibold text-[#3B1B66]">{palace?.branch || "待"}</span>
+                <span className="rounded bg-[#0D1012]/90 px-2 py-1 text-xs font-semibold text-[#3B1B66]">{palace?.branch || "待"}</span>
               </div>
               <div className="mt-4 rounded border border-white bg-white/85 p-3">
-                <p className="text-sm font-semibold text-[#7A1F16]">{palace?.stars || "星曜待排盘"}</p>
-                <p className="mt-1 text-xs leading-5 text-[#334155] font-medium">辅曜：{palace?.minor || "待会照"} · 四化：{palace?.transform || "平"}</p>
+                <p className="text-sm font-semibold text-[#E8D4A8]">{palace?.stars || "星曜待排盘"}</p>
+                <p className="mt-1 text-xs leading-5 text-white/75 font-medium">辅曜：{palace?.minor || "待会照"} · 四化：{palace?.transform || "平"}</p>
                 {palace?.flying?.length ? <p className="mt-1 text-xs leading-5 text-[#3B1B66]/70">飞化：{palace.flying.slice(0, 4).join(" · ")}</p> : null}
               </div>
-              <p className="mt-3 text-sm leading-6 text-[#1E293B] font-semibold">{palace?.summary || note}</p>
-              <p className="mt-3 rounded bg-white px-3 py-2 text-xs leading-5 text-[#334155] font-medium">{note}</p>
+              <p className="mt-3 text-sm leading-6 text-white/90 font-semibold">{palace?.summary || note}</p>
+              <p className="mt-3 rounded bg-[#0D1012]/90 px-3 py-2 text-xs leading-5 text-white/75 font-medium">{note}</p>
             </article>
           ))}
         </div>
@@ -1192,7 +1192,7 @@ export function ZiweiReportPanel({ report }: { report: SavedReport }) {
           <div className="grid gap-5 bg-[#3B1B66] p-5 text-white lg:grid-cols-[1fr_0.8fr]">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#C79A54]">Zi Wei Strategy Report</p>
-              <h4 className="mt-3 text-3xl font-semibold text-[#0F172A] font-bold">四、AI 逐宫策略解读</h4>
+              <h4 className="mt-3 text-3xl font-semibold text-white font-bold">四、AI 逐宫策略解读</h4>
               <p className="mt-3 max-w-2xl text-sm leading-7 text-white/72">
                 以下 10 节根据本盘十二宫、星曜、四化与大限节奏整理，采用“盘面依据 → 白话判断 → 风险警示 → 行动清单”的正式报告结构。
               </p>
@@ -1214,9 +1214,9 @@ export function ZiweiReportPanel({ report }: { report: SavedReport }) {
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C79A54]">Core Reading</p>
-                  <h5 className="mt-2 text-2xl font-semibold text-[#3B1B66] text-[#0F172A] font-bold">{structuredSections[0].title}</h5>
+                  <h5 className="mt-2 text-2xl font-semibold text-[#3B1B66] text-white font-bold">{structuredSections[0].title}</h5>
                 </div>
-                <span className="rounded-full border border-[#C79A54]/40 bg-white px-4 py-2 text-xs font-semibold text-[#3B1B66]">命盘主轴</span>
+                <span className="rounded-full border border-[#C79A54]/40 bg-[#0D1012]/90 px-4 py-2 text-xs font-semibold text-[#3B1B66]">命盘主轴</span>
               </div>
               <div className="mt-4 grid gap-3 lg:grid-cols-2">{renderReportParagraphs(structuredSections[0].content)}</div>
             </article>
@@ -1256,8 +1256,8 @@ export function ZiweiReportPanel({ report }: { report: SavedReport }) {
           ["使用提醒", "紫微报告适合做长期规划和自我觉察；重大投资、医疗、法律事项仍应咨询对应专业人士。"]
         ].map(([title, content]) => (
           <article key={title} className="rounded border border-[#C79A54]/35 bg-white/85 p-4">
-            <h4 className="font-semibold text-[#3B1B66] text-[#0F172A] font-bold">{title}</h4>
-            <p className="mt-3 text-sm leading-6 text-[#1E293B] font-semibold">{content}</p>
+            <h4 className="font-semibold text-[#3B1B66] text-white font-bold">{title}</h4>
+            <p className="mt-3 text-sm leading-6 text-white/90 font-semibold">{content}</p>
           </article>
         ))}
       </section>
@@ -1266,12 +1266,12 @@ export function ZiweiReportPanel({ report }: { report: SavedReport }) {
         <h4 className="rounded bg-[#3B1B66] px-4 py-2 font-semibold text-white">五、大限运势表</h4>
         <div className="mt-4 overflow-x-auto rounded border border-[#C79A54]/25">
           <table className="w-full min-w-[840px] text-left text-sm">
-            <thead className="bg-[#F5FAFA] text-[#3B1B66]">
+            <thead className="bg-[#13171A] text-[#3B1B66]">
               <tr>{["年龄", "宫位", "主星", "运势简评"].map((head) => <th key={head} className="px-3 py-2">{head}</th>)}</tr>
             </thead>
             <tbody className="divide-y divide-[#C79A54]/15">
               {luckRows.map((row) => (
-                <tr key={row.join("-")}>{row.map((cell) => <td key={cell} className="px-3 py-2 text-[#1E293B] font-semibold">{cell}</td>)}</tr>
+                <tr key={row.join("-")}>{row.map((cell) => <td key={cell} className="px-3 py-2 text-white/90 font-semibold">{cell}</td>)}</tr>
               ))}
             </tbody>
           </table>
@@ -1282,7 +1282,7 @@ export function ZiweiReportPanel({ report }: { report: SavedReport }) {
         <h4 className="rounded bg-[#3B1B66] px-4 py-2 font-semibold text-white">六、未来十年流年</h4>
         <div className="mt-4 overflow-x-auto rounded border border-[#C79A54]/25">
           <table className="w-full min-w-[980px] text-left text-sm">
-            <thead className="bg-[#F5FAFA] text-[#3B1B66]">
+            <thead className="bg-[#13171A] text-[#3B1B66]">
               <tr>{["年份", "触发宫位", "主题", "事业", "财运", "感情", "提醒"].map((head) => <th key={head} className="px-3 py-2">{head}</th>)}</tr>
             </thead>
             <tbody className="divide-y divide-[#C79A54]/15">
@@ -1291,10 +1291,10 @@ export function ZiweiReportPanel({ report }: { report: SavedReport }) {
                   <td className="px-3 py-2 font-semibold">{row.year}</td>
                   <td className="px-3 py-2 text-[#3B1B66]">{row.palace}</td>
                   <td className="px-3 py-2">{row.theme}</td>
-                  <td className="px-3 py-2 text-[#1E293B] font-semibold">{row.career}</td>
-                  <td className="px-3 py-2 text-[#1E293B] font-semibold">{row.wealth}</td>
-                  <td className="px-3 py-2 text-[#1E293B] font-semibold">{row.relationship}</td>
-                  <td className="px-3 py-2 text-[#1E293B] font-semibold">{row.reminder}</td>
+                  <td className="px-3 py-2 text-white/90 font-semibold">{row.career}</td>
+                  <td className="px-3 py-2 text-white/90 font-semibold">{row.wealth}</td>
+                  <td className="px-3 py-2 text-white/90 font-semibold">{row.relationship}</td>
+                  <td className="px-3 py-2 text-white/90 font-semibold">{row.reminder}</td>
                 </tr>
               ))}
             </tbody>
@@ -1307,9 +1307,9 @@ export function ZiweiReportPanel({ report }: { report: SavedReport }) {
           <h4 className="rounded bg-[#3B1B66] px-4 py-2 font-semibold text-white">七、评分摘要</h4>
           <div className="mt-4 grid grid-cols-2 gap-3">
             {scoreRows.map(([label, score]) => (
-              <div key={label} className="rounded border border-[#C79A54]/20 bg-[#F5FAFA] p-3 text-center">
-                <p className="text-3xl font-semibold text-[#3B1B66] text-[#0F172A] font-bold">{score}</p>
-                <p className="mt-1 text-xs text-[#334155] font-medium">{label}</p>
+              <div key={label} className="rounded border border-[#C79A54]/20 bg-[#13171A] p-3 text-center">
+                <p className="text-3xl font-semibold text-[#3B1B66] text-white font-bold">{score}</p>
+                <p className="mt-1 text-xs text-white/75 font-medium">{label}</p>
               </div>
             ))}
           </div>
@@ -1327,13 +1327,13 @@ export function ZiweiReportPanel({ report }: { report: SavedReport }) {
               ["幸运数字", "5、6、8。"],
               ["风水建议", "办公桌后方宜稳，文件区分明，财务资料不可杂乱。"]
             ].map(([label, content]) => (
-              <div key={label} className="rounded border border-[#C79A54]/20 bg-[#F5FAFA] p-3">
-                <p className="font-semibold text-[#3B1B66] text-[#0F172A] font-bold">{label}</p>
-                <p className="mt-1 text-sm leading-6 text-[#1E293B] font-semibold">{content}</p>
+              <div key={label} className="rounded border border-[#C79A54]/20 bg-[#13171A] p-3">
+                <p className="font-semibold text-[#3B1B66] text-white font-bold">{label}</p>
+                <p className="mt-1 text-sm leading-6 text-white/90 font-semibold">{content}</p>
               </div>
             ))}
           </div>
-          <p className="mt-4 rounded bg-[#fff4d6] p-3 text-xs leading-5 text-[#1E293B] font-semibold">{ziweiDisclaimer}</p>
+          <p className="mt-4 rounded bg-[#fff4d6] p-3 text-xs leading-5 text-white/90 font-semibold">{ziweiDisclaimer}</p>
         </div>
       </section>
     </div>
@@ -1352,21 +1352,21 @@ export function MeihuaReportPanel({ report }: { report: SavedReport }) {
         <div className="grid gap-4 xl:grid-cols-[0.8fr_1.2fr_0.8fr]">
           <div>
             <h4 className="rounded bg-[#7A1F16] px-4 py-2 font-semibold text-white">一、起卦说明</h4>
-            <div className="mt-3 space-y-2 text-sm leading-6 text-[#1E293B] font-semibold">
+            <div className="mt-3 space-y-2 text-sm leading-6 text-white/90 font-semibold">
               <p>起卦方式：{modeLabel}</p>
               <p>数字：{input?.manualNumbers || "系统按时间取数"}</p>
               <p>起卦时间：{input?.divinationDateTime || "当前时间"}</p>
               <p>问题类别：{input ? meihuaCategoryLabels[input.questionCategory] : "综合"}</p>
             </div>
           </div>
-          <div className="rounded border border-[#C79A54]/25 bg-[#F5FAFA] p-4 text-center">
-            <p className="text-6xl text-[#063F4A] text-[#0F172A] font-bold">☯</p>
-            <p className="mt-3 text-lg font-semibold text-[#7A1F16]">本卦：天地否 · 变卦：地山谦</p>
-            <p className="mt-2 text-sm leading-6 text-[#1E293B] font-semibold">上卦乾，下卦坤，动爻上六。先闭塞后转谦，宜以柔化刚，等待时机。</p>
+          <div className="rounded border border-[#C79A54]/25 bg-[#13171A] p-4 text-center">
+            <p className="text-6xl text-[#E8D4A8] text-white font-bold">☯</p>
+            <p className="mt-3 text-lg font-semibold text-[#E8D4A8]">本卦：天地否 · 变卦：地山谦</p>
+            <p className="mt-2 text-sm leading-6 text-white/90 font-semibold">上卦乾，下卦坤，动爻上六。先闭塞后转谦，宜以柔化刚，等待时机。</p>
           </div>
-          <div className="rounded border border-[#C79A54]/25 bg-white p-4">
-            <p className="font-semibold text-[#063F4A] text-[#0F172A] font-bold">占问事项</p>
-            <p className="mt-2 text-sm leading-6 text-[#1E293B] font-semibold">{question}</p>
+          <div className="rounded border border-[#C79A54]/25 bg-[#0D1012]/90 p-4">
+            <p className="font-semibold text-[#E8D4A8] text-white font-bold">占问事项</p>
+            <p className="mt-2 text-sm leading-6 text-white/90 font-semibold">{question}</p>
           </div>
         </div>
       </section>
@@ -1376,19 +1376,19 @@ export function MeihuaReportPanel({ report }: { report: SavedReport }) {
           <h4 className="rounded bg-[#7A1F16] px-4 py-2 font-semibold text-white">二、本卦 · 当前局势</h4>
           <HexagramLines lines={getMeihuaHexagramLines("main")} />
           <div className="grid gap-2 text-sm md:grid-cols-2">
-            <p className="rounded bg-[#F5FAFA] p-3 text-[#0F172A] font-bold">上卦：乾（金）</p>
-            <p className="rounded bg-[#F5FAFA] p-3 text-[#0F172A] font-bold">下卦：坤（土）</p>
+            <p className="rounded bg-[#13171A] p-3 text-white font-bold">上卦：乾（金）</p>
+            <p className="rounded bg-[#13171A] p-3 text-white font-bold">下卦：坤（土）</p>
           </div>
-          <p className="mt-3 text-sm leading-6 text-[#1E293B] font-semibold">天地否象，主上下不交、沟通未通。当前宜先守住节奏，厘清事实和资源，不宜急于硬推。</p>
+          <p className="mt-3 text-sm leading-6 text-white/90 font-semibold">天地否象，主上下不交、沟通未通。当前宜先守住节奏，厘清事实和资源，不宜急于硬推。</p>
         </article>
         <article className="rounded border border-[#C79A54]/40 bg-white/85 p-4">
           <h4 className="rounded bg-[#7A1F16] px-4 py-2 font-semibold text-white">三、变卦 · 未来趋势</h4>
           <HexagramLines lines={getMeihuaHexagramLines("change")} />
           <div className="grid gap-2 text-sm md:grid-cols-2">
-            <p className="rounded bg-[#F5FAFA] p-3 text-[#0F172A] font-bold">上卦：坤（土）</p>
-            <p className="rounded bg-[#F5FAFA] p-3 text-[#0F172A] font-bold">下卦：艮（土）</p>
+            <p className="rounded bg-[#13171A] p-3 text-white font-bold">上卦：坤（土）</p>
+            <p className="rounded bg-[#13171A] p-3 text-white font-bold">下卦：艮（土）</p>
           </div>
-          <p className="mt-3 text-sm leading-6 text-[#1E293B] font-semibold">地山谦象，未来靠降低姿态、稳住承诺、逐步推进而得转机。越急越堵，越稳越通。</p>
+          <p className="mt-3 text-sm leading-6 text-white/90 font-semibold">地山谦象，未来靠降低姿态、稳住承诺、逐步推进而得转机。越急越堵，越稳越通。</p>
         </article>
       </section>
 
@@ -1400,8 +1400,8 @@ export function MeihuaReportPanel({ report }: { report: SavedReport }) {
           ["七、时机预测", "短线宜先整理，3-7 天内适合沟通确认，15-30 天内可进入下一步执行窗口。"]
         ].map(([title, content]) => (
           <article key={title} className="rounded border border-[#C79A54]/35 bg-white/85 p-4">
-            <h4 className="font-semibold text-[#7A1F16] text-[#0F172A] font-bold">{title}</h4>
-            <p className="mt-3 text-sm leading-6 text-[#1E293B] font-semibold">{content}</p>
+            <h4 className="font-semibold text-[#E8D4A8] text-white font-bold">{title}</h4>
+            <p className="mt-3 text-sm leading-6 text-white/90 font-semibold">{content}</p>
           </article>
         ))}
       </section>
@@ -1410,9 +1410,9 @@ export function MeihuaReportPanel({ report }: { report: SavedReport }) {
         <h4 className="rounded bg-[#7A1F16] px-4 py-2 font-semibold text-white">八、综合解读</h4>
         <div className="mt-4 grid gap-3 md:grid-cols-3">
           {normalizedReportContent(report).sections.map((section) => (
-            <div key={section.title} className="rounded border border-[#C79A54]/20 bg-[#F5FAFA] p-4">
-              <p className="font-semibold text-[#063F4A] text-[#0F172A] font-bold">{section.title}</p>
-              <p className="mt-2 text-sm leading-6 text-[#1E293B] font-semibold">{section.content}</p>
+            <div key={section.title} className="rounded border border-[#C79A54]/20 bg-[#13171A] p-4">
+              <p className="font-semibold text-[#E8D4A8] text-white font-bold">{section.title}</p>
+              <p className="mt-2 text-sm leading-6 text-white/90 font-semibold">{section.content}</p>
             </div>
           ))}
         </div>
@@ -1423,9 +1423,9 @@ export function MeihuaReportPanel({ report }: { report: SavedReport }) {
           <h4 className="rounded bg-[#7A1F16] px-4 py-2 font-semibold text-white">九、评分摘要</h4>
           <div className="mt-4 grid grid-cols-2 gap-3">
             {scoreRows.map(([label, score]) => (
-              <div key={label} className="rounded border border-[#C79A54]/20 bg-[#F5FAFA] p-3 text-center">
-                <p className="text-3xl font-semibold text-[#063F4A] text-[#0F172A] font-bold">{score}</p>
-                <p className="mt-1 text-xs text-[#334155] font-medium">{label}</p>
+              <div key={label} className="rounded border border-[#C79A54]/20 bg-[#13171A] p-3 text-center">
+                <p className="text-3xl font-semibold text-[#E8D4A8] text-white font-bold">{score}</p>
+                <p className="mt-1 text-xs text-white/75 font-medium">{label}</p>
               </div>
             ))}
           </div>
@@ -1441,13 +1441,13 @@ export function MeihuaReportPanel({ report }: { report: SavedReport }) {
               ["现在要做", "整理证据、确认目标、约定下一步时间。"],
               ["暂时避免", "冲动签约、夜间决策、口头承诺过多。"]
             ].map(([label, content]) => (
-              <div key={label} className="rounded border border-[#C79A54]/20 bg-[#F5FAFA] p-3">
-                <p className="font-semibold text-[#063F4A] text-[#0F172A] font-bold">{label}</p>
-                <p className="mt-1 text-sm leading-6 text-[#1E293B] font-semibold">{content}</p>
+              <div key={label} className="rounded border border-[#C79A54]/20 bg-[#13171A] p-3">
+                <p className="font-semibold text-[#E8D4A8] text-white font-bold">{label}</p>
+                <p className="mt-1 text-sm leading-6 text-white/90 font-semibold">{content}</p>
               </div>
             ))}
           </div>
-          <p className="mt-4 rounded bg-[#fff4d6] p-3 text-xs leading-5 text-[#1E293B] font-semibold">{meihuaDisclaimer}</p>
+          <p className="mt-4 rounded bg-[#fff4d6] p-3 text-xs leading-5 text-white/90 font-semibold">{meihuaDisclaimer}</p>
         </div>
       </section>
     </div>
@@ -1513,7 +1513,7 @@ export function FullReportView({ report, memberProfile, onClose }: { report: Sav
             <span className="rounded bg-white/10 px-3 py-2 text-sm font-semibold">Desktop / Mobile Preview</span>
             <button type="button" onClick={() => window.print()} className="rounded bg-white/10 px-3 py-2 text-sm font-semibold">导出 PDF</button>
             <button type="button" onClick={() => downloadReportJpg(report, memberProfile)} className="rounded bg-white/10 px-3 py-2 text-sm font-semibold">下载 JPG</button>
-            <button type="button" onClick={() => downloadReportSvg(report, memberProfile)} className="rounded bg-[#C79A54] px-3 py-2 text-sm font-semibold text-[#063F4A]">下载 SVG</button>
+            <button type="button" onClick={() => downloadReportSvg(report, memberProfile)} className="rounded bg-[#C79A54] px-3 py-2 text-sm font-semibold text-[#050607]">下载 SVG</button>
             <button type="button" onClick={onClose} className="grid size-10 place-items-center rounded bg-white/10" aria-label="关闭报告">
               <X className="size-5" />
             </button>
@@ -1521,20 +1521,16 @@ export function FullReportView({ report, memberProfile, onClose }: { report: Sav
         </div>
 
         <article
-          className="report-print-area rounded border-4 border-[#C79A54] bg-[#fffaf0] p-5 text-[#102F38] shadow-2xl md:p-8"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at 12% 8%, rgba(199,154,84,.12), transparent 26%), radial-gradient(circle at 88% 12%, rgba(6,63,74,.08), transparent 25%), linear-gradient(135deg, rgba(255,255,255,.72), rgba(255,250,240,.92))"
-          }}
+          className="report-print-area rounded-2xl border-2 border-[#C79A54]/50 bg-[#0D1012] p-4 text-white shadow-2xl md:p-8"
         >
           <header className="grid gap-5 border-b-2 border-[#C79A54]/45 pb-5 md:grid-cols-[0.72fr_1.15fr_0.78fr] md:items-center">
             <div>
               <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#C79A54]">AI Feng Shui Master</p>
-              <h1 className="mt-3 text-5xl font-semibold leading-tight text-[#063F4A] text-[#0F172A] font-bold">{finalName}</h1>
-              <p className="mt-3 text-sm leading-6 text-[#334155] font-medium">专业命理合参 · 趋势判断 · 行动建议</p>
+              <h1 className="mt-3 text-5xl font-semibold leading-tight text-[#E8D4A8] text-white font-bold">{finalName}</h1>
+              <p className="mt-3 text-sm leading-6 text-white/75 font-medium">专业命理合参 · 趋势判断 · 行动建议</p>
             </div>
             <div className="text-sm leading-7">
-              <h2 className="text-center text-4xl font-semibold tracking-[0.12em] text-[#063F4A]">{reportHeading}</h2>
+              <h2 className="text-center text-4xl font-semibold tracking-[0.12em] text-[#E8D4A8]">{reportHeading}</h2>
               <div className="mt-4 grid gap-1 rounded border border-[#C79A54]/25 bg-white/70 p-4">
                 <p>公历：{finalBirthDate || "未填写"}　{finalBirthTime || "未填写"}　{finalHourBranch}</p>
                 <p>农历：{finalLunarDate}</p>
@@ -1545,22 +1541,22 @@ export function FullReportView({ report, memberProfile, onClose }: { report: Sav
               </div>
             </div>
             <div className="rounded border border-[#C79A54]/25 bg-white/70 p-4 text-sm leading-6">
-              <p className="font-semibold text-[#063F4A] text-[#0F172A] font-bold">命理格言</p>
-              <p className="mt-2 text-[#1E293B] font-semibold text-[#0F172A] font-bold">命由天定，运由己造。知命而乐，修身而行，趋吉避凶，福慧双修。</p>
+              <p className="font-semibold text-[#E8D4A8] text-white font-bold">命理格言</p>
+              <p className="mt-2 text-white/90 font-semibold text-white font-bold">命由天定，运由己造。知命而乐，修身而行，趋吉避凶，福慧双修。</p>
             </div>
           </header>
 
           <section className="mt-5 grid gap-4 xl:grid-cols-[1.15fr_0.85fr]">
-            <div className="rounded border border-[#C79A54]/35 bg-white/80 p-4">
+            <div className="rounded border border-[#C79A54]/35 bg-[#13171A]/85 p-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <h3 className="text-xl font-semibold text-[#063F4A]">报告核心摘要</h3>
-                <span className="rounded bg-[#C79A54]/18 px-3 py-1 text-xs font-semibold text-[#063F4A]">Professional Reading</span>
+                <h3 className="text-xl font-semibold text-[#E8D4A8]">报告核心摘要</h3>
+                <span className="rounded bg-[#C79A54]/18 px-3 py-1 text-xs font-semibold text-[#E8D4A8]">Professional Reading</span>
               </div>
               <div className="mt-4 grid gap-3 md:grid-cols-3">
                 {executiveSummary.map(([label, content]) => (
-                  <div key={label} className="rounded border border-[#C79A54]/20 bg-[#F5FAFA] p-3">
+                  <div key={label} className="rounded border border-[#C79A54]/20 bg-[#13171A] p-3">
                     <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#C79A54]">{label}</p>
-                    <p className="mt-2 line-clamp-5 text-sm leading-6 text-[#1E293B] font-semibold">{content}</p>
+                    <p className="mt-2 line-clamp-5 text-sm leading-6 text-white/90 font-semibold">{content}</p>
                   </div>
                 ))}
               </div>
@@ -1571,7 +1567,7 @@ export function FullReportView({ report, memberProfile, onClose }: { report: Sav
                 {professionalMetrics.map(([label, score]) => (
                   <div key={label} className="rounded border border-white/10 bg-white/8 p-3">
                     <p className="text-xs text-white/85 font-medium">{label}</p>
-                    <p className="mt-1 text-2xl font-semibold text-[#E8D4A8] text-[#0F172A] font-bold">{score}</p>
+                    <p className="mt-1 text-2xl font-semibold text-[#E8D4A8] text-white font-bold">{score}</p>
                   </div>
                 ))}
               </div>
@@ -1579,66 +1575,66 @@ export function FullReportView({ report, memberProfile, onClose }: { report: Sav
           </section>
 
           <section className="mt-5 grid gap-4 xl:grid-cols-[0.82fr_1.18fr]">
-            <div className="rounded border border-[#C79A54]/35 bg-white/80 p-4">
+            <div className="rounded border border-[#C79A54]/35 bg-[#13171A]/85 p-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <h3 className="text-xl font-semibold text-[#063F4A]">报告目录</h3>
-                <span className="rounded bg-[#F5FAFA] px-3 py-1 text-xs font-semibold text-[#334155] font-medium">阅读路径</span>
+                <h3 className="text-xl font-semibold text-[#E8D4A8]">报告目录</h3>
+                <span className="rounded bg-[#13171A] px-3 py-1 text-xs font-semibold text-white/75 font-medium">阅读路径</span>
               </div>
               <div className="mt-4 grid gap-2">
                 {tableOfContents.map((item, index) => (
-                  <div key={`${item}-${index}`} className="flex items-center gap-3 rounded border border-[#C79A54]/18 bg-[#F5FAFA] px-3 py-2">
+                  <div key={`${item}-${index}`} className="flex items-center gap-3 rounded border border-[#C79A54]/18 bg-[#13171A] px-3 py-2">
                     <span className="grid size-7 shrink-0 place-items-center rounded-full bg-[#063F4A] text-xs font-semibold text-white">{index + 1}</span>
-                    <span className="text-sm font-semibold text-[#063F4A]">{item}</span>
+                    <span className="text-sm font-semibold text-[#E8D4A8]">{item}</span>
                   </div>
                 ))}
               </div>
             </div>
-            <div className="rounded border border-[#C79A54]/35 bg-white/80 p-4">
+            <div className="rounded border border-[#C79A54]/35 bg-[#13171A]/85 p-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <h3 className="text-xl font-semibold text-[#063F4A]">重点结论页</h3>
-                <span className="rounded bg-[#C79A54]/18 px-3 py-1 text-xs font-semibold text-[#063F4A]">先看结论，再看细节</span>
+                <h3 className="text-xl font-semibold text-[#E8D4A8]">重点结论页</h3>
+                <span className="rounded bg-[#C79A54]/18 px-3 py-1 text-xs font-semibold text-[#E8D4A8]">先看结论，再看细节</span>
               </div>
               <div className="mt-4 grid gap-3 md:grid-cols-2">
                 {keyConclusionCards.map(([label, content]) => (
-                  <div key={label} className="rounded border-l-4 border-[#C79A54] bg-[#F5FAFA] p-4">
-                    <p className="text-sm font-semibold text-[#7A1F16]">{label}</p>
-                    <p className="mt-2 line-clamp-4 text-sm leading-6 text-[#1E293B] font-semibold">{content}</p>
+                  <div key={label} className="rounded border-l-4 border-[#C79A54] bg-[#13171A] p-4">
+                    <p className="text-sm font-semibold text-[#E8D4A8]">{label}</p>
+                    <p className="mt-2 line-clamp-4 text-sm leading-6 text-white/90 font-semibold">{content}</p>
                   </div>
                 ))}
               </div>
             </div>
           </section>
 
-          <section className="mt-5 rounded border border-[#C79A54]/35 bg-white/80 p-4">
+          <section className="mt-5 rounded border border-[#C79A54]/35 bg-[#13171A]/85 p-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h3 className="text-xl font-semibold text-[#063F4A]">7 日通关计划</h3>
-              <span className="rounded bg-[#fff4d6] px-3 py-1 text-xs font-semibold text-[#7A1F16]">把建议变成每天可做的动作</span>
+              <h3 className="text-xl font-semibold text-[#E8D4A8]">7 日通关计划</h3>
+              <span className="rounded bg-[#fff4d6] px-3 py-1 text-xs font-semibold text-[#E8D4A8]">把建议变成每天可做的动作</span>
             </div>
             <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-7">
               {sevenDayPlan.map(([day, title, content]) => (
-                <div key={day} className="rounded border border-[#C79A54]/20 bg-[#F5FAFA] p-3">
+                <div key={day} className="rounded border border-[#C79A54]/20 bg-[#13171A] p-3">
                   <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#C79A54]">{day}</p>
-                  <p className="mt-2 font-semibold text-[#063F4A] text-[#0F172A] font-bold">{title}</p>
-                  <p className="mt-2 text-xs leading-5 text-[#1E293B] font-semibold">{content}</p>
+                  <p className="mt-2 font-semibold text-[#E8D4A8] text-white font-bold">{title}</p>
+                  <p className="mt-2 text-xs leading-5 text-white/90 font-semibold">{content}</p>
                 </div>
               ))}
             </div>
           </section>
 
           <section className="mt-5 grid gap-4 xl:grid-cols-[0.95fr_1.05fr]">
-            <div className="rounded border border-[#C79A54]/35 bg-white/80 p-4">
+            <div className="rounded border border-[#C79A54]/35 bg-[#13171A]/85 p-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <h3 className="text-xl font-semibold text-[#063F4A]">风险雷达</h3>
+                <h3 className="text-xl font-semibold text-[#E8D4A8]">风险雷达</h3>
                 <span className="rounded bg-[#7A1F16] px-3 py-1 text-xs font-semibold text-white">先避凶，再取势</span>
               </div>
               <div className="mt-4 grid gap-3">
                 {riskRadar.map(([label, level, content]) => (
-                  <div key={label} className="rounded border border-[#C79A54]/20 bg-[#F5FAFA] p-3">
+                  <div key={label} className="rounded border border-[#C79A54]/20 bg-[#13171A] p-3">
                     <div className="flex items-center justify-between gap-3">
-                      <p className="font-semibold text-[#063F4A] text-[#0F172A] font-bold">{label}</p>
-                      <span className="rounded bg-[#fff4d6] px-2 py-1 text-xs font-semibold text-[#7A1F16]">风险 {level}</span>
+                      <p className="font-semibold text-[#E8D4A8] text-white font-bold">{label}</p>
+                      <span className="rounded bg-[#fff4d6] px-2 py-1 text-xs font-semibold text-[#E8D4A8]">风险 {level}</span>
                     </div>
-                    <p className="mt-2 text-sm leading-6 text-[#1E293B] font-semibold">{content}</p>
+                    <p className="mt-2 text-sm leading-6 text-white/90 font-semibold">{content}</p>
                   </div>
                 ))}
               </div>
@@ -1656,16 +1652,16 @@ export function FullReportView({ report, memberProfile, onClose }: { report: Sav
             </div>
           </section>
 
-          <section className="mt-5 rounded border border-[#C79A54]/35 bg-white/80 p-4">
+          <section className="mt-5 rounded border border-[#C79A54]/35 bg-[#13171A]/85 p-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h3 className="text-xl font-semibold text-[#063F4A]">开运解决方案</h3>
-              <span className="rounded bg-[#C79A54]/18 px-3 py-1 text-xs font-semibold text-[#063F4A]">空间 · 颜色 · 仪式 · 产品 · 咨询</span>
+              <h3 className="text-xl font-semibold text-[#E8D4A8]">开运解决方案</h3>
+              <span className="rounded bg-[#C79A54]/18 px-3 py-1 text-xs font-semibold text-[#E8D4A8]">空间 · 颜色 · 仪式 · 产品 · 咨询</span>
             </div>
             <div className="mt-4 grid gap-3 md:grid-cols-5">
               {solutionStack.map(([label, content]) => (
-                <div key={label} className="rounded border border-[#C79A54]/20 bg-[#F5FAFA] p-3">
-                  <p className="font-semibold text-[#7A1F16] text-[#0F172A] font-bold">{label}</p>
-                  <p className="mt-2 text-xs leading-5 text-[#1E293B] font-semibold">{content}</p>
+                <div key={label} className="rounded border border-[#C79A54]/20 bg-[#13171A] p-3">
+                  <p className="font-semibold text-[#E8D4A8] text-white font-bold">{label}</p>
+                  <p className="mt-2 text-xs leading-5 text-white/90 font-semibold">{content}</p>
                 </div>
               ))}
             </div>
@@ -1683,14 +1679,14 @@ export function FullReportView({ report, memberProfile, onClose }: { report: Sav
             <div className="grid gap-5 p-5 md:grid-cols-[0.85fr_1.15fr] md:p-6">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C79A54]">Next Step</p>
-                <h3 className="mt-3 text-2xl font-semibold text-[#0F172A] font-bold">报告不是终点，而是下一步成交入口</h3>
+                <h3 className="mt-3 text-2xl font-semibold text-white font-bold">报告不是终点，而是下一步成交入口</h3>
                 <p className="mt-3 text-sm leading-6 text-white/66">
                   根据这份报告的风险、机会和行动路线，可继续生成更具体的开运方案、预约大师判断，或选择适合的产品与课程。
                 </p>
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
                 {[
-                  ["生成开运方案", "把颜色、方位、行为与 7 日计划变成执行清单", "bg-[#C79A54] text-[#063F4A]"],
+                  ["生成开运方案", "把颜色、方位、行为与 7 日计划变成执行清单", "bg-[#C79A54] text-[#050607]"],
                   ["预约易玺大师", "针对事业、财富、关系或企业布局做真人判断", "bg-white/10 text-white"],
                   ["推荐相关产品", "按报告主题推荐九运香、水晶、办公室布局用品", "bg-white/10 text-white"],
                   ["下载 JPG / PDF", "保存报告并分享给家人、客户或团队", "bg-white/10 text-white"]
@@ -1701,7 +1697,7 @@ export function FullReportView({ report, memberProfile, onClose }: { report: Sav
                     onClick={title.includes("下载") ? () => downloadReportJpg(report, memberProfile) : undefined}
                     className={`rounded-xl border border-white/10 p-4 text-left shadow-sm transition hover:-translate-y-0.5 ${tone}`}
                   >
-                    <p className="font-semibold text-[#0F172A] font-bold">{title}</p>
+                    <p className="font-semibold text-white font-bold">{title}</p>
                     <p className="mt-2 text-xs leading-5 opacity-75">{desc}</p>
                   </button>
                 ))}
@@ -1709,13 +1705,13 @@ export function FullReportView({ report, memberProfile, onClose }: { report: Sav
             </div>
           </section>
 
-          <footer className="mt-5 border-t border-[#C79A54]/35 pt-4 text-center text-xs leading-5 text-[#334155] font-medium">
+          <footer className="mt-5 border-t border-[#C79A54]/35 pt-4 text-center text-xs leading-5 text-white/75 font-medium">
             注：本报告基于传统命理学理与 AI 辅助分析，仅供文化参考、自我觉察与个人规划，不构成金融、法律、医疗或其他专业建议。
           </footer>
         </article>
         <div className="no-print fixed inset-x-3 bottom-3 z-20 grid grid-cols-4 gap-2 rounded-2xl border border-[#C79A54]/35 bg-[#063F4A]/95 p-2 text-white shadow-2xl backdrop-blur md:hidden">
           <button type="button" onClick={() => window.print()} className="rounded-xl bg-white/10 px-2 py-3 text-xs font-semibold">PDF</button>
-          <button type="button" onClick={() => downloadReportJpg(report, memberProfile)} className="rounded-xl bg-[#C79A54] px-2 py-3 text-xs font-semibold text-[#063F4A]">JPG</button>
+          <button type="button" onClick={() => downloadReportJpg(report, memberProfile)} className="rounded-xl bg-[#C79A54] px-2 py-3 text-xs font-semibold text-[#050607]">JPG</button>
           <button type="button" onClick={() => downloadReportSvg(report, memberProfile)} className="rounded-xl bg-white/10 px-2 py-3 text-xs font-semibold">SVG</button>
           <button type="button" onClick={onClose} className="rounded-xl bg-white/10 px-2 py-3 text-xs font-semibold">关闭</button>
         </div>
@@ -1728,13 +1724,13 @@ export function CreditPreview({ points, cost, message }: { points: number; cost:
   const enough = points >= cost;
 
   return (
-    <div className="mt-3 grid gap-2 rounded border border-[#C79A54]/25 bg-white px-3 py-3 text-xs leading-5 md:grid-cols-3">
-      <span className="font-semibold text-[#063F4A] text-[#0F172A] font-bold">当前：{points.toLocaleString("en-US")} 点</span>
-      <span className="font-semibold text-[#7A1F16] text-[#0F172A] font-bold">本次扣点：{cost.toLocaleString("en-US")} 点</span>
-      <span className={enough ? "font-semibold text-[#063F4A]" : "font-semibold text-[#7A1F16]"}>
+    <div className="mt-3 grid gap-2 rounded border border-[#C79A54]/25 bg-[#0D1012]/90 px-3 py-3 text-xs leading-5 md:grid-cols-3">
+      <span className="font-semibold text-[#E8D4A8] text-white font-bold">当前：{points.toLocaleString("en-US")} 点</span>
+      <span className="font-semibold text-[#E8D4A8] text-white font-bold">本次扣点：{cost.toLocaleString("en-US")} 点</span>
+      <span className={enough ? "font-semibold text-[#E8D4A8]" : "font-semibold text-[#E8D4A8]"}>
         生成后：{Math.max(points - cost, 0).toLocaleString("en-US")} 点
       </span>
-      <span className={`md:col-span-3 ${enough ? "text-[#334155] font-medium" : "font-semibold text-[#7A1F16]"}`}>{message}</span>
+      <span className={`md:col-span-3 ${enough ? "text-white/75 font-medium" : "font-semibold text-[#E8D4A8]"}`}>{message}</span>
     </div>
   );
 }

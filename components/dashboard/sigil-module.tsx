@@ -6,6 +6,7 @@ import { CeremonialLoader } from "@/components/ceremonial-loader";
 import { createBrowserSupabaseClient } from "@/lib/supabase/client";
 import { StatusPill } from "@/components/shell";
 import { EmptyStateCard } from "@/components/dashboard/shared";
+import { useCreditConfirm } from "@/components/dashboard/credit-confirm-sheet";
 
 const sigilStorageKey = "ai-fengshui-sigil-vault";
 const recentModulesStorageKey = "ai-fengshui-recent-modules";
@@ -308,6 +309,7 @@ export function SigilModule({
   points: number;
   onSpendPoints: (amount: number, source?: string, description?: string) => boolean;
 }) {
+  const { requestConfirm } = useCreditConfirm();
   const [intent, setIntent] = useState("I AM EARNING STEADY MONEY EVERY WEEK");
   const [artifacts, setArtifacts] = useState<SigilArtifact[]>([]);
   const [selectedArtifact, setSelectedArtifact] = useState<SigilArtifact | null>(null);
@@ -406,7 +408,12 @@ export function SigilModule({
         cost: baseArtifact.cost
       };
 
-      if (!onSpendPoints(sigilCost, "sigil_generation", "AI 生成 Sigil 符印")) {
+      const confirmed = await requestConfirm({
+        cost: sigilCost,
+        action: "AI 生成 Sigil 能量符印",
+        points
+      });
+      if (!confirmed || !onSpendPoints(sigilCost, "sigil_generation", "AI 生成 Sigil 符印")) {
         setError("已取消生成符印，未扣点。");
         return;
       }
@@ -426,12 +433,12 @@ export function SigilModule({
 
   return (
     <section className="grid gap-5 lg:grid-cols-[0.86fr_1.14fr]">
-      <div className="rounded border border-black/10 bg-white p-5 shadow-sm">
+      <div className="rounded border border-white/10 bg-[#0D1012]/90 p-5 shadow-sm">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#063F4A]">Sigil Studio</p>
-            <h2 className="mt-2 text-2xl font-semibold text-[#0F172A] font-bold">符印生成器</h2>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-[#334155] font-medium">
+            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#E8D4A8]">Sigil Studio</p>
+            <h2 className="mt-2 text-2xl font-semibold text-white font-bold">符印生成器</h2>
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-white/75 font-medium">
               输入一个正向意图，系统会生成一枚专属金色符印，并由 AI 解释符号意义、激活方式与行动锚点。
             </p>
           </div>
@@ -439,28 +446,28 @@ export function SigilModule({
         </div>
 
         <div className="mt-5">
-          <label htmlFor="sigil-intent" className="text-sm font-semibold text-[#1E293B] font-semibold">
+          <label htmlFor="sigil-intent" className="text-sm font-semibold text-white/90 font-semibold">
             Statement of Intent
           </label>
           <textarea
             id="sigil-intent"
             value={intent}
             onChange={(event) => setIntent(event.target.value)}
-            className="mt-2 min-h-28 w-full rounded border border-slate-300 bg-rice px-4 py-3 text-sm outline-none focus:border-[#063F4A] text-[#0F172A] font-semibold placeholder:text-[#64748B] placeholder:font-medium"
+            className="mt-2 min-h-28 w-full rounded border border-white/15 bg-[#13171A] px-4 py-3 text-sm outline-none focus:border-[#063F4A] text-white font-semibold placeholder:text-white/60 placeholder:font-medium"
             placeholder="例如：I AM EARNING STEADY MONEY EVERY WEEK"
           />
           <div
             className={`mt-3 rounded border p-3 text-sm ${
-              intentGuidance.ok ? "border-[#063F4A]/20 bg-[#DDEFF2] text-[#063F4A]" : "border-[#C79A54]/45 bg-[#C79A54]/10 text-[#1E293B] font-semibold"
+              intentGuidance.ok ? "border-[#063F4A]/20 bg-[#C79A54]/15 text-[#E8D4A8]" : "border-[#C79A54]/45 bg-[#C79A54]/10 text-white/90 font-semibold"
             }`}
           >
-            <p className="font-semibold text-[#0F172A] font-bold">{intentGuidance.ok ? "意图检查通过" : "意图需要改写"}</p>
+            <p className="font-semibold text-white font-bold">{intentGuidance.ok ? "意图检查通过" : "意图需要改写"}</p>
             <p className="mt-1 text-xs leading-5">{intentGuidance.message}</p>
             {!intentGuidance.ok ? (
               <button
                 type="button"
                 onClick={() => setIntent(intentGuidance.suggestion)}
-                className="mt-2 rounded bg-white px-3 py-1.5 text-xs font-semibold text-[#063F4A]"
+                className="mt-2 rounded bg-[#0D1012]/90 px-3 py-1.5 text-xs font-semibold text-[#E8D4A8]"
               >
                 使用建议句：{intentGuidance.suggestion}
               </button>
@@ -479,13 +486,13 @@ export function SigilModule({
           >
             {isGenerating ? "AI 正在解读符印..." : `消耗 ${sigilCost} 点生成 AI 符印`} <Sparkles className="size-4" />
           </button>
-          <span className="text-sm text-[#334155] font-medium">当前点数：{points.toLocaleString("en-US")} 点</span>
+          <span className="text-sm text-white/75 font-medium">当前点数：{points.toLocaleString("en-US")} 点</span>
         </div>
 
-        <div className="mt-6 rounded border border-black/10 bg-[#F5FAFA] p-4">
+        <div className="mt-6 rounded border border-white/10 bg-[#13171A] p-4">
           <div className="flex items-center gap-2">
-            <Archive className="size-4 text-[#063F4A]" />
-            <h3 className="font-semibold text-[#0F172A] font-bold">符印档案</h3>
+            <Archive className="size-4 text-[#E8D4A8]" />
+            <h3 className="font-semibold text-white font-bold">符印档案</h3>
           </div>
           <div className="mt-3 grid gap-2">
             {artifacts.length ? (
@@ -495,14 +502,14 @@ export function SigilModule({
                   type="button"
                   onClick={() => setSelectedArtifact(artifact)}
                   className={`flex items-center justify-between gap-3 rounded border p-3 text-left ${
-                    selectedArtifact?.id === artifact.id ? "border-[#C79A54] bg-white" : "border-black/10 bg-white/70"
+                    selectedArtifact?.id === artifact.id ? "border-[#C79A54] bg-[#0D1012]/90" : "border-white/10 bg-white/70"
                   }`}
                 >
                   <span>
                     <span className="block text-sm font-semibold">{artifact.title}</span>
-                    <span className="block text-xs text-[#64748B] font-medium">{artifact.createdAt} · {artifact.cost} 点</span>
+                    <span className="block text-xs text-white/60 font-medium">{artifact.createdAt} · {artifact.cost} 点</span>
                   </span>
-                  <Eye className="size-4 text-ink/38" />
+                  <Eye className="size-4 text-white/38" />
                 </button>
               ))
             ) : (
@@ -521,13 +528,13 @@ export function SigilModule({
         </div>
       </div>
 
-      <div className="rounded border border-[#C79A54]/30 bg-white p-5 text-ink shadow-sm">
+      <div className="rounded border border-[#C79A54]/30 bg-[#0D1012]/90 p-5 text-white shadow-sm">
         {selectedArtifact ? (
           <div>
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <p className="text-sm text-[#64748B] font-medium">Generated Sigil</p>
-                <h3 className="mt-2 text-2xl font-semibold text-[#0F172A] font-bold">{selectedArtifact.title}</h3>
+                <p className="text-sm text-white/60 font-medium">Generated Sigil</p>
+                <h3 className="mt-2 text-2xl font-semibold text-white font-bold">{selectedArtifact.title}</h3>
               </div>
               <button
                 type="button"
@@ -538,51 +545,51 @@ export function SigilModule({
               </button>
             </div>
 
-            <div className="mx-auto mt-6 aspect-square max-w-sm overflow-hidden rounded border border-[#C79A54]/30 bg-white shadow-sm">
+            <div className="mx-auto mt-6 aspect-square max-w-sm overflow-hidden rounded border border-[#C79A54]/30 bg-[#0D1012]/90 shadow-sm">
               <SigilPreview artifact={selectedArtifact} />
             </div>
 
             <div className="mt-5 rounded border border-[#C79A54]/30 bg-[#C79A54]/10 p-4">
               <p className="text-sm font-semibold text-[#C79A54]">激活建议</p>
-              <p className="mt-2 text-sm leading-6 text-[#1E293B] font-semibold">
+              <p className="mt-2 text-sm leading-6 text-white/90 font-semibold">
                 {selectedArtifact.activationGuide ||
                   "进入专注或冥想状态后凝视符印 30-60 秒。完成后不要反复追问原始意图，让符号从显意识退场，把它当作行动提醒的视觉锚点。"}
               </p>
-              <p className="mt-2 text-xs leading-5 text-[#64748B] font-medium">
+              <p className="mt-2 text-xs leading-5 text-white/60 font-medium">
                 心理学视角：抽象图像降低理性怀疑干扰，让意图以视觉形式进入潜意识记忆。
               </p>
             </div>
 
             <div className="mt-5 grid gap-3 md:grid-cols-2">
-              <div className="rounded border border-[#063F4A]/15 bg-[#F5FAFA] p-4 md:col-span-2">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#063F4A]">AI Symbol Reading</p>
-                <h4 className="mt-2 font-semibold text-[#063F4A] text-[#0F172A] font-bold">AI 符印解读</h4>
-                <p className="mt-2 text-sm leading-6 text-[#1E293B] font-semibold">
+              <div className="rounded border border-[#063F4A]/15 bg-[#13171A] p-4 md:col-span-2">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#E8D4A8]">AI Symbol Reading</p>
+                <h4 className="mt-2 font-semibold text-[#E8D4A8] text-white font-bold">AI 符印解读</h4>
+                <p className="mt-2 text-sm leading-6 text-white/90 font-semibold">
                   {selectedArtifact.symbolMeaning ||
                     "生成后，系统会把符印解释为一个可执行的心理锚点，帮助用户把抽象意图落实到每天的行动。"}
                 </p>
               </div>
-              <div className="rounded border border-[#C79A54]/25 bg-[#fffaf0] p-4">
+              <div className="rounded border border-[#C79A54]/25 bg-[#13171A] p-4">
                 <p className="text-xs font-semibold text-[#C79A54]">净化意图</p>
-                <p className="mt-2 text-sm leading-6 text-[#1E293B] font-semibold">{selectedArtifact.refinedIntent || "保持正向、现在式、无匮乏感的意图表达。"}</p>
+                <p className="mt-2 text-sm leading-6 text-white/90 font-semibold">{selectedArtifact.refinedIntent || "保持正向、现在式、无匮乏感的意图表达。"}</p>
               </div>
-              <div className="rounded border border-[#C79A54]/25 bg-[#fffaf0] p-4">
+              <div className="rounded border border-[#C79A54]/25 bg-[#13171A] p-4">
                 <p className="text-xs font-semibold text-[#C79A54]">行动锚点</p>
-                <p className="mt-2 text-sm leading-6 text-[#1E293B] font-semibold">{selectedArtifact.actionAnchor || "今天做一个能呼应此意图的小行动。"}</p>
+                <p className="mt-2 text-sm leading-6 text-white/90 font-semibold">{selectedArtifact.actionAnchor || "今天做一个能呼应此意图的小行动。"}</p>
               </div>
-              <div className="rounded border border-black/10 bg-white p-4 md:col-span-2">
-                <p className="text-xs font-semibold text-[#063F4A]">觉察问题</p>
-                <p className="mt-2 text-sm leading-6 text-[#1E293B] font-semibold">{selectedArtifact.reflectionPrompt || "我今天可以用哪个具体动作，让这个意图更接近现实？"}</p>
+              <div className="rounded border border-white/10 bg-[#0D1012]/90 p-4 md:col-span-2">
+                <p className="text-xs font-semibold text-[#E8D4A8]">觉察问题</p>
+                <p className="mt-2 text-sm leading-6 text-white/90 font-semibold">{selectedArtifact.reflectionPrompt || "我今天可以用哪个具体动作，让这个意图更接近现实？"}</p>
                 {selectedArtifact.energyNotes?.length ? (
                   <div className="mt-3 grid gap-2 sm:grid-cols-2">
                     {selectedArtifact.energyNotes.map((note) => (
-                      <p key={note} className="rounded bg-[#F5FAFA] px-3 py-2 text-xs leading-5 text-[#1E293B] font-semibold">
+                      <p key={note} className="rounded bg-[#13171A] px-3 py-2 text-xs leading-5 text-white/90 font-semibold">
                         {note}
                       </p>
                     ))}
                   </div>
                 ) : null}
-                <p className="mt-3 text-xs leading-5 text-[#64748B] font-medium">
+                <p className="mt-3 text-xs leading-5 text-white/60 font-medium">
                   {selectedArtifact.avoidNote || "提醒：符印是专注与行动工具，不替代现实规划、沟通和执行。"}
                 </p>
               </div>

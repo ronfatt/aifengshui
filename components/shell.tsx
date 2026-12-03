@@ -77,7 +77,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen metaphysics-bg text-[#E1E8EC] selection:bg-[#C79A54]/30 selection:text-[#FFF0D0]">
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#050607]/85 backdrop-blur-2xl transition-all">
+      <header
+        className={`${
+          pathname.startsWith("/dashboard") ? "hidden sm:block " : ""
+        }sticky top-0 z-40 border-b border-white/10 bg-[#050607]/85 backdrop-blur-2xl transition-all`}
+      >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 sm:py-4">
           <Link href="/" className="group flex items-center gap-3">
             <span className="relative grid size-11 place-items-center rounded-2xl border border-[#C79A54]/45 bg-gradient-to-br from-[#13171A] to-[#080A0C] text-lg font-bold text-[#E8D4A8] shadow-[0_0_20px_rgba(199,154,84,0.2)] transition group-hover:border-[#C79A54] group-hover:shadow-[0_0_25px_rgba(199,154,84,0.35)]">

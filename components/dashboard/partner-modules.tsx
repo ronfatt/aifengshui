@@ -137,18 +137,18 @@ export function InviteFriendsModule({
 
   return (
     <section className="grid gap-5 lg:grid-cols-[0.9fr_1.1fr]">
-      <div className="rounded border border-black/10 bg-[#063F4A] p-6 text-white shadow-soft">
+      <div className="rounded border border-white/10 bg-[#063F4A] p-6 text-white shadow-soft">
         <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#C79A54]">Referral Center</p>
-        <h2 className="mt-3 text-3xl font-semibold text-[#0F172A] font-bold">邀请好友注册</h2>
+        <h2 className="mt-3 text-3xl font-semibold text-white font-bold">邀请好友注册</h2>
         <p className="mt-3 text-sm leading-7 text-white/68">
           分享你的专属推荐链接，好友完成注册后，你和好友各获得 30 PV 产品积分。推荐关系用于后续团队、奖励和订单归属。
         </p>
         <div className="mt-6 rounded border border-white/10 bg-white/8 p-4">
           <p className="text-xs text-white/70 font-medium">我的推荐码</p>
-          <p className="mt-2 text-3xl font-semibold tracking-[0.12em] text-[#C79A54] text-[#0F172A] font-bold">{referralCode}</p>
+          <p className="mt-2 text-3xl font-semibold tracking-[0.12em] text-[#C79A54] text-white font-bold">{referralCode}</p>
         </div>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
-          <button type="button" onClick={copyInviteLink} className="rounded bg-[#C79A54] px-4 py-3 font-semibold text-[#063F4A]">
+          <button type="button" onClick={copyInviteLink} className="rounded bg-[#C79A54] px-4 py-3 font-semibold text-[#050607]">
             复制推荐链接
           </button>
           <button type="button" onClick={shareWhatsApp} className="rounded border border-white/15 px-4 py-3 font-semibold text-white">
@@ -164,8 +164,8 @@ export function InviteFriendsModule({
         {posterStatus ? <p className="mt-3 rounded bg-white/8 px-3 py-2 text-xs leading-5 text-white/62">{posterStatus}</p> : null}
       </div>
 
-      <div className="rounded border border-black/10 bg-white p-6 shadow-sm">
-        <h3 className="text-2xl font-semibold text-[#063F4A] text-[#0F172A] font-bold">推荐归属</h3>
+      <div className="rounded border border-white/10 bg-[#0D1012]/90 p-6 shadow-sm">
+        <h3 className="text-2xl font-semibold text-[#E8D4A8] text-white font-bold">推荐归属</h3>
         <div className="mt-5 grid gap-3">
           {[
             ["推荐链接", inviteLink],
@@ -173,13 +173,13 @@ export function InviteFriendsModule({
             ["注册来源", sourceLabel],
             ["默认规则", "没有推荐码的新用户自动归属 HQ001"]
           ].map(([label, value]) => (
-            <div key={label} className="rounded border border-black/10 bg-[#F5FAFA] p-4">
-              <p className="text-xs text-[#64748B] font-medium">{label}</p>
-              <p className="mt-2 break-all font-semibold text-[#063F4A] text-[#0F172A] font-bold">{value}</p>
+            <div key={label} className="rounded border border-white/10 bg-[#13171A] p-4">
+              <p className="text-xs text-white/60 font-medium">{label}</p>
+              <p className="mt-2 break-all font-semibold text-[#E8D4A8] text-white font-bold">{value}</p>
             </div>
           ))}
         </div>
-        <div className="mt-5 rounded border border-[#C79A54]/30 bg-[#C79A54]/10 p-4 text-sm leading-6 text-[#1E293B] font-semibold">
+        <div className="mt-5 rounded border border-[#C79A54]/30 bg-[#C79A54]/10 p-4 text-sm leading-6 text-white/90 font-semibold">
           推荐关系注册后锁定，若用户没有推荐码，系统会归属总部账号 HQ001，避免随机分配造成奖励争议。
         </div>
         <div className="mt-4 grid gap-3 sm:grid-cols-3">
@@ -188,10 +188,10 @@ export function InviteFriendsModule({
             ["Cash Wallet", "代理配套", "只有 RM9,800 / RM16,800 / RM38,000 代理配套才有现金佣金与提现审核。"],
             ["Pool Share Wallet", "代理配套", "只给代理配套会员，按公司合资格业绩 5% 月结分池。"]
           ].map(([name, access, desc]) => (
-            <div key={name} className="rounded border border-black/10 bg-[#F5FAFA] p-4">
-              <p className="font-semibold text-[#063F4A] text-[#0F172A] font-bold">{name}</p>
+            <div key={name} className="rounded border border-white/10 bg-[#13171A] p-4">
+              <p className="font-semibold text-[#E8D4A8] text-white font-bold">{name}</p>
               <p className="mt-1 text-xs font-semibold uppercase tracking-[0.12em] text-[#C79A54]">{access}</p>
-              <p className="mt-2 text-xs leading-5 text-[#334155] font-medium">{desc}</p>
+              <p className="mt-2 text-xs leading-5 text-white/75 font-medium">{desc}</p>
             </div>
           ))}
         </div>
@@ -212,11 +212,11 @@ export function PartnerCommandCenter({
   return (
     <section className="grid gap-5">
       <div className="grid gap-5 lg:grid-cols-[1.05fr_0.95fr]">
-        <div className="rounded border border-black/10 bg-[#063F4A] p-6 text-white shadow-soft">
+        <div className="rounded border border-white/10 bg-[#063F4A] p-6 text-white shadow-soft">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
               <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#C79A54]">Partner Command</p>
-              <h2 className="mt-3 text-3xl font-semibold text-[#0F172A] font-bold">创业会员经营中心</h2>
+              <h2 className="mt-3 text-3xl font-semibold text-white font-bold">创业会员经营中心</h2>
               <p className="mt-3 max-w-2xl text-sm leading-7 text-white/68">
                 适合已经开始带团队的创业配套会员，每天看转化、跟进、Pool Share 与团队健康度。
               </p>
@@ -243,7 +243,7 @@ export function PartnerCommandCenter({
               <button
                 type="button"
                 onClick={() => onOpenModule("invite")}
-                className="rounded bg-[#C79A54] px-4 py-2.5 text-sm font-semibold text-[#063F4A]"
+                className="rounded bg-[#C79A54] px-4 py-2.5 text-sm font-semibold text-[#050607]"
               >
                 继续邀请
               </button>
@@ -251,29 +251,29 @@ export function PartnerCommandCenter({
           </div>
         </div>
 
-        <div className="rounded border border-black/10 bg-white p-6 shadow-sm">
+        <div className="rounded border border-white/10 bg-[#0D1012]/90 p-6 shadow-sm">
           <div className="flex items-start justify-between gap-3">
             <div>
               <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#C79A54]">Pool Share</p>
-              <h3 className="mt-2 text-2xl font-semibold text-[#063F4A] text-[#0F172A] font-bold">业绩共享池总金额</h3>
+              <h3 className="mt-2 text-2xl font-semibold text-[#E8D4A8] text-white font-bold">业绩共享池总金额</h3>
             </div>
             <StatusPill>合资格</StatusPill>
           </div>
-          <div className="mt-5 rounded border border-[#C79A54]/35 bg-[#F5FAFA] p-6">
-            <p className="text-sm text-[#334155] font-medium">本月总分享金额</p>
-            <p className="mt-3 text-5xl font-semibold tracking-tight text-[#063F4A] text-[#0F172A] font-bold">RM0</p>
-            <p className="mt-3 text-sm text-[#334155] font-medium">状态：待月结确认</p>
+          <div className="mt-5 rounded border border-[#C79A54]/35 bg-[#13171A] p-6">
+            <p className="text-sm text-white/75 font-medium">本月总分享金额</p>
+            <p className="mt-3 text-5xl font-semibold tracking-tight text-[#E8D4A8] text-white font-bold">RM0</p>
+            <p className="mt-3 text-sm text-white/75 font-medium">状态：待月结确认</p>
           </div>
-          <p className="mt-4 rounded bg-[#C79A54]/10 p-3 text-xs leading-5 text-[#334155] font-medium">
+          <p className="mt-4 rounded bg-[#C79A54]/10 p-3 text-xs leading-5 text-white/75 font-medium">
             此金额为本月 Pool Share 总池，实际分配以公司月结、退款扣回与后台审批为准。
           </p>
         </div>
       </div>
 
       <div className="grid gap-5 lg:grid-cols-[0.95fr_1.05fr]">
-        <div className="rounded border border-black/10 bg-white p-6 shadow-sm">
+        <div className="rounded border border-white/10 bg-[#0D1012]/90 p-6 shadow-sm">
           <div className="flex items-center justify-between gap-3">
-            <h3 className="text-2xl font-semibold text-[#063F4A] text-[#0F172A] font-bold">创业配套分布</h3>
+            <h3 className="text-2xl font-semibold text-[#E8D4A8] text-white font-bold">创业配套分布</h3>
             <StatusPill>{totalPartnerMembers} 位</StatusPill>
           </div>
           <div className="mt-5 grid gap-3">
@@ -281,15 +281,15 @@ export function PartnerCommandCenter({
               const percentage = totalPartnerMembers ? Math.round((count / totalPartnerMembers) * 100) : 0;
 
               return (
-                <div key={name} className="rounded border border-black/10 bg-rice p-4">
+                <div key={name} className="rounded border border-white/10 bg-[#13171A] p-4">
                   <div className="flex items-center justify-between gap-3">
                     <div>
-                      <p className="font-semibold text-[#063F4A] text-[#0F172A] font-bold">{name}</p>
-                      <p className="mt-1 text-sm text-[#334155] font-medium">{action}</p>
+                      <p className="font-semibold text-[#E8D4A8] text-white font-bold">{name}</p>
+                      <p className="mt-1 text-sm text-white/75 font-medium">{action}</p>
                     </div>
-                    <span className="text-2xl font-semibold text-[#C79A54] text-[#0F172A] font-bold">{count}</span>
+                    <span className="text-2xl font-semibold text-[#C79A54] text-white font-bold">{count}</span>
                   </div>
-                  <div className="mt-3 h-2 rounded-full bg-white">
+                  <div className="mt-3 h-2 rounded-full bg-[#0D1012]/90">
                     <div className="h-2 rounded-full bg-[#1495A0]" style={{ width: `${percentage}%` }} />
                   </div>
                 </div>
@@ -298,9 +298,9 @@ export function PartnerCommandCenter({
           </div>
         </div>
 
-        <div className="rounded border border-black/10 bg-white p-6 shadow-sm">
+        <div className="rounded border border-white/10 bg-[#0D1012]/90 p-6 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h3 className="text-2xl font-semibold text-[#063F4A] text-[#0F172A] font-bold">今日跟进任务</h3>
+            <h3 className="text-2xl font-semibold text-[#E8D4A8] text-white font-bold">今日跟进任务</h3>
             <button
               type="button"
               onClick={() => onOpenModule("team")}
@@ -311,10 +311,10 @@ export function PartnerCommandCenter({
           </div>
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
             {partnerFollowUps.map((task, index) => (
-              <button key={task} type="button" className="rounded border border-black/10 bg-[#F5FAFA] p-4 text-left transition hover:-translate-y-0.5 hover:border-[#C79A54]/60 hover:shadow-sm">
+              <button key={task} type="button" className="rounded border border-white/10 bg-[#13171A] p-4 text-left transition hover:-translate-y-0.5 hover:border-[#C79A54]/60 hover:shadow-sm">
                 <div className="flex items-start gap-3">
-                  <span className="grid size-8 shrink-0 place-items-center rounded bg-[#DDEFF2] text-sm font-semibold text-[#063F4A]">{index + 1}</span>
-                  <p className="text-sm font-semibold leading-6 text-ink">{task}</p>
+                  <span className="grid size-8 shrink-0 place-items-center rounded bg-[#C79A54]/15 text-sm font-semibold text-[#E8D4A8]">{index + 1}</span>
+                  <p className="text-sm font-semibold leading-6 text-white">{task}</p>
                 </div>
               </button>
             ))}
@@ -322,35 +322,35 @@ export function PartnerCommandCenter({
         </div>
       </div>
 
-      <div className="rounded border border-black/10 bg-white p-6 shadow-sm">
+      <div className="rounded border border-white/10 bg-[#0D1012]/90 p-6 shadow-sm">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#C79A54]">Conversion Board</p>
-            <h3 className="mt-2 text-2xl font-semibold text-[#063F4A] text-[#0F172A] font-bold">团队分层与下一步动作</h3>
+            <h3 className="mt-2 text-2xl font-semibold text-[#E8D4A8] text-white font-bold">团队分层与下一步动作</h3>
           </div>
           <StatusPill>优先跟进</StatusPill>
         </div>
         <div className="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
           {partnerLeadSegments.map(([segment, count, action]) => (
-            <div key={segment} className="rounded border border-black/10 bg-[#F5FAFA] p-4">
+            <div key={segment} className="rounded border border-white/10 bg-[#13171A] p-4">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <p className="font-semibold text-[#063F4A] text-[#0F172A] font-bold">{segment}</p>
-                  <p className="mt-2 text-sm text-[#334155] font-medium">{action}</p>
+                  <p className="font-semibold text-[#E8D4A8] text-white font-bold">{segment}</p>
+                  <p className="mt-2 text-sm text-white/75 font-medium">{action}</p>
                 </div>
-                <span className="rounded bg-white px-2.5 py-1 text-sm font-semibold text-[#063F4A]">{count}</span>
+                <span className="rounded bg-[#0D1012]/90 px-2.5 py-1 text-sm font-semibold text-[#E8D4A8]">{count}</span>
               </div>
             </div>
           ))}
         </div>
         <div className="mt-5 grid gap-3 sm:grid-cols-3">
-          <button type="button" onClick={() => onOpenModule("invite")} className="rounded bg-[#C79A54] px-4 py-3 font-semibold text-[#063F4A]">
+          <button type="button" onClick={() => onOpenModule("invite")} className="rounded bg-[#C79A54] px-4 py-3 font-semibold text-[#050607]">
             分享推荐链接
           </button>
-          <button type="button" onClick={() => onOpenModule("team")} className="rounded border border-[#063F4A]/20 px-4 py-3 font-semibold text-[#063F4A]">
+          <button type="button" onClick={() => onOpenModule("team")} className="rounded border border-[#063F4A]/20 px-4 py-3 font-semibold text-[#E8D4A8]">
             查看推荐团队
           </button>
-          <button type="button" className="rounded border border-[#C79A54]/40 bg-[#C79A54]/10 px-4 py-3 font-semibold text-[#063F4A]">
+          <button type="button" className="rounded border border-[#C79A54]/40 bg-[#C79A54]/10 px-4 py-3 font-semibold text-[#E8D4A8]">
             生成跟进名单
           </button>
         </div>

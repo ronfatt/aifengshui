@@ -49,7 +49,6 @@ import {
   reportSubjectName,
   applySubjectProfileToIntegratedInput,
   baziReportCost,
-  confirmCreditSpend,
   createBaziDestinyReport,
   createIntegratedDestinyReport,
   createMeihuaDivinationReport,
@@ -77,6 +76,7 @@ import {
   subjectProfileFromIntegratedInput,
   ziweiReportCost
 } from "@/components/dashboard/report-helpers";
+import { useCreditConfirm } from "@/components/dashboard/credit-confirm-sheet";
 import {
   BaziReportPanel,
   CreditPreview,
@@ -170,20 +170,20 @@ export function MembershipPlanPanel({
   const visibleFeatures = activeTier.features.slice(0, 3);
 
   return (
-    <section className="mt-4 rounded border border-black/10 bg-white p-4 shadow-sm">
+    <section className="mt-4 rounded border border-white/10 bg-[#0D1012]/90 p-4 shadow-sm">
       <div className="grid gap-4 lg:grid-cols-[1fr_auto] lg:items-center">
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#C79A54]">Current Plan</p>
             <StatusPill>{activeTier.name}</StatusPill>
           </div>
-          <h2 className="mt-2 text-xl font-semibold text-[#063F4A]">{activeTier.positioning}</h2>
-          <p className="mt-1 text-sm leading-6 text-[#334155] font-medium">
+          <h2 className="mt-2 text-xl font-semibold text-[#E8D4A8]">{activeTier.positioning}</h2>
+          <p className="mt-1 text-sm leading-6 text-white/75 font-medium">
             {activeTier.dataDepth}。{currentTier === "free" ? "升级后可解锁 AI 深度解读、每周/月趋势和高级报告额度。" : "当前方案已按付款结果锁定，升级会由支付成功后自动开通。"}
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
             {visibleFeatures.map((feature) => (
-              <span key={feature} className="rounded-full bg-[#DDEFF2] px-3 py-1 text-xs font-semibold text-[#063F4A]">
+              <span key={feature} className="rounded-full bg-[#C79A54]/15 px-3 py-1 text-xs font-semibold text-[#E8D4A8]">
                 {feature}
               </span>
             ))}
@@ -196,7 +196,7 @@ export function MembershipPlanPanel({
               type="button"
               disabled={isStartingPayment}
               onClick={() => onRequestUpgrade(tier.id)}
-              className={tier.id === "strategic" ? "inline-flex items-center gap-2 rounded bg-[#063F4A] px-4 py-2.5 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60" : "inline-flex items-center gap-2 rounded border border-[#063F4A]/15 bg-[#DDEFF2] px-4 py-2.5 text-sm font-semibold text-[#063F4A] disabled:cursor-not-allowed disabled:opacity-60"}
+              className={tier.id === "strategic" ? "inline-flex items-center gap-2 rounded bg-[#063F4A] px-4 py-2.5 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60" : "inline-flex items-center gap-2 rounded border border-[#063F4A]/15 bg-[#C79A54]/15 px-4 py-2.5 text-sm font-semibold text-[#E8D4A8] disabled:cursor-not-allowed disabled:opacity-60"}
             >
               {isStartingPayment ? "创建付款中..." : tier.id === "tactical" ? "升级进阶版" : "升级高阶版"} <CreditCard className="size-4" />
             </button>
@@ -225,6 +225,7 @@ export function WalletAndReports({
   onCreditBalanceChange: (nextBalance: number) => void;
   reportPreset?: ReportDemandPreset | null;
 }) {
+  const { requestConfirm } = useCreditConfirm();
   const [savedReports, setSavedReports] = useState<SavedReport[]>([]);
   const [selectedReport, setSelectedReport] = useState<SavedReport | null>(null);
   const [isFullReportOpen, setIsFullReportOpen] = useState(false);
@@ -628,7 +629,7 @@ export function WalletAndReports({
       return;
     }
 
-    if (!confirmCreditSpend(report.points, `生成「${report.title}」`, points)) {
+    if (!(await requestConfirm({ cost: report.points, action: `生成「${report.title}」`, points: points }))) {
       setReportMessage("已取消生成报告，未扣点。");
       return;
     }
@@ -763,7 +764,7 @@ export function WalletAndReports({
       return;
     }
 
-    if (!confirmCreditSpend(baziReportCost, "生成「八字命理测算完整报告」", points)) {
+    if (!(await requestConfirm({ cost: baziReportCost, action: "生成「八字命理测算完整报告」", points: points }))) {
       setBaziActionMessage("已取消生成报告，未扣点。");
       setReportMessage("已取消生成八字命理完整报告，未扣点。");
       return;
@@ -839,7 +840,7 @@ export function WalletAndReports({
       return;
     }
 
-    if (!confirmCreditSpend(meihuaReportCost, "生成「梅花易数测算完整报告」", points)) {
+    if (!(await requestConfirm({ cost: meihuaReportCost, action: "生成「梅花易数测算完整报告」", points: points }))) {
       setMeihuaActionMessage("已取消生成报告，未扣点。");
       setReportMessage("已取消生成梅花易数完整报告，未扣点。");
       return;
@@ -905,7 +906,7 @@ export function WalletAndReports({
       return;
     }
 
-    if (!confirmCreditSpend(ziweiReportCost, "生成「紫微斗数命盘详细解析报告」", points)) {
+    if (!(await requestConfirm({ cost: ziweiReportCost, action: "生成「紫微斗数命盘详细解析报告」", points: points }))) {
       setZiweiActionMessage("已取消生成报告，未扣点。");
       setReportMessage("已取消生成紫微斗数命盘报告，未扣点。");
       return;
@@ -975,7 +976,7 @@ export function WalletAndReports({
       return;
     }
 
-    if (!confirmCreditSpend(numerologyReportCost, "生成「数字命理测算完整报告」", points)) {
+    if (!(await requestConfirm({ cost: numerologyReportCost, action: "生成「数字命理测算完整报告」", points: points }))) {
       setNumerologyActionMessage("已取消生成报告，未扣点。");
       setReportMessage("已取消生成数字命理完整报告，未扣点。");
       return;
@@ -1090,7 +1091,7 @@ export function WalletAndReports({
       return;
     }
 
-    if (!confirmCreditSpend(integratedReportCost, "生成「综合命理合参完整报告」", points)) {
+    if (!(await requestConfirm({ cost: integratedReportCost, action: "生成「综合命理合参完整报告」", points: points }))) {
       setIntegratedActionMessage("已取消生成报告，未扣点。");
       setReportMessage("已取消生成综合命理报告，未扣点。");
       return;
@@ -1153,28 +1154,28 @@ export function WalletAndReports({
 
   return (
     <section className="space-y-5">
-      <div className="rounded border border-black/10 bg-white p-4 shadow-sm">
+      <div className="rounded border border-white/10 bg-[#0D1012]/90 p-4 shadow-sm">
         <div className="grid gap-4 lg:grid-cols-[1fr_auto] lg:items-center">
           <div className="grid gap-3 sm:grid-cols-3">
             <div className="rounded border border-[#C79A54]/30 bg-[#C79A54]/10 p-4">
               <div className="flex items-center gap-2">
                 <Coins className="size-4 text-[#C79A54]" />
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#063F4A]">Credit Balance</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#E8D4A8]">Credit Balance</p>
               </div>
-              <p className="mt-2 text-3xl font-semibold text-[#063F4A] text-[#0F172A] font-bold">{points.toLocaleString("en-US")} 点</p>
-                <p className="mt-1 text-xs text-[#334155] font-medium">点数只用于平台功能，不可提现。</p>
+              <p className="mt-2 text-3xl font-semibold text-[#E8D4A8] text-white font-bold">{points.toLocaleString("en-US")} 点</p>
+                <p className="mt-1 text-xs text-white/75 font-medium">点数只用于平台功能，不可提现。</p>
               </div>
-            <div className="rounded border border-black/10 bg-[#F5FAFA] p-4">
-              <p className="text-xs text-[#64748B] font-medium">已保存报告</p>
-              <p className="mt-2 text-lg font-semibold text-[#063F4A]">{savedReports.length} 份</p>
-              <p className="mt-1 text-xs text-[#64748B] font-medium">付费生成后可重复下载</p>
+            <div className="rounded border border-white/10 bg-[#13171A] p-4">
+              <p className="text-xs text-white/60 font-medium">已保存报告</p>
+              <p className="mt-2 text-lg font-semibold text-[#E8D4A8]">{savedReports.length} 份</p>
+              <p className="mt-1 text-xs text-white/60 font-medium">付费生成后可重复下载</p>
             </div>
-            <div className="rounded border border-black/10 bg-[#F5FAFA] p-4">
-              <p className="text-xs text-[#64748B] font-medium">点数收支</p>
-              <p className="mt-2 text-lg font-semibold text-[#063F4A]">
+            <div className="rounded border border-white/10 bg-[#13171A] p-4">
+              <p className="text-xs text-white/60 font-medium">点数收支</p>
+              <p className="mt-2 text-lg font-semibold text-[#E8D4A8]">
                 -{creditSpentTotal.toLocaleString("en-US")} / +{creditEarnedTotal.toLocaleString("en-US")}
               </p>
-              <p className="mt-1 text-xs text-[#64748B] font-medium">支出 / 收入，来自真实流水</p>
+              <p className="mt-1 text-xs text-white/60 font-medium">支出 / 收入，来自真实流水</p>
             </div>
           </div>
           <button className="inline-flex items-center justify-center gap-2 rounded bg-[#1495A0] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#0F7F88]">
@@ -1183,19 +1184,19 @@ export function WalletAndReports({
         </div>
       </div>
 
-      <div className="rounded border border-black/10 bg-white p-5 shadow-sm">
+      <div className="rounded border border-white/10 bg-[#0D1012]/90 p-5 shadow-sm">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#063F4A]">AI Report Center</p>
-            <h2 className="mt-2 text-2xl font-semibold text-[#0F172A] font-bold">专业报告生成</h2>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-[#334155] font-medium">
+            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#E8D4A8]">AI Report Center</p>
+            <h2 className="mt-2 text-2xl font-semibold text-white font-bold">专业报告生成</h2>
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-white/75 font-medium">
               先选择你要解决的问题，系统会以综合命理合参生成可保存、可下载、可回看的高级报告。
             </p>
           </div>
           <StatusPill>{activeTier.name} · 云端保存</StatusPill>
         </div>
 
-        <div className="mt-5 grid gap-3 rounded border border-[#063F4A]/10 bg-[#F5FAFA] p-3 md:grid-cols-3">
+        <div className="mt-5 grid gap-3 rounded border border-[#063F4A]/10 bg-[#13171A] p-3 md:grid-cols-3">
           {[
             ["01", "选择需求", "先选事业、财运、感情或年度方向"],
             ["02", "确认资料", "使用会员资料或为客户填写新资料"],
@@ -1210,15 +1211,15 @@ export function WalletAndReports({
               type="button"
               onClick={() => setReportStep(stepNumber)}
               className={`flex gap-3 rounded p-3 text-left transition ${
-                active ? "bg-[#063F4A] text-white shadow-sm" : "bg-white text-ink"
+                active ? "bg-[#063F4A] text-white shadow-sm" : "bg-[#0D1012]/90 text-white"
               }`}
             >
               <span className={`grid size-8 shrink-0 place-items-center rounded text-xs font-semibold ${
-                active ? "bg-[#C79A54] text-[#063F4A]" : "bg-[#063F4A] text-white"
+                active ? "bg-[#C79A54] text-[#050607]" : "bg-[#063F4A] text-white"
               }`}>{step}</span>
               <span>
-                <span className={`block text-sm font-semibold ${active ? "text-white" : "text-[#063F4A]"}`}>{title}</span>
-                <span className={`mt-1 block text-xs leading-5 ${active ? "text-white/62" : "text-[#334155] font-medium"}`}>{desc}</span>
+                <span className={`block text-sm font-semibold ${active ? "text-white" : "text-[#E8D4A8]"}`}>{title}</span>
+                <span className={`mt-1 block text-xs leading-5 ${active ? "text-white/62" : "text-white/75 font-medium"}`}>{desc}</span>
               </span>
             </button>
             );
@@ -1227,14 +1228,14 @@ export function WalletAndReports({
 
         <div className="mt-6 grid gap-5 xl:grid-cols-[0.82fr_1.18fr]">
           <div>
-            <div className={`${mobileStepClass(1)} mb-4 rounded border border-[#C79A54]/35 bg-[#F5FAFA] p-4`}>
+            <div className={`${mobileStepClass(1)} mb-4 rounded border border-[#C79A54]/35 bg-[#13171A] p-4`}>
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#C79A54]">Choose Purpose</p>
-                  <h3 className="mt-1 text-xl font-semibold text-[#063F4A]">你想解决什么问题？</h3>
-                  <p className="mt-2 text-sm leading-6 text-[#334155] font-medium">正式版主推综合命理合参报告，用户不需要先理解术数名称。</p>
+                  <h3 className="mt-1 text-xl font-semibold text-[#E8D4A8]">你想解决什么问题？</h3>
+                  <p className="mt-2 text-sm leading-6 text-white/75 font-medium">正式版主推综合命理合参报告，用户不需要先理解术数名称。</p>
                 </div>
-                <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-[#334155] font-medium">Step 1 / 3</span>
+                <span className="rounded-full bg-[#0D1012]/90 px-3 py-1 text-xs font-semibold text-white/75 font-medium">Step 1 / 3</span>
               </div>
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
                 {demandReportCards.map((item) => {
@@ -1258,30 +1259,30 @@ export function WalletAndReports({
                         setReportStep(2);
                       }}
                       className={`rounded border p-4 text-left transition hover:-translate-y-0.5 hover:shadow-sm ${
-                        active ? "border-[#C79A54] bg-[#102F38] text-white" : "border-black/10 bg-white text-ink"
+                        active ? "border-[#C79A54] bg-[#102F38] text-white" : "border-white/10 bg-[#0D1012]/90 text-white"
                       }`}
                     >
                       <div className="flex items-center justify-between gap-3">
-                        <p className="font-semibold text-[#0F172A] font-bold">{item.title}</p>
-                        <span className={`rounded-full px-3 py-1 text-xs font-semibold ${active ? "bg-[#C79A54] text-[#102F38]" : "bg-[#F5FAFA] text-[#1E293B] font-semibold"}`}>{item.cost}</span>
+                        <p className="font-semibold text-white font-bold">{item.title}</p>
+                        <span className={`rounded-full px-3 py-1 text-xs font-semibold ${active ? "bg-[#C79A54] text-[#102F38]" : "bg-[#13171A] text-white/90 font-semibold"}`}>{item.cost}</span>
                       </div>
-                      <p className={`mt-2 text-sm leading-6 ${active ? "text-white/70" : "text-[#334155] font-medium"}`}>{item.desc}</p>
+                      <p className={`mt-2 text-sm leading-6 ${active ? "text-white/70" : "text-white/75 font-medium"}`}>{item.desc}</p>
                     </button>
                   );
                 })}
               </div>
             </div>
             {selectedPaidReport === "integrated" ? (
-              <div className={`${mobileStepClass(2)} mb-4 rounded border border-[#C79A54]/35 bg-[#fffaf0] p-4`}>
+              <div className={`${mobileStepClass(2)} mb-4 rounded border border-[#C79A54]/35 bg-[#13171A] p-4`}>
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#C79A54]">Step 2 / 3 · Confirm Profile</p>
-                    <h3 className="mt-1 text-xl font-semibold text-[#063F4A]">综合命理合参完整报告</h3>
-                    <p className="mt-2 text-sm leading-6 text-[#334155] font-medium">底层融合四大命理模型，但报告会以用户看得懂的方式输出：格局、机会、风险、通关与行动建议。</p>
+                    <h3 className="mt-1 text-xl font-semibold text-[#E8D4A8]">综合命理合参完整报告</h3>
+                    <p className="mt-2 text-sm leading-6 text-white/75 font-medium">底层融合四大命理模型，但报告会以用户看得懂的方式输出：格局、机会、风险、通关与行动建议。</p>
                   </div>
                   <span className="rounded-full bg-[#102F38] px-3 py-1 text-xs font-semibold text-white">{integratedReportCost} 点</span>
                 </div>
-                <div className="mt-4 grid gap-2 rounded border border-[#C79A54]/25 bg-white p-3 sm:grid-cols-2">
+                <div className="mt-4 grid gap-2 rounded border border-[#C79A54]/25 bg-[#0D1012]/90 p-3 sm:grid-cols-2">
                   {[
                     ["姓名", integratedInput.fullName || "未填写"],
                     ["生日", integratedInput.birthDate || "未填写"],
@@ -1291,33 +1292,33 @@ export function WalletAndReports({
                     ["问题", integratedInput.specificQuestion || "未填写"]
                   ].map(([label, value]) => (
                     <div key={label} className={label === "问题" || label === "地点" ? "sm:col-span-2" : ""}>
-                      <p className="text-xs text-[#64748B] font-medium">{label}</p>
-                      <p className="mt-1 truncate text-sm font-semibold text-[#063F4A]">{value}</p>
+                      <p className="text-xs text-white/60 font-medium">{label}</p>
+                      <p className="mt-1 truncate text-sm font-semibold text-[#E8D4A8]">{value}</p>
                     </div>
                   ))}
                 </div>
-                <div className="mt-4 grid gap-2 rounded border border-[#C79A54]/25 bg-white p-3 md:grid-cols-[1fr_auto_auto] md:items-center">
+                <div className="mt-4 grid gap-2 rounded border border-[#C79A54]/25 bg-[#0D1012]/90 p-3 md:grid-cols-[1fr_auto_auto] md:items-center">
                   <div>
-                    <p className="text-sm font-semibold text-[#063F4A]">资料来源</p>
-                    <p className="text-xs leading-5 text-[#334155] font-medium">默认只确认资料。需要修改时再展开表单，页面会更像正式付费流程。</p>
+                    <p className="text-sm font-semibold text-[#E8D4A8]">资料来源</p>
+                    <p className="text-xs leading-5 text-white/75 font-medium">默认只确认资料。需要修改时再展开表单，页面会更像正式付费流程。</p>
                   </div>
-                  <button type="button" onClick={handleUseSavedProfileForIntegrated} className="rounded bg-[#DDEFF2] px-3 py-2 text-xs font-semibold text-[#063F4A]">
+                  <button type="button" onClick={handleUseSavedProfileForIntegrated} className="rounded bg-[#C79A54]/15 px-3 py-2 text-xs font-semibold text-[#E8D4A8]">
                     使用已保存资料
                   </button>
-                  <button type="button" onClick={() => setIsIntegratedFormOpen((current) => !current)} className="rounded border border-black/10 bg-white px-3 py-2 text-xs font-semibold text-[#1E293B] font-semibold">
+                  <button type="button" onClick={() => setIsIntegratedFormOpen((current) => !current)} className="rounded border border-white/10 bg-[#0D1012]/90 px-3 py-2 text-xs font-semibold text-white/90 font-semibold">
                     {isIntegratedFormOpen ? "收起资料表单" : "编辑 / 填写资料"}
                   </button>
                 </div>
-                <div className="mt-3 grid gap-2 rounded border border-black/10 bg-[#F5FAFA] p-3 md:grid-cols-[1fr_auto] md:items-end">
+                <div className="mt-3 grid gap-2 rounded border border-white/10 bg-[#13171A] p-3 md:grid-cols-[1fr_auto] md:items-end">
                   <label className="text-sm font-semibold">
                     常用资料档案
-                    <span className="ml-2 rounded-full bg-white px-2 py-0.5 text-[11px] font-semibold text-[#64748B] font-medium text-[#0F172A] font-bold">
+                    <span className="ml-2 rounded-full bg-[#0D1012]/90 px-2 py-0.5 text-[11px] font-semibold text-white/60 font-medium text-white font-bold">
                       已保存 {savedSubjectProfiles.length} 组
                     </span>
                     <select
                       value=""
                       onChange={(event) => handleApplySavedSubjectProfile(event.target.value)}
-                      className="mt-1 w-full rounded border border-black/10 bg-white px-3 py-2 text-sm outline-none focus:border-[#C79A54]"
+                      className="mt-1 w-full rounded border border-white/10 bg-[#0D1012]/90 px-3 py-2 text-sm outline-none focus:border-[#C79A54]"
                     >
                       <option value="" disabled>
                         {savedSubjectProfiles.length ? "选择已保存资料" : "暂无已保存资料"}
@@ -1329,7 +1330,7 @@ export function WalletAndReports({
                       ))}
                     </select>
                   </label>
-                  <button type="button" onClick={handleSaveIntegratedProfile} className="rounded bg-[#C79A54] px-3 py-2 text-xs font-semibold text-[#063F4A]">
+                  <button type="button" onClick={handleSaveIntegratedProfile} className="rounded bg-[#C79A54] px-3 py-2 text-xs font-semibold text-[#050607]">
                     保存当前资料
                   </button>
                 </div>
@@ -1340,7 +1341,7 @@ export function WalletAndReports({
                         key={profile.id}
                         type="button"
                         onClick={() => handleApplySavedSubjectProfile(profile.id)}
-                        className="shrink-0 rounded-full border border-[#C79A54]/30 bg-white px-3 py-1 text-xs font-semibold text-[#063F4A] transition hover:border-[#C79A54]"
+                        className="shrink-0 rounded-full border border-[#C79A54]/30 bg-[#0D1012]/90 px-3 py-1 text-xs font-semibold text-[#E8D4A8] transition hover:border-[#C79A54]"
                       >
                         {profile.label}
                       </button>
@@ -1350,17 +1351,17 @@ export function WalletAndReports({
                 {isIntegratedFormOpen ? (
                 <div className="mt-4 grid gap-3 md:grid-cols-2">
                   <div className="md:col-span-2 flex justify-end">
-                    <button type="button" onClick={handleClearIntegratedProfile} className="rounded border border-black/10 bg-white px-3 py-2 text-xs font-semibold text-[#1E293B] font-semibold">
+                    <button type="button" onClick={handleClearIntegratedProfile} className="rounded border border-white/10 bg-[#0D1012]/90 px-3 py-2 text-xs font-semibold text-white/90 font-semibold">
                       清空并填写新资料
                     </button>
                   </div>
                   <label className="text-sm font-semibold">
                     姓名
-                    <input value={integratedInput.fullName} onChange={(event) => setIntegratedInput((current) => ({ ...current, fullName: event.target.value }))} className="mt-1 w-full rounded border border-slate-300 bg-white px-3 py-2 outline-none focus:border-[#C79A54] text-[#0F172A] font-semibold placeholder:text-[#64748B] placeholder:font-medium" />
+                    <input value={integratedInput.fullName} onChange={(event) => setIntegratedInput((current) => ({ ...current, fullName: event.target.value }))} className="mt-1 w-full rounded border border-white/15 bg-[#0D1012]/90 px-3 py-2 outline-none focus:border-[#C79A54] text-white font-semibold placeholder:text-white/60 placeholder:font-medium" />
                   </label>
                   <label className="text-sm font-semibold">
                     性别
-                    <select value={integratedInput.gender} onChange={(event) => setIntegratedInput((current) => ({ ...current, gender: event.target.value }))} className="mt-1 w-full rounded border border-black/10 bg-white px-3 py-2 outline-none focus:border-[#C79A54]">
+                    <select value={integratedInput.gender} onChange={(event) => setIntegratedInput((current) => ({ ...current, gender: event.target.value }))} className="mt-1 w-full rounded border border-white/10 bg-[#0D1012]/90 px-3 py-2 outline-none focus:border-[#C79A54]">
                       <option value="男">男</option>
                       <option value="女">女</option>
                       <option value="其他">其他</option>
@@ -1368,30 +1369,30 @@ export function WalletAndReports({
                   </label>
                   <label className="text-sm font-semibold">
                     出生日期（公历）
-                    <input type="date" value={integratedInput.birthDate} onChange={(event) => setIntegratedInput((current) => ({ ...current, birthDate: event.target.value }))} className="mt-1 w-full rounded border border-slate-300 bg-white px-3 py-2 outline-none focus:border-[#C79A54] text-[#0F172A] font-semibold placeholder:text-[#64748B] placeholder:font-medium" />
+                    <input type="date" value={integratedInput.birthDate} onChange={(event) => setIntegratedInput((current) => ({ ...current, birthDate: event.target.value }))} className="mt-1 w-full rounded border border-white/15 bg-[#0D1012]/90 px-3 py-2 outline-none focus:border-[#C79A54] text-white font-semibold placeholder:text-white/60 placeholder:font-medium" />
                   </label>
                   <label className="text-sm font-semibold">
                     出生时间
-                    <input type="time" value={integratedInput.birthTime} onChange={(event) => setIntegratedInput((current) => ({ ...current, birthTime: event.target.value }))} className="mt-1 w-full rounded border border-slate-300 bg-white px-3 py-2 outline-none focus:border-[#C79A54] text-[#0F172A] font-semibold placeholder:text-[#64748B] placeholder:font-medium" />
+                    <input type="time" value={integratedInput.birthTime} onChange={(event) => setIntegratedInput((current) => ({ ...current, birthTime: event.target.value }))} className="mt-1 w-full rounded border border-white/15 bg-[#0D1012]/90 px-3 py-2 outline-none focus:border-[#C79A54] text-white font-semibold placeholder:text-white/60 placeholder:font-medium" />
                   </label>
-                  <div className="rounded border border-[#C79A54]/25 bg-white/75 p-3 text-sm font-semibold text-[#063F4A] md:col-span-2">
+                  <div className="rounded border border-[#C79A54]/25 bg-white/75 p-3 text-sm font-semibold text-[#E8D4A8] md:col-span-2">
                     系统自动换算：农历 {getAutoLunarDate(integratedInput.birthDate, integratedInput.birthTime, integratedInput.calendarType)}
                   </div>
                   <label className="text-sm font-semibold md:col-span-2">
                     出生地点
-                    <input value={integratedInput.birthLocation} onChange={(event) => setIntegratedInput((current) => ({ ...current, birthLocation: event.target.value }))} className="mt-1 w-full rounded border border-slate-300 bg-white px-3 py-2 outline-none focus:border-[#C79A54] text-[#0F172A] font-semibold placeholder:text-[#64748B] placeholder:font-medium" />
+                    <input value={integratedInput.birthLocation} onChange={(event) => setIntegratedInput((current) => ({ ...current, birthLocation: event.target.value }))} className="mt-1 w-full rounded border border-white/15 bg-[#0D1012]/90 px-3 py-2 outline-none focus:border-[#C79A54] text-white font-semibold placeholder:text-white/60 placeholder:font-medium" />
                   </label>
                   <label className="text-sm font-semibold">
                     输入历法
-                    <select value={integratedInput.calendarType} onChange={(event) => setIntegratedInput((current) => ({ ...current, calendarType: event.target.value as IntegratedReportInput["calendarType"] }))} className="mt-1 w-full rounded border border-black/10 bg-white px-3 py-2 outline-none focus:border-[#C79A54]">
+                    <select value={integratedInput.calendarType} onChange={(event) => setIntegratedInput((current) => ({ ...current, calendarType: event.target.value as IntegratedReportInput["calendarType"] }))} className="mt-1 w-full rounded border border-white/10 bg-[#0D1012]/90 px-3 py-2 outline-none focus:border-[#C79A54]">
                       <option value="Gregorian">Gregorian 公历</option>
                       <option value="Lunar">Lunar 农历</option>
                     </select>
-                    <span className="mt-1 block text-xs font-medium text-[#64748B] font-medium">一般请选择公历，系统会自动换算农历与时辰。</span>
+                    <span className="mt-1 block text-xs font-medium text-white/60 font-medium">一般请选择公历，系统会自动换算农历与时辰。</span>
                   </label>
                   <label className="text-sm font-semibold">
                     综合重点
-                    <select value={integratedInput.focus} onChange={(event) => setIntegratedInput((current) => ({ ...current, focus: event.target.value as IntegratedReportInput["focus"] }))} className="mt-1 w-full rounded border border-black/10 bg-white px-3 py-2 outline-none focus:border-[#C79A54]">
+                    <select value={integratedInput.focus} onChange={(event) => setIntegratedInput((current) => ({ ...current, focus: event.target.value as IntegratedReportInput["focus"] }))} className="mt-1 w-full rounded border border-white/10 bg-[#0D1012]/90 px-3 py-2 outline-none focus:border-[#C79A54]">
                       <option value="career">事业 career</option>
                       <option value="wealth">财运 wealth</option>
                       <option value="relationship">感情 relationship</option>
@@ -1402,7 +1403,7 @@ export function WalletAndReports({
                   </label>
                   <label className="text-sm font-semibold">
                     梅花问题类别
-                    <select value={integratedInput.questionCategory} onChange={(event) => setIntegratedInput((current) => ({ ...current, questionCategory: event.target.value as IntegratedReportInput["questionCategory"] }))} className="mt-1 w-full rounded border border-black/10 bg-white px-3 py-2 outline-none focus:border-[#C79A54]">
+                    <select value={integratedInput.questionCategory} onChange={(event) => setIntegratedInput((current) => ({ ...current, questionCategory: event.target.value as IntegratedReportInput["questionCategory"] }))} className="mt-1 w-full rounded border border-white/10 bg-[#0D1012]/90 px-3 py-2 outline-none focus:border-[#C79A54]">
                       {Object.entries(meihuaCategoryLabels).map(([value, label]) => (
                         <option key={value} value={value}>{label}</option>
                       ))}
@@ -1410,28 +1411,28 @@ export function WalletAndReports({
                   </label>
                   <label className="text-sm font-semibold">
                     起卦方式
-                    <select value={integratedInput.mode} onChange={(event) => setIntegratedInput((current) => ({ ...current, mode: event.target.value as IntegratedReportInput["mode"] }))} className="mt-1 w-full rounded border border-black/10 bg-white px-3 py-2 outline-none focus:border-[#C79A54]">
+                    <select value={integratedInput.mode} onChange={(event) => setIntegratedInput((current) => ({ ...current, mode: event.target.value as IntegratedReportInput["mode"] }))} className="mt-1 w-full rounded border border-white/10 bg-[#0D1012]/90 px-3 py-2 outline-none focus:border-[#C79A54]">
                       <option value="time">时间起卦</option>
                       <option value="random">三数起卦</option>
                     </select>
                   </label>
                   <label className="text-sm font-semibold">
                     起卦时间
-                    <input type="datetime-local" value={integratedInput.divinationDateTime} onChange={(event) => setIntegratedInput((current) => ({ ...current, divinationDateTime: event.target.value }))} className="mt-1 w-full rounded border border-slate-300 bg-white px-3 py-2 outline-none focus:border-[#C79A54] text-[#0F172A] font-semibold placeholder:text-[#64748B] placeholder:font-medium" />
+                    <input type="datetime-local" value={integratedInput.divinationDateTime} onChange={(event) => setIntegratedInput((current) => ({ ...current, divinationDateTime: event.target.value }))} className="mt-1 w-full rounded border border-white/15 bg-[#0D1012]/90 px-3 py-2 outline-none focus:border-[#C79A54] text-white font-semibold placeholder:text-white/60 placeholder:font-medium" />
                   </label>
                   <label className="text-sm font-semibold">
                     三个数字（可选）
-                    <input value={integratedInput.manualNumbers} onChange={(event) => setIntegratedInput((current) => ({ ...current, manualNumbers: event.target.value }))} placeholder="例如 8, 6, 3" className="mt-1 w-full rounded border border-slate-300 bg-white px-3 py-2 outline-none focus:border-[#C79A54] text-[#0F172A] font-semibold placeholder:text-[#64748B] placeholder:font-medium" />
+                    <input value={integratedInput.manualNumbers} onChange={(event) => setIntegratedInput((current) => ({ ...current, manualNumbers: event.target.value }))} placeholder="例如 8, 6, 3" className="mt-1 w-full rounded border border-white/15 bg-[#0D1012]/90 px-3 py-2 outline-none focus:border-[#C79A54] text-white font-semibold placeholder:text-white/60 placeholder:font-medium" />
                   </label>
                   <label className="text-sm font-semibold md:col-span-2">
                     具体问题 / 决策场景
-                    <textarea value={integratedInput.specificQuestion} onChange={(event) => setIntegratedInput((current) => ({ ...current, specificQuestion: event.target.value }))} rows={3} placeholder="例如：我是否应该在三个月内扩大团队？" className="mt-1 w-full rounded border border-slate-300 bg-white px-3 py-2 outline-none focus:border-[#C79A54] text-[#0F172A] font-semibold placeholder:text-[#64748B] placeholder:font-medium" />
+                    <textarea value={integratedInput.specificQuestion} onChange={(event) => setIntegratedInput((current) => ({ ...current, specificQuestion: event.target.value }))} rows={3} placeholder="例如：我是否应该在三个月内扩大团队？" className="mt-1 w-full rounded border border-white/15 bg-[#0D1012]/90 px-3 py-2 outline-none focus:border-[#C79A54] text-white font-semibold placeholder:text-white/60 placeholder:font-medium" />
                   </label>
                 </div>
                 ) : null}
-                <div className="mt-4 grid gap-2 rounded border border-[#063F4A]/10 bg-white p-3 sm:grid-cols-3">
+                <div className="mt-4 grid gap-2 rounded border border-[#063F4A]/10 bg-[#0D1012]/90 p-3 sm:grid-cols-3">
                   {["命理格局拆解", "关键风险判断", "通关行动建议"].map((item) => (
-                    <div key={item} className="flex items-center gap-2 text-sm font-semibold text-[#063F4A]">
+                    <div key={item} className="flex items-center gap-2 text-sm font-semibold text-[#E8D4A8]">
                       <CheckCircle2 className="size-4 text-[#1495A0]" />
                       {item}
                     </div>
@@ -1443,15 +1444,15 @@ export function WalletAndReports({
                 <CreditPreview points={points} cost={integratedReportCost} message={integratedActionMessage} />
               </div>
             ) : null}
-            <details className={`${mobileStepClass(2)} mb-4 rounded border border-black/10 bg-white p-4`}>
+            <details className={`${mobileStepClass(2)} mb-4 rounded border border-white/10 bg-[#0D1012]/90 p-4`}>
               <summary className="cursor-pointer list-none">
                 <div className="flex items-center justify-between gap-3">
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#C79A54]">Optional</p>
-                    <h3 className="mt-1 font-semibold text-[#063F4A] text-[#0F172A] font-bold">更多专业单项报告</h3>
-                    <p className="mt-1 text-xs leading-5 text-[#334155] font-medium">需要单独看八字、紫微、梅花或数字命理时再展开。</p>
+                    <h3 className="mt-1 font-semibold text-[#E8D4A8] text-white font-bold">更多专业单项报告</h3>
+                    <p className="mt-1 text-xs leading-5 text-white/75 font-medium">需要单独看八字、紫微、梅花或数字命理时再展开。</p>
                   </div>
-                  <ChevronRight className="size-4 text-ink/35" />
+                  <ChevronRight className="size-4 text-white/45" />
                 </div>
               </summary>
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -1468,25 +1469,25 @@ export function WalletAndReports({
                       key={item.id}
                       type="button"
                       onClick={() => setSelectedPaidReport(item.id as typeof selectedPaidReport)}
-                      className={active ? "rounded border border-[#C79A54] bg-[#102F38] p-4 text-left text-white" : "rounded border border-black/10 bg-[#F5FAFA] p-4 text-left transition hover:-translate-y-0.5 hover:border-[#C79A54]/60"}
+                      className={active ? "rounded border border-[#C79A54] bg-[#102F38] p-4 text-left text-white" : "rounded border border-white/10 bg-[#13171A] p-4 text-left transition hover:-translate-y-0.5 hover:border-[#C79A54]/60"}
                     >
                       <div className="flex items-center justify-between gap-3">
-                        <p className="font-semibold text-[#0F172A] font-bold">{item.title}</p>
-                        <span className={active ? "rounded-full bg-[#C79A54] px-3 py-1 text-xs font-semibold text-[#102F38]" : "rounded-full bg-white px-3 py-1 text-xs font-semibold text-[#1E293B] font-semibold"}>{item.cost} 点</span>
+                        <p className="font-semibold text-white font-bold">{item.title}</p>
+                        <span className={active ? "rounded-full bg-[#C79A54] px-3 py-1 text-xs font-semibold text-[#102F38]" : "rounded-full bg-[#0D1012]/90 px-3 py-1 text-xs font-semibold text-white/90 font-semibold"}>{item.cost} 点</span>
                       </div>
-                      <p className={active ? "mt-2 text-sm leading-6 text-white/65" : "mt-2 text-sm leading-6 text-[#334155] font-medium"}>{item.desc}</p>
+                      <p className={active ? "mt-2 text-sm leading-6 text-white/65" : "mt-2 text-sm leading-6 text-white/75 font-medium"}>{item.desc}</p>
                     </button>
                   );
                 })}
               </div>
             </details>
             {selectedPaidReport === "bazi" ? (
-            <div className="mb-4 rounded border border-[#C79A54]/35 bg-[#fffaf0] p-4">
+            <div className="mb-4 rounded border border-[#C79A54]/35 bg-[#13171A] p-4">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#7A1F16]">Paid AI Report</p>
-                  <h3 className="mt-1 text-xl font-semibold text-[#063F4A]">八字命理测算完整报告</h3>
-                  <p className="mt-2 text-sm leading-6 text-[#334155] font-medium">
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#E8D4A8]">Paid AI Report</p>
+                  <h3 className="mt-1 text-xl font-semibold text-[#E8D4A8]">八字命理测算完整报告</h3>
+                  <p className="mt-2 text-sm leading-6 text-white/75 font-medium">
                     专业海报式报告，包含四柱、十神、五行、大运、流年、评分与实用建议。
                   </p>
                 </div>
@@ -1495,11 +1496,11 @@ export function WalletAndReports({
               <div className="mt-4 grid gap-3 md:grid-cols-2">
                 <label className="text-sm font-semibold">
                   姓名
-                  <input value={baziInput.fullName} onChange={(event) => setBaziInput((current) => ({ ...current, fullName: event.target.value }))} className="mt-1 w-full rounded border border-slate-300 bg-white px-3 py-2 outline-none focus:border-[#C79A54] text-[#0F172A] font-semibold placeholder:text-[#64748B] placeholder:font-medium" />
+                  <input value={baziInput.fullName} onChange={(event) => setBaziInput((current) => ({ ...current, fullName: event.target.value }))} className="mt-1 w-full rounded border border-white/15 bg-[#0D1012]/90 px-3 py-2 outline-none focus:border-[#C79A54] text-white font-semibold placeholder:text-white/60 placeholder:font-medium" />
                 </label>
                 <label className="text-sm font-semibold">
                   性别
-                  <select value={baziInput.gender} onChange={(event) => setBaziInput((current) => ({ ...current, gender: event.target.value }))} className="mt-1 w-full rounded border border-black/10 bg-white px-3 py-2 outline-none focus:border-[#C79A54]">
+                  <select value={baziInput.gender} onChange={(event) => setBaziInput((current) => ({ ...current, gender: event.target.value }))} className="mt-1 w-full rounded border border-white/10 bg-[#0D1012]/90 px-3 py-2 outline-none focus:border-[#C79A54]">
                     <option value="男">男</option>
                     <option value="女">女</option>
                     <option value="其他">其他</option>
@@ -1507,26 +1508,26 @@ export function WalletAndReports({
                 </label>
                 <label className="text-sm font-semibold">
                   出生日期
-                  <input type="date" value={baziInput.birthDate} onChange={(event) => setBaziInput((current) => ({ ...current, birthDate: event.target.value }))} className="mt-1 w-full rounded border border-slate-300 bg-white px-3 py-2 outline-none focus:border-[#C79A54] text-[#0F172A] font-semibold placeholder:text-[#64748B] placeholder:font-medium" />
+                  <input type="date" value={baziInput.birthDate} onChange={(event) => setBaziInput((current) => ({ ...current, birthDate: event.target.value }))} className="mt-1 w-full rounded border border-white/15 bg-[#0D1012]/90 px-3 py-2 outline-none focus:border-[#C79A54] text-white font-semibold placeholder:text-white/60 placeholder:font-medium" />
                 </label>
                 <label className="text-sm font-semibold">
                   出生时间
-                  <input type="time" value={baziInput.birthTime} onChange={(event) => setBaziInput((current) => ({ ...current, birthTime: event.target.value }))} className="mt-1 w-full rounded border border-slate-300 bg-white px-3 py-2 outline-none focus:border-[#C79A54] text-[#0F172A] font-semibold placeholder:text-[#64748B] placeholder:font-medium" />
+                  <input type="time" value={baziInput.birthTime} onChange={(event) => setBaziInput((current) => ({ ...current, birthTime: event.target.value }))} className="mt-1 w-full rounded border border-white/15 bg-[#0D1012]/90 px-3 py-2 outline-none focus:border-[#C79A54] text-white font-semibold placeholder:text-white/60 placeholder:font-medium" />
                 </label>
                 <label className="text-sm font-semibold md:col-span-2">
                   出生地点
-                  <input value={baziInput.birthLocation} onChange={(event) => setBaziInput((current) => ({ ...current, birthLocation: event.target.value }))} className="mt-1 w-full rounded border border-slate-300 bg-white px-3 py-2 outline-none focus:border-[#C79A54] text-[#0F172A] font-semibold placeholder:text-[#64748B] placeholder:font-medium" />
+                  <input value={baziInput.birthLocation} onChange={(event) => setBaziInput((current) => ({ ...current, birthLocation: event.target.value }))} className="mt-1 w-full rounded border border-white/15 bg-[#0D1012]/90 px-3 py-2 outline-none focus:border-[#C79A54] text-white font-semibold placeholder:text-white/60 placeholder:font-medium" />
                 </label>
                 <label className="text-sm font-semibold">
                   历法
-                  <select value={baziInput.calendarType} onChange={(event) => setBaziInput((current) => ({ ...current, calendarType: event.target.value as BaziReportInput["calendarType"] }))} className="mt-1 w-full rounded border border-black/10 bg-white px-3 py-2 outline-none focus:border-[#C79A54]">
+                  <select value={baziInput.calendarType} onChange={(event) => setBaziInput((current) => ({ ...current, calendarType: event.target.value as BaziReportInput["calendarType"] }))} className="mt-1 w-full rounded border border-white/10 bg-[#0D1012]/90 px-3 py-2 outline-none focus:border-[#C79A54]">
                     <option value="Gregorian">Gregorian 公历</option>
                     <option value="Lunar">Lunar 农历</option>
                   </select>
                 </label>
                 <label className="text-sm font-semibold">
                   重点问题
-                  <select value={baziInput.focus} onChange={(event) => setBaziInput((current) => ({ ...current, focus: event.target.value as BaziReportInput["focus"] }))} className="mt-1 w-full rounded border border-black/10 bg-white px-3 py-2 outline-none focus:border-[#C79A54]">
+                  <select value={baziInput.focus} onChange={(event) => setBaziInput((current) => ({ ...current, focus: event.target.value as BaziReportInput["focus"] }))} className="mt-1 w-full rounded border border-white/10 bg-[#0D1012]/90 px-3 py-2 outline-none focus:border-[#C79A54]">
                     <option value="career">事业 career</option>
                     <option value="wealth">财运 wealth</option>
                     <option value="relationship">感情 relationship</option>
@@ -1548,23 +1549,23 @@ export function WalletAndReports({
             </div>
             ) : null}
             {selectedPaidReport === "meihua" ? (
-            <div className="mb-4 rounded border border-[#C79A54]/35 bg-[#fffaf0] p-4">
+            <div className="mb-4 rounded border border-[#C79A54]/35 bg-[#13171A] p-4">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#7A1F16]">Paid Divination Report</p>
-                  <h3 className="mt-1 text-xl font-semibold text-[#063F4A]">梅花易数测算完整报告</h3>
-                  <p className="mt-2 text-sm leading-6 text-[#334155] font-medium">适合一事一问：本卦看现状，动爻看转折，变卦看趋势。</p>
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#E8D4A8]">Paid Divination Report</p>
+                  <h3 className="mt-1 text-xl font-semibold text-[#E8D4A8]">梅花易数测算完整报告</h3>
+                  <p className="mt-2 text-sm leading-6 text-white/75 font-medium">适合一事一问：本卦看现状，动爻看转折，变卦看趋势。</p>
                 </div>
                 <span className="rounded-full bg-[#7A1F16] px-3 py-1 text-xs font-semibold text-white">{meihuaReportCost} 点</span>
               </div>
               <div className="mt-4 grid gap-3 md:grid-cols-2">
                 <label className="text-sm font-semibold">
                   姓名
-                  <input value={meihuaInput.fullName} onChange={(event) => setMeihuaInput((current) => ({ ...current, fullName: event.target.value }))} className="mt-1 w-full rounded border border-slate-300 bg-white px-3 py-2 outline-none focus:border-[#C79A54] text-[#0F172A] font-semibold placeholder:text-[#64748B] placeholder:font-medium" />
+                  <input value={meihuaInput.fullName} onChange={(event) => setMeihuaInput((current) => ({ ...current, fullName: event.target.value }))} className="mt-1 w-full rounded border border-white/15 bg-[#0D1012]/90 px-3 py-2 outline-none focus:border-[#C79A54] text-white font-semibold placeholder:text-white/60 placeholder:font-medium" />
                 </label>
                 <label className="text-sm font-semibold">
                   性别
-                  <select value={meihuaInput.gender} onChange={(event) => setMeihuaInput((current) => ({ ...current, gender: event.target.value }))} className="mt-1 w-full rounded border border-black/10 bg-white px-3 py-2 outline-none focus:border-[#C79A54]">
+                  <select value={meihuaInput.gender} onChange={(event) => setMeihuaInput((current) => ({ ...current, gender: event.target.value }))} className="mt-1 w-full rounded border border-white/10 bg-[#0D1012]/90 px-3 py-2 outline-none focus:border-[#C79A54]">
                     <option value="男">男</option>
                     <option value="女">女</option>
                     <option value="其他">其他</option>
@@ -1572,19 +1573,19 @@ export function WalletAndReports({
                 </label>
                 <label className="text-sm font-semibold">
                   出生日期
-                  <input type="date" value={meihuaInput.birthDate} onChange={(event) => setMeihuaInput((current) => ({ ...current, birthDate: event.target.value }))} className="mt-1 w-full rounded border border-slate-300 bg-white px-3 py-2 outline-none focus:border-[#C79A54] text-[#0F172A] font-semibold placeholder:text-[#64748B] placeholder:font-medium" />
+                  <input type="date" value={meihuaInput.birthDate} onChange={(event) => setMeihuaInput((current) => ({ ...current, birthDate: event.target.value }))} className="mt-1 w-full rounded border border-white/15 bg-[#0D1012]/90 px-3 py-2 outline-none focus:border-[#C79A54] text-white font-semibold placeholder:text-white/60 placeholder:font-medium" />
                 </label>
                 <label className="text-sm font-semibold">
                   出生时间
-                  <input type="time" value={meihuaInput.birthTime} onChange={(event) => setMeihuaInput((current) => ({ ...current, birthTime: event.target.value }))} className="mt-1 w-full rounded border border-slate-300 bg-white px-3 py-2 outline-none focus:border-[#C79A54] text-[#0F172A] font-semibold placeholder:text-[#64748B] placeholder:font-medium" />
+                  <input type="time" value={meihuaInput.birthTime} onChange={(event) => setMeihuaInput((current) => ({ ...current, birthTime: event.target.value }))} className="mt-1 w-full rounded border border-white/15 bg-[#0D1012]/90 px-3 py-2 outline-none focus:border-[#C79A54] text-white font-semibold placeholder:text-white/60 placeholder:font-medium" />
                 </label>
                 <label className="text-sm font-semibold md:col-span-2">
                   出生地点
-                  <input value={meihuaInput.birthLocation} onChange={(event) => setMeihuaInput((current) => ({ ...current, birthLocation: event.target.value }))} className="mt-1 w-full rounded border border-slate-300 bg-white px-3 py-2 outline-none focus:border-[#C79A54] text-[#0F172A] font-semibold placeholder:text-[#64748B] placeholder:font-medium" />
+                  <input value={meihuaInput.birthLocation} onChange={(event) => setMeihuaInput((current) => ({ ...current, birthLocation: event.target.value }))} className="mt-1 w-full rounded border border-white/15 bg-[#0D1012]/90 px-3 py-2 outline-none focus:border-[#C79A54] text-white font-semibold placeholder:text-white/60 placeholder:font-medium" />
                 </label>
                 <label className="text-sm font-semibold">
                   问题类别
-                  <select value={meihuaInput.questionCategory} onChange={(event) => setMeihuaInput((current) => ({ ...current, questionCategory: event.target.value as MeihuaReportInput["questionCategory"] }))} className="mt-1 w-full rounded border border-black/10 bg-white px-3 py-2 outline-none focus:border-[#C79A54]">
+                  <select value={meihuaInput.questionCategory} onChange={(event) => setMeihuaInput((current) => ({ ...current, questionCategory: event.target.value as MeihuaReportInput["questionCategory"] }))} className="mt-1 w-full rounded border border-white/10 bg-[#0D1012]/90 px-3 py-2 outline-none focus:border-[#C79A54]">
                     <option value="career">事业</option>
                     <option value="wealth">财运</option>
                     <option value="relationship">感情</option>
@@ -1596,22 +1597,22 @@ export function WalletAndReports({
                 </label>
                 <label className="text-sm font-semibold">
                   起卦时间
-                  <input type="datetime-local" value={meihuaInput.divinationDateTime} onChange={(event) => setMeihuaInput((current) => ({ ...current, divinationDateTime: event.target.value }))} className="mt-1 w-full rounded border border-slate-300 bg-white px-3 py-2 outline-none focus:border-[#C79A54] text-[#0F172A] font-semibold placeholder:text-[#64748B] placeholder:font-medium" />
+                  <input type="datetime-local" value={meihuaInput.divinationDateTime} onChange={(event) => setMeihuaInput((current) => ({ ...current, divinationDateTime: event.target.value }))} className="mt-1 w-full rounded border border-white/15 bg-[#0D1012]/90 px-3 py-2 outline-none focus:border-[#C79A54] text-white font-semibold placeholder:text-white/60 placeholder:font-medium" />
                 </label>
                 <label className="text-sm font-semibold">
                   起卦模式
-                  <select value={meihuaInput.mode} onChange={(event) => setMeihuaInput((current) => ({ ...current, mode: event.target.value as MeihuaReportInput["mode"] }))} className="mt-1 w-full rounded border border-black/10 bg-white px-3 py-2 outline-none focus:border-[#C79A54]">
+                  <select value={meihuaInput.mode} onChange={(event) => setMeihuaInput((current) => ({ ...current, mode: event.target.value as MeihuaReportInput["mode"] }))} className="mt-1 w-full rounded border border-white/10 bg-[#0D1012]/90 px-3 py-2 outline-none focus:border-[#C79A54]">
                     <option value="time">Time-based mode 时间起卦</option>
                     <option value="random">Random number mode 随机数字</option>
                   </select>
                 </label>
                 <label className="text-sm font-semibold">
                   手动数字
-                  <input value={meihuaInput.manualNumbers} onChange={(event) => setMeihuaInput((current) => ({ ...current, manualNumbers: event.target.value }))} className="mt-1 w-full rounded border border-slate-300 bg-white px-3 py-2 outline-none focus:border-[#C79A54] text-[#0F172A] font-semibold placeholder:text-[#64748B] placeholder:font-medium" />
+                  <input value={meihuaInput.manualNumbers} onChange={(event) => setMeihuaInput((current) => ({ ...current, manualNumbers: event.target.value }))} className="mt-1 w-full rounded border border-white/15 bg-[#0D1012]/90 px-3 py-2 outline-none focus:border-[#C79A54] text-white font-semibold placeholder:text-white/60 placeholder:font-medium" />
                 </label>
                 <label className="text-sm font-semibold md:col-span-2">
                   具体问题
-                  <textarea value={meihuaInput.specificQuestion} onChange={(event) => setMeihuaInput((current) => ({ ...current, specificQuestion: event.target.value }))} rows={3} className="mt-1 w-full rounded border border-slate-300 bg-white px-3 py-2 outline-none focus:border-[#C79A54] text-[#0F172A] font-semibold placeholder:text-[#64748B] placeholder:font-medium" />
+                  <textarea value={meihuaInput.specificQuestion} onChange={(event) => setMeihuaInput((current) => ({ ...current, specificQuestion: event.target.value }))} rows={3} className="mt-1 w-full rounded border border-white/15 bg-[#0D1012]/90 px-3 py-2 outline-none focus:border-[#C79A54] text-white font-semibold placeholder:text-white/60 placeholder:font-medium" />
                 </label>
               </div>
               <button type="button" onClick={handleGenerateMeihuaReport} disabled={isGeneratingMeihua} className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded bg-[#7A1F16] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#5f170f] disabled:cursor-wait disabled:bg-[#7A1F16]/60">
@@ -1621,23 +1622,23 @@ export function WalletAndReports({
             </div>
             ) : null}
             {selectedPaidReport === "ziwei" ? (
-            <div className="mb-4 rounded border border-[#C79A54]/35 bg-[#fffaf0] p-4">
+            <div className="mb-4 rounded border border-[#C79A54]/35 bg-[#13171A] p-4">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#3B1B66]">Paid Zi Wei Report</p>
-                  <h3 className="mt-1 text-xl font-semibold text-[#063F4A]">紫微斗数命盘详细解析报告</h3>
-                  <p className="mt-2 text-sm leading-6 text-[#334155] font-medium">十二宫命盘、大限流年、星曜重点与人生策略建议。</p>
+                  <h3 className="mt-1 text-xl font-semibold text-[#E8D4A8]">紫微斗数命盘详细解析报告</h3>
+                  <p className="mt-2 text-sm leading-6 text-white/75 font-medium">十二宫命盘、大限流年、星曜重点与人生策略建议。</p>
                 </div>
                 <span className="rounded-full bg-[#3B1B66] px-3 py-1 text-xs font-semibold text-white">{ziweiReportCost} 点</span>
               </div>
               <div className="mt-4 grid gap-3 md:grid-cols-2">
                 <label className="text-sm font-semibold">
                   姓名
-                  <input value={ziweiInput.fullName} onChange={(event) => setZiweiInput((current) => ({ ...current, fullName: event.target.value }))} className="mt-1 w-full rounded border border-slate-300 bg-white px-3 py-2 outline-none focus:border-[#C79A54] text-[#0F172A] font-semibold placeholder:text-[#64748B] placeholder:font-medium" />
+                  <input value={ziweiInput.fullName} onChange={(event) => setZiweiInput((current) => ({ ...current, fullName: event.target.value }))} className="mt-1 w-full rounded border border-white/15 bg-[#0D1012]/90 px-3 py-2 outline-none focus:border-[#C79A54] text-white font-semibold placeholder:text-white/60 placeholder:font-medium" />
                 </label>
                 <label className="text-sm font-semibold">
                   性别
-                  <select value={ziweiInput.gender} onChange={(event) => setZiweiInput((current) => ({ ...current, gender: event.target.value }))} className="mt-1 w-full rounded border border-black/10 bg-white px-3 py-2 outline-none focus:border-[#C79A54]">
+                  <select value={ziweiInput.gender} onChange={(event) => setZiweiInput((current) => ({ ...current, gender: event.target.value }))} className="mt-1 w-full rounded border border-white/10 bg-[#0D1012]/90 px-3 py-2 outline-none focus:border-[#C79A54]">
                     <option value="男">男</option>
                     <option value="女">女</option>
                     <option value="其他">其他</option>
@@ -1645,26 +1646,26 @@ export function WalletAndReports({
                 </label>
                 <label className="text-sm font-semibold">
                   出生日期
-                  <input type="date" value={ziweiInput.birthDate} onChange={(event) => setZiweiInput((current) => ({ ...current, birthDate: event.target.value }))} className="mt-1 w-full rounded border border-slate-300 bg-white px-3 py-2 outline-none focus:border-[#C79A54] text-[#0F172A] font-semibold placeholder:text-[#64748B] placeholder:font-medium" />
+                  <input type="date" value={ziweiInput.birthDate} onChange={(event) => setZiweiInput((current) => ({ ...current, birthDate: event.target.value }))} className="mt-1 w-full rounded border border-white/15 bg-[#0D1012]/90 px-3 py-2 outline-none focus:border-[#C79A54] text-white font-semibold placeholder:text-white/60 placeholder:font-medium" />
                 </label>
                 <label className="text-sm font-semibold">
                   出生时间
-                  <input type="time" value={ziweiInput.birthTime} onChange={(event) => setZiweiInput((current) => ({ ...current, birthTime: event.target.value }))} className="mt-1 w-full rounded border border-slate-300 bg-white px-3 py-2 outline-none focus:border-[#C79A54] text-[#0F172A] font-semibold placeholder:text-[#64748B] placeholder:font-medium" />
+                  <input type="time" value={ziweiInput.birthTime} onChange={(event) => setZiweiInput((current) => ({ ...current, birthTime: event.target.value }))} className="mt-1 w-full rounded border border-white/15 bg-[#0D1012]/90 px-3 py-2 outline-none focus:border-[#C79A54] text-white font-semibold placeholder:text-white/60 placeholder:font-medium" />
                 </label>
                 <label className="text-sm font-semibold md:col-span-2">
                   出生地点
-                  <input value={ziweiInput.birthLocation} onChange={(event) => setZiweiInput((current) => ({ ...current, birthLocation: event.target.value }))} className="mt-1 w-full rounded border border-slate-300 bg-white px-3 py-2 outline-none focus:border-[#C79A54] text-[#0F172A] font-semibold placeholder:text-[#64748B] placeholder:font-medium" />
+                  <input value={ziweiInput.birthLocation} onChange={(event) => setZiweiInput((current) => ({ ...current, birthLocation: event.target.value }))} className="mt-1 w-full rounded border border-white/15 bg-[#0D1012]/90 px-3 py-2 outline-none focus:border-[#C79A54] text-white font-semibold placeholder:text-white/60 placeholder:font-medium" />
                 </label>
                 <label className="text-sm font-semibold">
                   历法
-                  <select value={ziweiInput.calendarType} onChange={(event) => setZiweiInput((current) => ({ ...current, calendarType: event.target.value as ZiweiReportInput["calendarType"] }))} className="mt-1 w-full rounded border border-black/10 bg-white px-3 py-2 outline-none focus:border-[#C79A54]">
+                  <select value={ziweiInput.calendarType} onChange={(event) => setZiweiInput((current) => ({ ...current, calendarType: event.target.value as ZiweiReportInput["calendarType"] }))} className="mt-1 w-full rounded border border-white/10 bg-[#0D1012]/90 px-3 py-2 outline-none focus:border-[#C79A54]">
                     <option value="Gregorian">Gregorian 公历</option>
                     <option value="Lunar">Lunar 农历</option>
                   </select>
                 </label>
                 <label className="text-sm font-semibold">
                   重点
-                  <select value={ziweiInput.focus} onChange={(event) => setZiweiInput((current) => ({ ...current, focus: event.target.value as ZiweiReportInput["focus"] }))} className="mt-1 w-full rounded border border-black/10 bg-white px-3 py-2 outline-none focus:border-[#C79A54]">
+                  <select value={ziweiInput.focus} onChange={(event) => setZiweiInput((current) => ({ ...current, focus: event.target.value as ZiweiReportInput["focus"] }))} className="mt-1 w-full rounded border border-white/10 bg-[#0D1012]/90 px-3 py-2 outline-none focus:border-[#C79A54]">
                     <option value="career">事业 Career</option>
                     <option value="wealth">财运 Wealth</option>
                     <option value="relationship">感情 Relationship</option>
@@ -1681,23 +1682,23 @@ export function WalletAndReports({
             </div>
             ) : null}
             {selectedPaidReport === "numerology" ? (
-            <div className="mb-4 rounded border border-[#C79A54]/35 bg-[#F5FAFA] p-4">
+            <div className="mb-4 rounded border border-[#C79A54]/35 bg-[#13171A] p-4">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#3B1B66]">Paid Numerology Report</p>
-                  <h3 className="mt-1 text-xl font-semibold text-[#063F4A]">数字命理测算完整报告</h3>
-                  <p className="mt-2 text-sm leading-6 text-[#334155] font-medium">生命路径、姓名数字、1-9 能量图、人生周期、十年流年与幸运指南。</p>
+                  <h3 className="mt-1 text-xl font-semibold text-[#E8D4A8]">数字命理测算完整报告</h3>
+                  <p className="mt-2 text-sm leading-6 text-white/75 font-medium">生命路径、姓名数字、1-9 能量图、人生周期、十年流年与幸运指南。</p>
                 </div>
                 <span className="rounded-full bg-[#102F38] px-3 py-1 text-xs font-semibold text-white">{numerologyReportCost} 点</span>
               </div>
               <div className="mt-4 grid gap-3 md:grid-cols-2">
                 <label className="text-sm font-semibold">
                   姓名
-                  <input value={numerologyInput.fullName} onChange={(event) => setNumerologyInput((current) => ({ ...current, fullName: event.target.value }))} className="mt-1 w-full rounded border border-slate-300 bg-white px-3 py-2 outline-none focus:border-[#C79A54] text-[#0F172A] font-semibold placeholder:text-[#64748B] placeholder:font-medium" />
+                  <input value={numerologyInput.fullName} onChange={(event) => setNumerologyInput((current) => ({ ...current, fullName: event.target.value }))} className="mt-1 w-full rounded border border-white/15 bg-[#0D1012]/90 px-3 py-2 outline-none focus:border-[#C79A54] text-white font-semibold placeholder:text-white/60 placeholder:font-medium" />
                 </label>
                 <label className="text-sm font-semibold">
                   性别
-                  <select value={numerologyInput.gender} onChange={(event) => setNumerologyInput((current) => ({ ...current, gender: event.target.value }))} className="mt-1 w-full rounded border border-black/10 bg-white px-3 py-2 outline-none focus:border-[#C79A54]">
+                  <select value={numerologyInput.gender} onChange={(event) => setNumerologyInput((current) => ({ ...current, gender: event.target.value }))} className="mt-1 w-full rounded border border-white/10 bg-[#0D1012]/90 px-3 py-2 outline-none focus:border-[#C79A54]">
                     <option value="男">男</option>
                     <option value="女">女</option>
                     <option value="其他">其他</option>
@@ -1705,15 +1706,15 @@ export function WalletAndReports({
                 </label>
                 <label className="text-sm font-semibold">
                   出生日期
-                  <input type="date" value={numerologyInput.birthDate} onChange={(event) => setNumerologyInput((current) => ({ ...current, birthDate: event.target.value }))} className="mt-1 w-full rounded border border-slate-300 bg-white px-3 py-2 outline-none focus:border-[#C79A54] text-[#0F172A] font-semibold placeholder:text-[#64748B] placeholder:font-medium" />
+                  <input type="date" value={numerologyInput.birthDate} onChange={(event) => setNumerologyInput((current) => ({ ...current, birthDate: event.target.value }))} className="mt-1 w-full rounded border border-white/15 bg-[#0D1012]/90 px-3 py-2 outline-none focus:border-[#C79A54] text-white font-semibold placeholder:text-white/60 placeholder:font-medium" />
                 </label>
                 <label className="text-sm font-semibold">
                   出生时间（选填）
-                  <input type="time" value={numerologyInput.birthTime} onChange={(event) => setNumerologyInput((current) => ({ ...current, birthTime: event.target.value }))} className="mt-1 w-full rounded border border-slate-300 bg-white px-3 py-2 outline-none focus:border-[#C79A54] text-[#0F172A] font-semibold placeholder:text-[#64748B] placeholder:font-medium" />
+                  <input type="time" value={numerologyInput.birthTime} onChange={(event) => setNumerologyInput((current) => ({ ...current, birthTime: event.target.value }))} className="mt-1 w-full rounded border border-white/15 bg-[#0D1012]/90 px-3 py-2 outline-none focus:border-[#C79A54] text-white font-semibold placeholder:text-white/60 placeholder:font-medium" />
                 </label>
                 <label className="text-sm font-semibold md:col-span-2">
                   重点方向
-                  <select value={numerologyInput.focus} onChange={(event) => setNumerologyInput((current) => ({ ...current, focus: event.target.value as NumerologyReportInput["focus"] }))} className="mt-1 w-full rounded border border-black/10 bg-white px-3 py-2 outline-none focus:border-[#C79A54]">
+                  <select value={numerologyInput.focus} onChange={(event) => setNumerologyInput((current) => ({ ...current, focus: event.target.value as NumerologyReportInput["focus"] }))} className="mt-1 w-full rounded border border-white/10 bg-[#0D1012]/90 px-3 py-2 outline-none focus:border-[#C79A54]">
                     <option value="career">事业 Career</option>
                     <option value="wealth">财富 Wealth</option>
                     <option value="relationship">关系 Relationship</option>
@@ -1729,15 +1730,15 @@ export function WalletAndReports({
               <CreditPreview points={points} cost={numerologyReportCost} message={numerologyActionMessage} />
             </div>
             ) : null}
-            <details className="mb-4 rounded border border-black/10 bg-white p-4">
+            <details className="mb-4 rounded border border-white/10 bg-[#0D1012]/90 p-4">
               <summary className="cursor-pointer list-none">
                 <div className="flex items-center justify-between gap-3">
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#C79A54]">More Reports</p>
-                    <h3 className="mt-1 font-semibold text-[#063F4A] text-[#0F172A] font-bold">其他主题报告</h3>
-                    <p className="mt-1 text-xs leading-5 text-[#334155] font-medium">财运、事业、合盘、流年等主题报告收纳在这里，避免页面过长。</p>
+                    <h3 className="mt-1 font-semibold text-[#E8D4A8] text-white font-bold">其他主题报告</h3>
+                    <p className="mt-1 text-xs leading-5 text-white/75 font-medium">财运、事业、合盘、流年等主题报告收纳在这里，避免页面过长。</p>
                   </div>
-                  <ChevronRight className="size-4 text-ink/35" />
+                  <ChevronRight className="size-4 text-white/45" />
                 </div>
               </summary>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -1753,23 +1754,23 @@ export function WalletAndReports({
                     disabled={locked || Boolean(generatingReportTitle)}
                     className={`group rounded border p-4 text-left transition ${
                       locked
-                        ? "cursor-not-allowed border-black/10 bg-[#F5FAFA] opacity-72"
+                        ? "cursor-not-allowed border-white/10 bg-[#13171A] opacity-72"
                         : isGeneratingThisReport
-                          ? "cursor-wait border-[#C79A54]/60 bg-rice shadow-sm"
-                        : "border-black/10 bg-rice hover:-translate-y-0.5 hover:border-[#C79A54]/60 hover:shadow-sm"
+                          ? "cursor-wait border-[#C79A54]/60 bg-[#13171A] shadow-sm"
+                        : "border-white/10 bg-[#13171A] hover:-translate-y-0.5 hover:border-[#C79A54]/60 hover:shadow-sm"
                     }`}
                   >
                     <div className="flex items-center justify-between gap-3">
-                      {locked ? <LockKeyhole className="size-5 text-[#C79A54]" /> : <FileText className="size-5 text-[#063F4A]" />}
-                      <span className="rounded bg-white px-2 py-1 text-xs text-[#1E293B] font-semibold">
+                      {locked ? <LockKeyhole className="size-5 text-[#C79A54]" /> : <FileText className="size-5 text-[#E8D4A8]" />}
+                      <span className="rounded bg-[#0D1012]/90 px-2 py-1 text-xs text-white/90 font-semibold">
                         {locked ? (currentTier === "free" ? "升级解锁" : "战略版") : report.tag}
                       </span>
                     </div>
-                    <p className="mt-4 font-semibold text-[#0F172A] font-bold">{report.title}</p>
-                    <p className="mt-2 text-sm text-[#334155] font-medium">
+                    <p className="mt-4 font-semibold text-white font-bold">{report.title}</p>
+                    <p className="mt-2 text-sm text-white/75 font-medium">
                       {locked ? (currentTier === "free" ? "Free 仅可预览每日摘要" : "RM49 解锁流月/流年战略") : `消耗 ${report.points} 点`}
                     </p>
-                    <div className={`mt-4 flex items-center gap-1 text-xs font-semibold ${locked ? "text-ink/38" : "text-[#063F4A]"}`}>
+                    <div className={`mt-4 flex items-center gap-1 text-xs font-semibold ${locked ? "text-white/38" : "text-[#E8D4A8]"}`}>
                       {locked ? "当前等级不可生成" : isGeneratingThisReport ? "AI 四术生成中..." : "生成并查看报告"} <ChevronRight className="size-3.5 transition group-hover:translate-x-0.5" />
                     </div>
                   </button>
@@ -1778,14 +1779,14 @@ export function WalletAndReports({
             </div>
             </details>
 
-            <div className={`${mobileStepClass(3)} mt-5 rounded border border-[#C79A54]/25 bg-white p-4 shadow-sm`}>
+            <div className={`${mobileStepClass(3)} mt-5 rounded border border-[#C79A54]/25 bg-[#0D1012]/90 p-4 shadow-sm`}>
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#C79A54]">Reward Wallets</p>
-                  <h3 className="mt-1 font-semibold text-[#063F4A] text-[#0F172A] font-bold">奖励钱包</h3>
-                  <p className="mt-1 text-xs leading-5 text-[#334155] font-medium">AI 点数用于平台功能；奖励制度独立拆分为现金、PV 产品积分和 Pool Share。</p>
+                  <h3 className="mt-1 font-semibold text-[#E8D4A8] text-white font-bold">奖励钱包</h3>
+                  <p className="mt-1 text-xs leading-5 text-white/75 font-medium">AI 点数用于平台功能；奖励制度独立拆分为现金、PV 产品积分和 Pool Share。</p>
                 </div>
-                <span className="rounded bg-[#DDEFF2] px-2.5 py-1 text-xs font-semibold text-[#063F4A]">
+                <span className="rounded bg-[#C79A54]/15 px-2.5 py-1 text-xs font-semibold text-[#E8D4A8]">
                   {hasPartnerAccess ? "代理权益已开通" : "普通会员 PV 已开通"}
                 </span>
               </div>
@@ -1810,27 +1811,27 @@ export function WalletAndReports({
                     desc: hasPartnerAccess ? "Pool Share 月结后进入这里，金额以公司审批为准。" : "只开放给代理配套会员，普通会员不会显示可提现 Pool 收益。"
                   }
                 ].map((wallet) => (
-                  <div key={wallet.name} className="rounded border border-black/10 bg-[#F5FAFA] p-4">
+                  <div key={wallet.name} className="rounded border border-white/10 bg-[#13171A] p-4">
                     <div className="flex items-start justify-between gap-3">
-                      <p className="font-semibold text-[#063F4A] text-[#0F172A] font-bold">{wallet.name}</p>
-                      <span className="rounded bg-white px-2 py-1 text-xs font-semibold text-[#C79A54]">{wallet.access}</span>
+                      <p className="font-semibold text-[#E8D4A8] text-white font-bold">{wallet.name}</p>
+                      <span className="rounded bg-[#0D1012]/90 px-2 py-1 text-xs font-semibold text-[#C79A54]">{wallet.access}</span>
                     </div>
-                    <p className="mt-3 text-2xl font-semibold text-[#063F4A] text-[#0F172A] font-bold">{wallet.value}</p>
-                    <p className="mt-2 text-xs leading-5 text-[#334155] font-medium">{wallet.desc}</p>
+                    <p className="mt-3 text-2xl font-semibold text-[#E8D4A8] text-white font-bold">{wallet.value}</p>
+                    <p className="mt-2 text-xs leading-5 text-white/75 font-medium">{wallet.desc}</p>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className={`${mobileStepClass(3)} mt-5 rounded border border-black/10 bg-[#F5FAFA] p-4`}>
+            <div className={`${mobileStepClass(3)} mt-5 rounded border border-white/10 bg-[#13171A] p-4`}>
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
-                  <Archive className="size-4 text-[#063F4A]" />
-                  <h3 className="font-semibold text-[#0F172A] font-bold">报告下载历史</h3>
+                  <Archive className="size-4 text-[#E8D4A8]" />
+                  <h3 className="font-semibold text-white font-bold">报告下载历史</h3>
                 </div>
-                <span className="rounded bg-white px-2.5 py-1 text-xs text-[#334155] font-medium">{savedReports.length} 份</span>
+                <span className="rounded bg-[#0D1012]/90 px-2.5 py-1 text-xs text-white/75 font-medium">{savedReports.length} 份</span>
               </div>
-              <p className="mt-2 text-xs leading-5 text-[#334155] font-medium">
+              <p className="mt-2 text-xs leading-5 text-white/75 font-medium">
                 付费扣点生成过的报告会保存在这里，可随时重新打开和下载。
               </p>
               <div className="mt-3 max-h-96 overflow-y-auto pr-1 scrollbar-soft">
@@ -1838,13 +1839,13 @@ export function WalletAndReports({
                   savedReports.map((report) => (
                     <div
                       key={report.id}
-                      className={`flex w-full items-center justify-between gap-3 border-t border-black/10 py-3 text-left first:border-t-0 ${
-                        selectedReport?.id === report.id ? "text-[#063F4A]" : "text-ink"
+                      className={`flex w-full items-center justify-between gap-3 border-t border-white/10 py-3 text-left first:border-t-0 ${
+                        selectedReport?.id === report.id ? "text-[#E8D4A8]" : "text-white"
                       }`}
                     >
                       <button type="button" onClick={() => handleSelectSaved(report)} className="min-w-0 flex-1 text-left">
                         <span className="block truncate text-sm font-semibold">{report.title}</span>
-                        <span className="mt-0.5 block truncate text-xs text-[#334155] font-medium">
+                        <span className="mt-0.5 block truncate text-xs text-white/75 font-medium">
                           {reportSubjectName(report)} · {report.createdAt} · {report.points} 点
                         </span>
                       </button>
@@ -1855,21 +1856,21 @@ export function WalletAndReports({
                             handleSelectSaved(report);
                             setIsFullReportOpen(true);
                           }}
-                          className="rounded bg-white px-2 py-1 text-xs font-semibold text-[#063F4A] shadow-sm"
+                          className="rounded bg-[#0D1012]/90 px-2 py-1 text-xs font-semibold text-[#E8D4A8] shadow-sm"
                         >
                           查看
                         </button>
                         <button
                           type="button"
                           onClick={() => downloadReportJpg(report, memberProfile)}
-                          className="rounded bg-[#C79A54]/15 px-2 py-1 text-xs font-semibold text-[#063F4A]"
+                          className="rounded bg-[#C79A54]/15 px-2 py-1 text-xs font-semibold text-[#E8D4A8]"
                         >
                           JPG
                         </button>
                         <button
                           type="button"
                           onClick={() => downloadReport(report, memberProfile)}
-                          className="rounded bg-white px-2 py-1 text-xs font-semibold text-[#1E293B] font-semibold shadow-sm"
+                          className="rounded bg-[#0D1012]/90 px-2 py-1 text-xs font-semibold text-white/90 font-semibold shadow-sm"
                         >
                           TXT
                         </button>
@@ -1888,27 +1889,27 @@ export function WalletAndReports({
               </div>
             </div>
 
-            <div className={`${mobileStepClass(3)} mt-5 rounded border border-black/10 bg-white p-4`}>
+            <div className={`${mobileStepClass(3)} mt-5 rounded border border-white/10 bg-[#0D1012]/90 p-4`}>
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
-                  <WalletCards className="size-4 text-[#063F4A]" />
-                  <h3 className="font-semibold text-[#0F172A] font-bold">点数流水</h3>
+                  <WalletCards className="size-4 text-[#E8D4A8]" />
+                  <h3 className="font-semibold text-white font-bold">点数流水</h3>
                 </div>
-                <span className="rounded bg-[#F5FAFA] px-2.5 py-1 text-xs text-[#334155] font-medium">{creditHistory.length} 笔</span>
+                <span className="rounded bg-[#13171A] px-2.5 py-1 text-xs text-white/75 font-medium">{creditHistory.length} 笔</span>
               </div>
-              <p className="mt-2 text-xs leading-5 text-[#334155] font-medium">{creditHistoryMessage}</p>
+              <p className="mt-2 text-xs leading-5 text-white/75 font-medium">{creditHistoryMessage}</p>
               <div className="mt-3 max-h-96 overflow-y-auto pr-1 scrollbar-soft">
                 {creditHistory.length ? (
                   creditHistory.map((record) => {
                     const isIncome = record.amount > 0;
 
                     return (
-                      <div key={record.id} className="border-t border-black/10 py-3 first:border-t-0">
+                      <div key={record.id} className="border-t border-white/10 py-3 first:border-t-0">
                         <div className="flex items-start justify-between gap-3">
                           <div className="min-w-0">
-                            <p className="truncate text-sm font-semibold text-[#063F4A]">{formatCreditSource(record.source)}</p>
-                            <p className="mt-1 line-clamp-2 text-xs leading-5 text-[#334155] font-medium">{record.description}</p>
-                            <p className="mt-1 text-[11px] text-ink/38">{record.createdAt}</p>
+                            <p className="truncate text-sm font-semibold text-[#E8D4A8]">{formatCreditSource(record.source)}</p>
+                            <p className="mt-1 line-clamp-2 text-xs leading-5 text-white/75 font-medium">{record.description}</p>
+                            <p className="mt-1 text-[11px] text-white/38">{record.createdAt}</p>
                           </div>
                           <span
                             className={`shrink-0 rounded px-2.5 py-1 text-xs font-semibold ${
@@ -1922,7 +1923,7 @@ export function WalletAndReports({
                     );
                   })
                 ) : (
-                  <div className="rounded border border-dashed border-black/12 bg-[#F5FAFA] p-4 text-sm leading-6 text-[#334155] font-medium">
+                  <div className="rounded border border-dashed border-black/12 bg-[#13171A] p-4 text-sm leading-6 text-white/75 font-medium">
                     还没有点数消费记录。之后生成报告、问 AI、问卦、生成符印、充值或获得奖励，都会记录在这里。
                   </div>
                 )}
@@ -1930,7 +1931,7 @@ export function WalletAndReports({
             </div>
           </div>
 
-          <div className={`${mobileStepClass(3)} rounded border border-black/10 bg-[#F5FAFA] p-5 shadow-sm`}>
+          <div className={`${mobileStepClass(3)} rounded border border-white/10 bg-[#13171A] p-5 shadow-sm`}>
             {selectedReport ? (
               <div>
                 {(() => {
@@ -1938,10 +1939,10 @@ export function WalletAndReports({
 
                   return (
                     <>
-                <div className="overflow-hidden rounded border border-[#C79A54]/35 bg-white shadow-sm">
+                <div className="overflow-hidden rounded border border-[#C79A54]/35 bg-[#0D1012]/90 shadow-sm">
                   <div className="bg-[#102F38] p-5 text-white">
                     <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C79A54]">Premium Report Preview</p>
-                    <h3 className="mt-3 text-3xl font-semibold leading-tight text-[#0F172A] font-bold">{selectedReport.title}</h3>
+                    <h3 className="mt-3 text-3xl font-semibold leading-tight text-white font-bold">{selectedReport.title}</h3>
                     <div className="mt-4 grid gap-2 rounded border border-white/10 bg-white/8 p-3 text-sm text-white/70 sm:grid-cols-2">
                       <span>对象：{reportSubjectName(selectedReport)}</span>
                       <span>时间：{selectedReport.createdAt}</span>
@@ -1956,14 +1957,14 @@ export function WalletAndReports({
                       ["报告类型", selectedReport.tag],
                       ["可下载", "JPG / SVG / TXT"]
                     ].map(([label, value]) => (
-                      <div key={label} className="rounded border border-black/10 bg-[#F5FAFA] p-3">
-                        <p className="text-xs text-[#64748B] font-medium">{label}</p>
-                        <p className="mt-1 font-semibold text-[#063F4A] text-[#0F172A] font-bold">{value}</p>
+                      <div key={label} className="rounded border border-white/10 bg-[#13171A] p-3">
+                        <p className="text-xs text-white/60 font-medium">{label}</p>
+                        <p className="mt-1 font-semibold text-[#E8D4A8] text-white font-bold">{value}</p>
                       </div>
                     ))}
                   </div>
 
-                  <div className="border-t border-black/10 p-4">
+                  <div className="border-t border-white/10 p-4">
                     <div className="flex flex-wrap gap-2">
                       <button
                         type="button"
@@ -1975,21 +1976,21 @@ export function WalletAndReports({
                       <button
                         type="button"
                         onClick={() => downloadReportSvg(selectedReport, memberProfile)}
-                        className="inline-flex items-center gap-2 rounded border border-[#C79A54]/45 bg-[#C79A54]/10 px-4 py-2 text-sm font-semibold text-[#063F4A]"
+                        className="inline-flex items-center gap-2 rounded border border-[#C79A54]/45 bg-[#C79A54]/10 px-4 py-2 text-sm font-semibold text-[#E8D4A8]"
                       >
                         <Download className="size-4" /> 下载 SVG
                       </button>
                       <button
                         type="button"
                         onClick={() => downloadReportJpg(selectedReport, memberProfile)}
-                        className="inline-flex items-center gap-2 rounded border border-[#C79A54]/45 bg-[#fffaf0] px-4 py-2 text-sm font-semibold text-[#063F4A]"
+                        className="inline-flex items-center gap-2 rounded border border-[#C79A54]/45 bg-[#13171A] px-4 py-2 text-sm font-semibold text-[#E8D4A8]"
                       >
                         <Download className="size-4" /> 下载 JPG
                       </button>
                       <button
                         type="button"
                         onClick={() => downloadReport(selectedReport, memberProfile)}
-                        className="inline-flex items-center gap-2 rounded border border-black/10 bg-white px-4 py-2 text-sm font-semibold text-[#063F4A]"
+                        className="inline-flex items-center gap-2 rounded border border-white/10 bg-[#0D1012]/90 px-4 py-2 text-sm font-semibold text-[#E8D4A8]"
                       >
                         <Download className="size-4" /> 下载 TXT
                       </button>
@@ -1998,20 +1999,29 @@ export function WalletAndReports({
                 </div>
 
                 <div className="mt-5 rounded border border-[#C79A54]/30 bg-[#C79A54]/10 p-4">
-                  <p className="text-sm font-semibold text-[#063F4A]">报告摘要</p>
-                  <p className="mt-2 text-sm leading-6 text-[#1E293B] font-semibold">{selectedReportContent.summary}</p>
+                  <p className="text-sm font-semibold text-[#E8D4A8]">报告摘要</p>
+                  <p className="mt-2 text-sm leading-6 text-white/90 font-semibold">{selectedReportContent.summary}</p>
                 </div>
 
-                <div className="mt-5 grid gap-3">
-                  {selectedReportContent.sections.map((section) => (
-                    <div key={section.title} className="rounded border border-black/10 bg-rice p-4">
-                      <p className="font-semibold text-[#0F172A] font-bold">{section.title}</p>
-                      <p className="mt-2 text-sm leading-6 text-[#1E293B] font-semibold">{section.content}</p>
-                    </div>
+                <div className="mt-5 grid gap-2.5">
+                  {selectedReportContent.sections.map((section, idx) => (
+                    <details
+                      key={section.title}
+                      open={idx === 0}
+                      className="group rounded-2xl border border-white/10 bg-[#13171A] p-4 transition open:border-[#C79A54]/35"
+                    >
+                      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-bold text-white">
+                        <span className="text-sm sm:text-base">{section.title}</span>
+                        <ChevronRight className="size-4 shrink-0 text-[#C79A54] transition-transform group-open:rotate-90" />
+                      </summary>
+                      <p className="mt-3 border-t border-white/10 pt-3 text-sm leading-7 text-white/85">
+                        {section.content}
+                      </p>
+                    </details>
                   ))}
                 </div>
 
-                <p className="mt-5 rounded bg-[#F5FAFA] p-3 text-xs leading-5 text-[#334155] font-medium">
+                <p className="mt-5 rounded bg-[#13171A] p-3 text-xs leading-5 text-white/75 font-medium">
                   免责声明：本报告为 AI 命理与风水辅助建议，仅供参考，不构成投资、医疗、法律或重大人生决策的唯一依据。
                 </p>
                     </>
@@ -2019,10 +2029,10 @@ export function WalletAndReports({
                 })()}
               </div>
             ) : (
-              <div className="overflow-hidden rounded border border-[#C79A54]/35 bg-white shadow-sm">
+              <div className="overflow-hidden rounded border border-[#C79A54]/35 bg-[#0D1012]/90 shadow-sm">
                 <div className="bg-[#102F38] p-6 text-white">
                   <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C79A54]">Sample Preview</p>
-                  <h3 className="mt-3 text-3xl font-semibold leading-tight text-[#0F172A] font-bold">高级命理报告预览</h3>
+                  <h3 className="mt-3 text-3xl font-semibold leading-tight text-white font-bold">高级命理报告预览</h3>
                   <p className="mt-3 max-w-lg text-sm leading-6 text-white/65">生成后会在这里显示完整报告封面、核心洞察、行动建议与下载入口。</p>
                 </div>
                 <div className="grid gap-3 p-5 sm:grid-cols-3">
@@ -2031,22 +2041,22 @@ export function WalletAndReports({
                     ["02", "当下问题", "拆解当前决策、阻力与转折点"],
                     ["03", "行动建议", "输出通关、危机处理、产品与仪式建议"]
                   ].map(([step, title, desc]) => (
-                    <div key={step} className="rounded border border-black/10 bg-[#F5FAFA] p-4">
+                    <div key={step} className="rounded border border-white/10 bg-[#13171A] p-4">
                       <p className="text-xs font-semibold text-[#C79A54]">{step}</p>
-                      <p className="mt-2 font-semibold text-[#063F4A] text-[#0F172A] font-bold">{title}</p>
-                      <p className="mt-2 text-xs leading-5 text-[#334155] font-medium">{desc}</p>
+                      <p className="mt-2 font-semibold text-[#E8D4A8] text-white font-bold">{title}</p>
+                      <p className="mt-2 text-xs leading-5 text-white/75 font-medium">{desc}</p>
                     </div>
                   ))}
                 </div>
-                <div className="border-t border-black/10 p-5">
-                  <p className="rounded bg-[#fffaf0] p-4 text-sm leading-6 text-[#1E293B] font-semibold">
+                <div className="border-t border-white/10 p-5">
+                  <p className="rounded bg-[#13171A] p-4 text-sm leading-6 text-white/90 font-semibold">
                     建议先选择左侧「综合命理报告」，确认资料后生成。报告会自动保存，之后可随时找回与下载。
                   </p>
                 </div>
               </div>
             )}
           </div>
-          <p className="mt-3 rounded bg-[#F5FAFA] px-4 py-3 text-sm text-[#334155] font-medium">{reportMessage}</p>
+          <p className="mt-3 rounded bg-[#13171A] px-4 py-3 text-sm text-white/75 font-medium">{reportMessage}</p>
         </div>
       </div>
       {selectedReport && isFullReportOpen ? (

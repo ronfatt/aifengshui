@@ -296,162 +296,119 @@ export function FengshuiChat({
   }
 
   return (
-    <div className="overflow-hidden rounded border border-[#DDEEF2] bg-white shadow-sm">
-      <div className="border-b border-[#DDEEF2] bg-gradient-to-br from-[#F5FAFA] via-white to-[#E8D4A8]/20 p-5">
-        <div className="flex flex-wrap items-start justify-between gap-4">
+    <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0D1012]/90 text-white shadow-[0_20px_50px_rgba(0,0,0,0.5)] backdrop-blur-xl">
+      <div className="border-b border-white/10 bg-gradient-to-br from-[#13171A] via-[#0D1012] to-[#C79A54]/10 p-4 sm:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C79A54]">AI Eastern Wisdom Decision System</p>
-            <h2 className="mt-2 text-2xl font-semibold text-[#063F4A]">AI 风水命理师</h2>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-ink/58">
-              事业、财运、感情、合作与重大决策前，先做一次命理判断。系统会给你趋势、风险、时机和下一步行动。
-            </p>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {["命理趋势", "当下时机", "风险提醒", "行动建议"].map((item) => (
-                <span key={item} className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-[#063F4A] shadow-sm">
-                  {item}
-                </span>
-              ))}
-            </div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C79A54]">AI Eastern Wisdom</p>
+            <h2 className="mt-1 font-serif text-xl font-bold text-white sm:text-2xl">AI 风水命理师</h2>
           </div>
-          <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className={`rounded px-2.5 py-1 font-semibold ${openAIStatus?.configured ? "bg-[#DDEFF2] text-[#063F4A]" : "bg-[#E8D4A8] text-[#1495A0]"}`}>
-              {openAIStatus?.configured ? "AI 已连接" : "AI 未连接"}
+          <div className="flex flex-wrap items-center gap-1.5 text-xs">
+            <span className={`rounded-full px-2.5 py-1 font-semibold ${openAIStatus?.configured ? "bg-[#04c9db]/15 text-[#04c9db] border border-[#04c9db]/30" : "bg-[#C79A54]/15 text-[#E8D4A8] border border-[#C79A54]/30"}`}>
+              {openAIStatus?.configured ? "AI 在线" : "AI 未连接"}
             </span>
-            <span className="rounded bg-white px-2.5 py-1 text-ink/55">Model: {openAIStatus?.model || "检查中"}</span>
-            <span className="rounded bg-[#C79A54]/15 px-2.5 py-1 font-semibold text-[#063F4A]">{tierName}</span>
+            <span className="rounded-full border border-[#C79A54]/30 bg-[#C79A54]/15 px-2.5 py-1 font-semibold text-[#E8D4A8]">
+              {chatCost} 点 / 次
+            </span>
           </div>
         </div>
       </div>
 
-      <div className="grid gap-0 lg:grid-cols-[340px_1fr]">
-        <aside className="border-b border-[#DDEEF2] bg-[#F5FAFA] p-5 lg:border-b-0 lg:border-r">
-          <div className={`rounded border p-4 ${tier === "strategic" ? "border-[#C79A54]/50 bg-[#063F4A] text-white" : "border-[#C79A54]/30 bg-white"}`}>
+      <div className="grid gap-0 lg:grid-cols-[300px_1fr]">
+        <aside className="hidden border-r border-white/10 bg-[#0A0C0E] p-4 lg:block">
+          <div className="rounded-2xl border border-[#C79A54]/35 bg-[#13171A] p-4">
             <div className="flex items-center gap-3">
-              <div className={`grid size-11 place-items-center rounded ${tier === "strategic" ? "bg-[#C79A54]/20 text-[#C79A54]" : "bg-[#DDEFF2] text-[#063F4A]"}`}>
+              <div className="grid size-10 place-items-center rounded-xl bg-[#C79A54]/20 text-[#C79A54]">
                 <Bot className="size-5" />
               </div>
               <div>
-                <p className={`text-sm font-semibold ${tier === "strategic" ? "text-[#C79A54]" : "text-[#063F4A]"}`}>{tierCopy.title}</p>
-                <p className={`mt-1 text-xs ${tier === "strategic" ? "text-white/58" : "text-ink/48"}`}>{aiMode}</p>
+                <p className="text-sm font-semibold text-[#E8D4A8]">{tierCopy.title}</p>
+                <p className="mt-0.5 text-xs text-white/55">{aiMode}</p>
               </div>
             </div>
-            <p className={`mt-4 text-sm leading-6 ${tier === "strategic" ? "text-white/72" : "text-ink/62"}`}>{tierCopy.desc}</p>
-            <div className="mt-4 flex flex-wrap gap-2">
+            <p className="mt-3 text-xs leading-5 text-white/70">{tierCopy.desc}</p>
+            <div className="mt-3 flex flex-wrap gap-1.5">
               {advisorChecks.map((item) => (
-                <span key={item} className={`inline-flex items-center gap-1 rounded px-2 py-1 text-xs font-semibold ${tier === "strategic" ? "bg-white/10 text-white" : "bg-[#F5FAFA] text-[#063F4A]"}`}>
-                  <CheckCircle2 className="size-3" />
+                <span key={item} className="inline-flex items-center gap-1 rounded-full bg-white/5 px-2.5 py-1 text-[11px] font-medium text-white/80">
+                  <CheckCircle2 className="size-3 text-[#C79A54]" />
                   {item}
                 </span>
               ))}
             </div>
           </div>
 
-          <div className="mt-4 rounded border border-black/10 bg-white p-4">
+          <div className="mt-3 rounded-2xl border border-white/10 bg-[#13171A]/70 p-4">
             <div className="flex items-center gap-2">
-              <UserRound className="size-4 text-[#063F4A]" />
-              <p className="text-sm font-semibold text-[#063F4A]">当前读取资料</p>
+              <UserRound className="size-4 text-[#C79A54]" />
+              <p className="text-sm font-semibold text-white">当前读取资料</p>
             </div>
-            <div className="mt-3 space-y-2 text-sm text-ink/62">
-              <p>姓名：<span className="font-semibold text-ink">{displayName}</span></p>
-              <p>生日：<span className="font-semibold text-ink">{displayBirthDate}</span></p>
-              <p>时辰：<span className="font-semibold text-ink">{displayBirthTime}</span></p>
-              <p>性别：<span className="font-semibold text-ink">{displayGender}</span></p>
+            <div className="mt-2.5 space-y-1.5 text-xs text-white/65">
+              <p>姓名：<span className="font-semibold text-white">{displayName}</span></p>
+              <p>生日：<span className="font-semibold text-white">{displayBirthDate}</span></p>
+              <p>时辰：<span className="font-semibold text-white">{displayBirthTime}</span></p>
+              <p>性别：<span className="font-semibold text-white">{displayGender}</span></p>
             </div>
           </div>
 
-          <div className="mt-4 rounded border border-black/10 bg-white p-4">
+          <div className="mt-3 rounded-2xl border border-white/10 bg-[#13171A]/70 p-4">
             <div className="flex items-center gap-2">
-              <ShieldCheck className="size-4 text-[#C79A54]" />
-              <p className="text-sm font-semibold text-[#063F4A]">本次咨询</p>
+              <ShieldCheck className="size-4 text-[#04c9db]" />
+              <p className="text-sm font-semibold text-white">本次咨询</p>
             </div>
-            <div className="mt-3 grid grid-cols-2 gap-2 text-sm">
-              <div className="rounded bg-[#F5FAFA] p-3">
-                <p className="text-xs text-ink/45">消耗点数</p>
-                <p className="mt-1 font-semibold text-[#063F4A]">{chatCost} 点</p>
+            <div className="mt-2.5 grid grid-cols-2 gap-2 text-xs">
+              <div className="rounded-xl bg-white/5 p-2.5">
+                <p className="text-white/50">消耗点数</p>
+                <p className="mt-1 font-bold text-[#E8D4A8]">{chatCost} 点</p>
               </div>
-              <div className="rounded bg-[#F5FAFA] p-3">
-                <p className="text-xs text-ink/45">当前余额</p>
-                <p className="mt-1 font-semibold text-[#063F4A]">{points.toLocaleString("en-US")} 点</p>
+              <div className="rounded-xl bg-white/5 p-2.5">
+                <p className="text-white/50">当前余额</p>
+                <p className="mt-1 font-bold text-[#04c9db]">{points.toLocaleString("en-US")} 点</p>
               </div>
             </div>
-            <p className="mt-3 text-xs leading-5 text-ink/45">{tierCopy.budget}</p>
-            <div className="mt-3 rounded border border-[#DDEEF2] bg-[#F5FAFA] p-3">
-              <p className="text-xs text-ink/45">回答深度</p>
-              <p className="mt-1 text-sm font-semibold text-[#063F4A]">{depthMode.label}</p>
-              <p className="mt-1 text-xs leading-5 text-ink/50">{depthMode.detail}</p>
-            </div>
-            {isFree ? (
-              <p className="mt-3 rounded bg-[#E8D4A8]/25 p-3 text-xs leading-5 text-ink/55">
-                Free 版只提供基础方向。开业、投资、合作、感情重大选择，建议升级后使用深度拆解。
-              </p>
-            ) : null}
+            <p className="mt-2.5 text-xs leading-5 text-white/50">{depthMode.label} · {depthMode.detail}</p>
           </div>
         </aside>
 
-        <main className="p-5 pb-36 md:pb-5">
-          <div>
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2">
-                <Sparkles className="size-4 text-[#C79A54]" />
-                <p className="text-sm font-semibold text-[#063F4A]">先选择问题类型</p>
-              </div>
-              <p className="text-xs text-ink/45">当前：{selectedTopic} · {depthMode.label}</p>
-            </div>
-            <div className="-mx-5 mt-3 flex gap-2 overflow-x-auto px-5 pb-1 scrollbar-soft md:mx-0 md:flex-wrap md:overflow-visible md:px-0 md:pb-0">
-              {inquiryTopics.map((topic) => (
-                <button
-                  key={topic}
-                  type="button"
-                  onClick={() => setSelectedTopic(topic)}
-                  className={`rounded-full border px-3 py-2 text-xs font-semibold transition ${
-                    selectedTopic === topic
-                      ? "border-[#063F4A] bg-[#063F4A] text-white"
-                      : "border-[#DDEEF2] bg-white text-ink/60 hover:border-[#C79A54] hover:text-[#063F4A]"
-                  }`}
-                >
-                  {topic}
-                </button>
-              ))}
-            </div>
-
-            <div className="mt-5 flex items-center gap-2">
-              <Sparkles className="size-4 text-[#C79A54]" />
-              <p className="text-sm font-semibold text-[#063F4A]">不知道怎么问？从这里开始</p>
-            </div>
-            <div className="-mx-5 mt-3 flex gap-2 overflow-x-auto px-5 pb-1 scrollbar-soft md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 md:pb-0 xl:grid-cols-3">
-              {quickPrompts.map((prompt) => (
-                <button
-                  key={prompt}
-                  type="button"
-                  onClick={() => setInput(prompt)}
-                  className="min-w-[220px] rounded-2xl border border-[#DDEEF2] bg-[#F5FAFA] px-3 py-2.5 text-left text-sm font-medium text-ink/70 transition active:scale-[0.98] hover:border-[#C79A54] hover:bg-white hover:text-[#063F4A] md:min-w-0 md:rounded"
-                >
-                  {prompt}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="mt-5 grid gap-2 rounded border border-[#DDEEF2] bg-white p-3 sm:grid-cols-4">
-            {[
-              ["判断", "适合 / 谨慎 / 暂缓"],
-              ["风险", "低 / 中 / 高"],
-              ["时机", "今天 / 本周 / 本月"],
-              ["行动", "先整理，再推进"]
-            ].map(([label, value]) => (
-              <div key={label} className="rounded bg-[#F5FAFA] p-3">
-                <p className="text-xs font-semibold text-[#C79A54]">{label}</p>
-                <p className="mt-1 text-sm font-semibold text-[#063F4A]">{value}</p>
-              </div>
+        <main className="flex flex-col p-3.5 pb-28 sm:p-5 sm:pb-5">
+          {/* Topic chips */}
+          <div className="-mx-3.5 flex gap-2 overflow-x-auto px-3.5 pb-2 scrollbar-soft sm:mx-0 sm:flex-wrap sm:px-0">
+            {inquiryTopics.map((topic) => (
+              <button
+                key={topic}
+                type="button"
+                onClick={() => setSelectedTopic(topic)}
+                className={`shrink-0 rounded-full border px-3 py-1.5 text-xs font-semibold transition active:scale-95 ${
+                  selectedTopic === topic
+                    ? "border-[#C79A54] bg-[#C79A54]/20 text-[#FFF0D0]"
+                    : "border-white/10 bg-white/5 text-white/65 hover:border-[#C79A54]/40 hover:text-white"
+                }`}
+              >
+                {topic}
+              </button>
             ))}
           </div>
 
-          <div className="mt-5 max-h-[520px] space-y-4 overflow-y-auto rounded border border-[#DDEEF2] bg-[#F5FAFA] p-4 scrollbar-soft">
+          {/* Quick prompts */}
+          <div className="-mx-3.5 mt-2 flex gap-2 overflow-x-auto px-3.5 pb-2 scrollbar-soft sm:mx-0 sm:grid sm:grid-cols-2 sm:px-0 xl:grid-cols-3">
+            {quickPrompts.map((prompt) => (
+              <button
+                key={prompt}
+                type="button"
+                onClick={() => setInput(prompt)}
+                className="min-w-[200px] shrink-0 rounded-xl border border-white/10 bg-[#13171A] px-3 py-2 text-left text-xs font-medium text-white/80 transition active:scale-[0.98] hover:border-[#C79A54]/45 hover:text-white sm:min-w-0"
+              >
+                {prompt}
+              </button>
+            ))}
+          </div>
+
+          {/* Message stream */}
+          <div className="mt-3 max-h-[52dvh] min-h-[260px] flex-1 space-y-3 overflow-y-auto rounded-2xl border border-white/10 bg-[#080A0C]/90 p-3.5 scrollbar-soft sm:max-h-[480px] sm:p-4">
             {messages.map((message, index) => {
               if (message.role === "system") {
                 return (
-                  <div key={`${message.role}-${index}`} className="rounded border border-[#C79A54]/35 bg-[#E8D4A8]/20 p-4">
-                    <p className="whitespace-pre-wrap text-sm font-medium leading-6 text-ink">{message.content}</p>
+                  <div key={`${message.role}-${index}`} className="rounded-xl border border-[#C79A54]/35 bg-[#C79A54]/10 p-3.5">
+                    <p className="whitespace-pre-wrap text-xs font-medium leading-6 text-[#FFF0D0]">{message.content}</p>
                   </div>
                 );
               }
@@ -466,17 +423,17 @@ export function FengshuiChat({
                   <div
                     className={
                       isAssistant
-                        ? "max-w-[92%] rounded border border-[#DDEEF2] bg-white p-4 shadow-sm"
-                        : "max-w-[82%] rounded bg-[#063F4A] p-4 text-white"
+                        ? "max-w-[92%] rounded-2xl border border-white/10 bg-[#13171A] p-3.5 text-white shadow-sm"
+                        : "max-w-[85%] rounded-2xl bg-gradient-to-br from-[#C79A54] to-[#997233] p-3.5 text-[#050607] font-medium"
                     }
                   >
-                    <div className="mb-2 flex items-center gap-2">
-                      {isAssistant ? <Bot className="size-4 text-[#C79A54]" /> : null}
-                      <p className={isAssistant ? "text-xs font-semibold text-[#063F4A]" : "text-xs font-semibold text-white/70"}>
-                        {isAssistant ? "AI 风水命理师" : "我的问题"}
+                    <div className="mb-1.5 flex items-center gap-1.5">
+                      {isAssistant ? <Bot className="size-3.5 text-[#C79A54]" /> : null}
+                      <p className={isAssistant ? "text-[11px] font-semibold text-[#E8D4A8]" : "text-[11px] font-bold text-[#050607]/75"}>
+                        {isAssistant ? "AI 风水命理师" : "我"}
                       </p>
                     </div>
-                    <p className={isAssistant ? "whitespace-pre-wrap text-sm leading-7 text-ink/78" : "whitespace-pre-wrap text-sm leading-6"}>
+                    <p className={isAssistant ? "whitespace-pre-wrap text-sm leading-6 text-white/88" : "whitespace-pre-wrap text-sm leading-6"}>
                       {message.content}
                     </p>
                   </div>
@@ -484,16 +441,16 @@ export function FengshuiChat({
               );
             })}
             {isLoading ? (
-              <div className="max-w-[92%] rounded border border-[#DDEEF2] bg-white p-4 text-sm shadow-sm">
-                <div className="flex items-center gap-2 font-semibold text-[#063F4A]">
+              <div className="max-w-[90%] rounded-2xl border border-white/10 bg-[#13171A] p-3.5 text-sm">
+                <div className="flex items-center gap-2 font-semibold text-[#E8D4A8]">
                   <Loader2 className="size-4 animate-spin text-[#C79A54]" />
                   {loadingSteps[loadingStep]}
                 </div>
-                <div className="mt-3 grid grid-cols-3 gap-1">
+                <div className="mt-2.5 grid grid-cols-3 gap-1">
                   {loadingSteps.map((step, index) => (
                     <span
                       key={step}
-                      className={`h-1 rounded-full ${index <= loadingStep ? "bg-[#C79A54]" : "bg-[#DDEEF2]"}`}
+                      className={`h-1 rounded-full ${index <= loadingStep ? "bg-[#C79A54]" : "bg-white/10"}`}
                     />
                   ))}
                 </div>
@@ -502,27 +459,23 @@ export function FengshuiChat({
           </div>
 
           {hasRealAssistantReply ? (
-            <div className="mt-4 rounded border border-[#C79A54]/30 bg-[#FFF9EC] p-4">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <p className="text-sm font-semibold text-[#063F4A]">AI 回答后的下一步</p>
-                <span className="rounded bg-white px-2.5 py-1 text-xs font-semibold text-ink/45">继续追问 / 生成报告 / 转成方案</span>
-              </div>
-              <div className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1 scrollbar-soft md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0 md:pb-0">
+            <div className="mt-3 rounded-2xl border border-[#C79A54]/25 bg-[#13171A]/90 p-3.5">
+              <p className="text-xs font-semibold text-[#E8D4A8]">继续追问 / 生成报告</p>
+              <div className="-mx-3.5 mt-2 flex gap-2 overflow-x-auto px-3.5 pb-1 scrollbar-soft sm:mx-0 sm:grid sm:grid-cols-3 sm:px-0">
                 {topicFollowUps[selectedTopic].map((prompt) => (
                   <button
                     key={prompt}
                     type="button"
                     onClick={() => setInput(prompt)}
-                    className="min-w-[210px] rounded-2xl border border-[#DDEEF2] bg-white px-3 py-2.5 text-left text-sm font-medium text-ink/70 transition active:scale-[0.98] hover:border-[#C79A54] hover:text-[#063F4A] md:min-w-0 md:rounded"
+                    className="min-w-[190px] shrink-0 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-left text-xs font-medium text-white/80 transition hover:border-[#C79A54]/50 hover:text-white sm:min-w-0"
                   >
                     {prompt}
                   </button>
                 ))}
               </div>
-              <div className="mt-3 grid gap-2 sm:grid-cols-3">
+              <div className="mt-2.5 grid gap-2 sm:grid-cols-3">
                 {nextStepActions.map((action) => {
                   const Icon = action.icon;
-
                   return (
                     <button
                       key={action.title}
@@ -531,11 +484,13 @@ export function FengshuiChat({
                         setInput(action.prompt);
                         onNextAction?.(action.target);
                       }}
-                      className="rounded border border-black/10 bg-white p-3 text-left transition hover:-translate-y-0.5 hover:border-[#C79A54]/60 hover:shadow-sm"
+                      className="rounded-xl border border-white/10 bg-[#0D1012] p-2.5 text-left transition hover:border-[#C79A54]/50"
                     >
-                      <Icon className="size-4 text-[#063F4A]" />
-                      <p className="mt-2 text-sm font-semibold">{action.title}</p>
-                      <p className="mt-1 text-xs leading-5 text-ink/55">{action.desc}</p>
+                      <div className="flex items-center gap-1.5">
+                        <Icon className="size-3.5 text-[#C79A54]" />
+                        <p className="text-xs font-semibold text-white">{action.title}</p>
+                      </div>
+                      <p className="mt-1 text-[11px] leading-4 text-white/55">{action.desc}</p>
                     </button>
                   );
                 })}
@@ -543,41 +498,19 @@ export function FengshuiChat({
             </div>
           ) : null}
 
-          {hasRealAssistantReply ? (
-            <div className="fixed inset-x-3 bottom-40 z-40 flex gap-2 overflow-x-auto rounded-full border border-[#CFE2E5] bg-white/92 p-2 shadow-[0_14px_42px_rgba(6,63,74,0.18)] backdrop-blur-xl scrollbar-soft md:hidden">
-              {mobileFollowUpChips.map((chip) => (
-                <button
-                  key={chip}
-                  type="button"
-                  onClick={() => setInput(chip)}
-                  className="shrink-0 rounded-full bg-[#F5FAFA] px-3 py-2 text-xs font-semibold text-[#063F4A] active:scale-[0.98]"
-                >
-                  {chip}
-                </button>
-              ))}
-            </div>
-          ) : null}
-
           <form
             onSubmit={handleSubmit}
-            className="fixed inset-x-3 bottom-24 z-40 rounded-[1.35rem] border-2 border-[#C79A54]/65 bg-[#F8F1DF] p-2 shadow-[0_18px_55px_rgba(6,63,74,0.22)] backdrop-blur-xl md:static md:mt-5 md:rounded-xl md:border-[#C79A54]/55 md:bg-[#F8F1DF] md:p-4 md:shadow-[0_18px_45px_rgba(6,63,74,0.12)]"
+            className="fixed inset-x-3 bottom-[74px] z-40 rounded-2xl border border-[#C79A54]/45 bg-[#0D1012]/95 p-2 shadow-[0_-8px_30px_rgba(0,0,0,0.7)] backdrop-blur-xl sm:static sm:mt-4 sm:bg-[#13171A] sm:p-3 sm:shadow-none"
           >
-            <div className="mb-2 hidden items-center justify-between gap-3 md:flex">
-              <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C79A54]">Ask AI Master</p>
-                <p className="text-sm font-semibold text-[#063F4A]">在这里输入你的问题，AI 风水命理师会直接分析</p>
-              </div>
-              <span className="rounded-full border border-[#C79A54]/35 bg-white px-3 py-1 text-xs font-semibold text-ink/60">Enter 发送</span>
-            </div>
-            <div className="flex gap-2">
+            <div className="flex items-center gap-2">
               <input
                 value={input}
                 onChange={(event) => setInput(event.target.value)}
-                className="min-w-0 flex-1 rounded-2xl border-2 border-[#063F4A]/35 bg-white px-4 py-3 text-sm font-medium text-[#063F4A] shadow-inner outline-none placeholder:text-ink/40 focus:border-[#1495A0] focus:ring-4 focus:ring-[#1495A0]/12 md:rounded-lg md:py-4 md:text-base"
-                placeholder={isFree ? "直接输入：今天适合谈合作吗？" : "直接输入你的问题，例如：我适合换工作吗？"}
+                className="min-w-0 flex-1 rounded-xl border border-white/15 bg-[#080A0C] px-3.5 py-3 text-sm text-white placeholder:text-white/40 outline-none focus:border-[#C79A54] focus:ring-2 focus:ring-[#C79A54]/20"
+                placeholder={isFree ? "输入问题：今天适合谈合作吗？" : "输入你的问题，例如：我适合换工作吗？"}
               />
               <button
-                className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#063F4A] text-white shadow-[0_10px_24px_rgba(6,63,74,0.28)] transition hover:bg-[#1495A0] disabled:cursor-not-allowed disabled:opacity-55 md:h-auto md:w-16 md:rounded-lg"
+                className="grid size-11 shrink-0 place-items-center rounded-xl bg-gradient-to-r from-[#E8D4A8] via-[#C79A54] to-[#997233] text-[#050607] shadow-[0_4px_16px_rgba(199,154,84,0.3)] transition active:scale-95 disabled:opacity-50"
                 type="submit"
                 aria-label="发送"
                 disabled={isLoading}

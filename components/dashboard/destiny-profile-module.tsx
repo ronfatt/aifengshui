@@ -196,11 +196,11 @@ export function DestinyProfileModule({
 
   return (
     <section className="grid gap-5 lg:grid-cols-[0.9fr_1.1fr]">
-      <div className="rounded border border-black/10 bg-[#063F4A] p-6 text-white shadow-soft">
+      <div className="rounded border border-white/10 bg-[#063F4A] p-6 text-white shadow-soft">
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="text-sm text-white/85 font-medium">Personal Destiny Profile</p>
-            <h2 className="mt-2 text-3xl font-semibold text-[#0F172A] font-bold">{memberProfile.name} 的个人命盘</h2>
+            <h2 className="mt-2 text-3xl font-semibold text-white font-bold">{memberProfile.name} 的个人命盘</h2>
             <p className="mt-3 max-w-xl text-sm leading-6 text-white/65">
               会员注册后必须填写基础资料。今日运势、AI 风水命理师和报告中心都会读取这份档案来做命理分析。
             </p>
@@ -211,7 +211,7 @@ export function DestinyProfileModule({
               setProfileMessage("");
               setIsEditing((current) => !current);
             }}
-            className="rounded bg-white px-4 py-2 text-sm font-semibold text-[#063F4A] transition hover:bg-[#E8D4A8]"
+            className="rounded bg-[#0D1012]/90 px-4 py-2 text-sm font-semibold text-[#E8D4A8] transition hover:bg-[#E8D4A8]"
           >
             {isEditing ? "取消编辑" : "编辑资料"}
           </button>
@@ -225,7 +225,7 @@ export function DestinyProfileModule({
                 <input
                   value={draftProfile.name}
                   onChange={(event) => setDraftProfile((current) => ({ ...current, name: event.target.value }))}
-                  className="mt-2 w-full rounded border border-white/20 bg-white px-3 py-3 text-[#102F38] outline-none focus:border-[#C79A54] text-[#0F172A] font-semibold placeholder:text-[#64748B] placeholder:font-medium"
+                  className="mt-2 w-full rounded border border-white/20 bg-[#0D1012]/90 px-3 py-3 text-[#102F38] outline-none focus:border-[#C79A54] text-white font-semibold placeholder:text-white/60 placeholder:font-medium"
                 />
               </label>
               <label className="text-sm font-semibold text-white/75">
@@ -233,7 +233,7 @@ export function DestinyProfileModule({
                 <select
                   value={draftProfile.gender}
                   onChange={(event) => setDraftProfile((current) => ({ ...current, gender: event.target.value }))}
-                  className="mt-2 w-full rounded border border-white/20 bg-white px-3 py-3 text-[#102F38] outline-none focus:border-[#C79A54]"
+                  className="mt-2 w-full rounded border border-white/20 bg-[#0D1012]/90 px-3 py-3 text-[#102F38] outline-none focus:border-[#C79A54]"
                 >
                   <option value="男">男</option>
                   <option value="女">女</option>
@@ -246,7 +246,7 @@ export function DestinyProfileModule({
                   type="date"
                   value={draftProfile.birthDate}
                   onChange={(event) => setDraftProfile((current) => ({ ...current, birthDate: event.target.value }))}
-                  className="mt-2 w-full rounded border border-white/20 bg-white px-3 py-3 text-[#102F38] outline-none focus:border-[#C79A54] text-[#0F172A] font-semibold placeholder:text-[#64748B] placeholder:font-medium"
+                  className="mt-2 w-full rounded border border-white/20 bg-[#0D1012]/90 px-3 py-3 text-[#102F38] outline-none focus:border-[#C79A54] text-white font-semibold placeholder:text-white/60 placeholder:font-medium"
                 />
               </label>
               <label className="text-sm font-semibold text-white/75">
@@ -255,7 +255,7 @@ export function DestinyProfileModule({
                   type="time"
                   value={draftProfile.birthTime}
                   onChange={(event) => setDraftProfile((current) => ({ ...current, birthTime: event.target.value }))}
-                  className="mt-2 w-full rounded border border-white/20 bg-white px-3 py-3 text-[#102F38] outline-none focus:border-[#C79A54] text-[#0F172A] font-semibold placeholder:text-[#64748B] placeholder:font-medium"
+                  className="mt-2 w-full rounded border border-white/20 bg-[#0D1012]/90 px-3 py-3 text-[#102F38] outline-none focus:border-[#C79A54] text-white font-semibold placeholder:text-white/60 placeholder:font-medium"
                 />
               </label>
               <label className="text-sm font-semibold text-white/75">
@@ -263,7 +263,7 @@ export function DestinyProfileModule({
                 <input
                   value={draftProfile.email}
                   disabled
-                  className="mt-2 w-full rounded border border-white/20 bg-white/75 px-3 py-3 text-[#102F38] outline-none text-[#0F172A] font-semibold placeholder:text-[#64748B] placeholder:font-medium"
+                  className="mt-2 w-full rounded border border-white/20 bg-white/75 px-3 py-3 text-[#102F38] outline-none text-white font-semibold placeholder:text-white/60 placeholder:font-medium"
                 />
               </label>
               <label className="text-sm font-semibold text-white/75">
@@ -272,7 +272,7 @@ export function DestinyProfileModule({
                   value={draftProfile.phone}
                   onChange={(event) => setDraftProfile((current) => ({ ...current, phone: event.target.value }))}
                   placeholder="选填"
-                  className="mt-2 w-full rounded border border-white/20 bg-white px-3 py-3 text-[#102F38] outline-none focus:border-[#C79A54] text-[#0F172A] font-semibold placeholder:text-[#64748B] placeholder:font-medium"
+                  className="mt-2 w-full rounded border border-white/20 bg-[#0D1012]/90 px-3 py-3 text-[#102F38] outline-none focus:border-[#C79A54] text-white font-semibold placeholder:text-white/60 placeholder:font-medium"
                 />
               </label>
             </div>
@@ -281,7 +281,7 @@ export function DestinyProfileModule({
               <input
                 value={draftProfile.region}
                 onChange={(event) => setDraftProfile((current) => ({ ...current, region: event.target.value }))}
-                className="mt-2 w-full rounded border border-white/20 bg-white px-3 py-3 text-[#102F38] outline-none focus:border-[#C79A54] text-[#0F172A] font-semibold placeholder:text-[#64748B] placeholder:font-medium"
+                className="mt-2 w-full rounded border border-white/20 bg-[#0D1012]/90 px-3 py-3 text-[#102F38] outline-none focus:border-[#C79A54] text-white font-semibold placeholder:text-white/60 placeholder:font-medium"
               />
             </label>
             <div className="flex flex-wrap items-center gap-3">
@@ -289,7 +289,7 @@ export function DestinyProfileModule({
                 type="button"
                 onClick={saveProfile}
                 disabled={isSaving}
-                className="rounded bg-[#C79A54] px-5 py-3 text-sm font-semibold text-[#063F4A] disabled:opacity-60"
+                className="rounded bg-[#C79A54] px-5 py-3 text-sm font-semibold text-[#050607] disabled:opacity-60"
               >
                 {isSaving ? "保存中..." : "保存资料"}
               </button>
@@ -319,7 +319,7 @@ export function DestinyProfileModule({
             ].map(([label, value]) => (
               <div key={label} className="rounded border border-white/12 bg-white/8 p-3">
                 <p className="text-xs text-white/70 font-medium">{label}</p>
-                <p className="mt-1 font-semibold text-[#0F172A] font-bold">{value}</p>
+                <p className="mt-1 font-semibold text-white font-bold">{value}</p>
               </div>
             ))}
           </div>
@@ -339,28 +339,28 @@ export function DestinyProfileModule({
         </div>
       </div>
 
-      <div className="rounded border border-black/10 bg-white p-5 shadow-sm">
+      <div className="rounded border border-white/10 bg-[#0D1012]/90 p-5 shadow-sm">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h3 className="text-2xl font-semibold text-[#0F172A] font-bold">五行强弱</h3>
-            <p className="mt-2 text-sm leading-6 text-[#334155] font-medium">用简单图形让用户快速理解自己的状态与建议。</p>
+            <h3 className="text-2xl font-semibold text-white font-bold">五行强弱</h3>
+            <p className="mt-2 text-sm leading-6 text-white/75 font-medium">用简单图形让用户快速理解自己的状态与建议。</p>
           </div>
           <StatusPill>Plus 专属</StatusPill>
         </div>
 
         <div className="mt-6 grid gap-4">
           {fiveElementProfile.map(([element, score, note]) => (
-            <div key={element} className="rounded border border-black/10 bg-rice p-4">
+            <div key={element} className="rounded border border-white/10 bg-[#13171A] p-4">
               <div className="flex items-center justify-between gap-3">
                 <div>
-                  <p className="font-semibold text-[#0F172A] font-bold">{element} · {score}/100</p>
-                  <p className="mt-1 text-sm text-[#334155] font-medium">{note}</p>
+                  <p className="font-semibold text-white font-bold">{element} · {score}/100</p>
+                  <p className="mt-1 text-sm text-white/75 font-medium">{note}</p>
                 </div>
-                <span className="grid size-10 place-items-center rounded bg-[#DDEFF2] font-semibold text-[#063F4A] text-[#0F172A] font-bold">
+                <span className="grid size-10 place-items-center rounded bg-[#C79A54]/15 font-semibold text-[#E8D4A8] text-white font-bold">
                   {element}
                 </span>
               </div>
-              <div className="mt-3 h-2 rounded-full bg-white">
+              <div className="mt-3 h-2 rounded-full bg-[#0D1012]/90">
                 <div className="h-2 rounded-full bg-[#063F4A]" style={{ width: `${score}%` }} />
               </div>
             </div>
@@ -369,16 +369,16 @@ export function DestinyProfileModule({
 
         <div className="mt-5 grid gap-3 sm:grid-cols-2">
           {destinyKeywords.map((keyword) => (
-            <div key={keyword} className="rounded border border-[#C79A54]/30 bg-[#C79A54]/10 p-3 text-sm font-semibold text-[#063F4A]">
+            <div key={keyword} className="rounded border border-[#C79A54]/30 bg-[#C79A54]/10 p-3 text-sm font-semibold text-[#E8D4A8]">
               {keyword}
             </div>
           ))}
         </div>
 
-        <div className="mt-5 rounded border border-black/10 bg-[#F5FAFA] p-4">
+        <div className="mt-5 rounded border border-white/10 bg-[#13171A] p-4">
           <div className="flex items-center justify-between gap-3">
-            <h4 className="font-semibold text-[#0F172A] font-bold">十二宫数据桶</h4>
-            <span className="rounded bg-white px-2 py-1 text-xs text-[#334155] font-medium">点击看解释</span>
+            <h4 className="font-semibold text-white font-bold">十二宫数据桶</h4>
+            <span className="rounded bg-[#0D1012]/90 px-2 py-1 text-xs text-white/75 font-medium">点击看解释</span>
           </div>
           <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
             {palaceExplanations.map((palace) => (
@@ -386,50 +386,50 @@ export function DestinyProfileModule({
                 key={palace.name}
                 type="button"
                 onClick={() => setSelectedPalace(palace)}
-                className="rounded bg-white p-3 text-left text-sm font-semibold text-[#063F4A] transition hover:-translate-y-0.5 hover:border-[#C79A54]/45 hover:bg-[#C79A54]/10 hover:shadow-sm"
+                className="rounded bg-[#0D1012]/90 p-3 text-left text-sm font-semibold text-[#E8D4A8] transition hover:-translate-y-0.5 hover:border-[#C79A54]/45 hover:bg-[#C79A54]/10 hover:shadow-sm"
               >
                 {palace.name}
-                <span className="mt-1 block text-xs font-normal text-[#64748B] font-medium">点击查看</span>
+                <span className="mt-1 block text-xs font-normal text-white/60 font-medium">点击查看</span>
               </button>
             ))}
           </div>
-          <p className="mt-3 text-xs leading-5 text-[#334155] font-medium">
+          <p className="mt-3 text-xs leading-5 text-white/75 font-medium">
             后续接真实排盘库后，每个宫位会写入主星、辅星、煞曜、四化状态和权重分。
           </p>
         </div>
       </div>
       {selectedPalace ? (
         <div className="fixed inset-0 z-50 grid place-items-center bg-[#0A0A0A]/55 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-xl rounded border border-[#C79A54]/35 bg-white p-5 shadow-2xl">
+          <div className="w-full max-w-xl rounded border border-[#C79A54]/35 bg-[#0D1012]/90 p-5 shadow-2xl">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#C79A54]">Ziwei Palace</p>
-                <h3 className="mt-2 text-3xl font-semibold text-[#063F4A] text-[#0F172A] font-bold">{selectedPalace.name}</h3>
+                <h3 className="mt-2 text-3xl font-semibold text-[#E8D4A8] text-white font-bold">{selectedPalace.name}</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedPalace(null)}
-                className="grid size-10 place-items-center rounded bg-[#F5FAFA] text-[#334155] font-medium"
+                className="grid size-10 place-items-center rounded bg-[#13171A] text-white/75 font-medium"
                 aria-label="关闭宫位解释"
               >
                 <X className="size-5" />
               </button>
             </div>
             <div className="mt-5 grid gap-3">
-              <div className="rounded border border-black/10 bg-[#F5FAFA] p-4">
-                <p className="text-sm font-semibold text-[#063F4A]">代表什么</p>
-                <p className="mt-2 text-sm leading-6 text-[#1E293B] font-semibold">{selectedPalace.meaning}</p>
+              <div className="rounded border border-white/10 bg-[#13171A] p-4">
+                <p className="text-sm font-semibold text-[#E8D4A8]">代表什么</p>
+                <p className="mt-2 text-sm leading-6 text-white/90 font-semibold">{selectedPalace.meaning}</p>
               </div>
-              <div className="rounded border border-[#1495A0]/20 bg-[#DDEFF2] p-4">
-                <p className="text-sm font-semibold text-[#063F4A]">好状态</p>
-                <p className="mt-2 text-sm leading-6 text-[#1E293B] font-semibold">{selectedPalace.good}</p>
+              <div className="rounded border border-[#1495A0]/20 bg-[#C79A54]/15 p-4">
+                <p className="text-sm font-semibold text-[#E8D4A8]">好状态</p>
+                <p className="mt-2 text-sm leading-6 text-white/90 font-semibold">{selectedPalace.good}</p>
               </div>
               <div className="rounded border border-[#C79A54]/30 bg-[#C79A54]/10 p-4">
-                <p className="text-sm font-semibold text-[#063F4A]">需要注意</p>
-                <p className="mt-2 text-sm leading-6 text-[#1E293B] font-semibold">{selectedPalace.caution}</p>
+                <p className="text-sm font-semibold text-[#E8D4A8]">需要注意</p>
+                <p className="mt-2 text-sm leading-6 text-white/90 font-semibold">{selectedPalace.caution}</p>
               </div>
             </div>
-            <p className="mt-4 text-xs leading-5 text-[#64748B] font-medium">
+            <p className="mt-4 text-xs leading-5 text-white/60 font-medium">
               简易解释用于帮助会员理解宫位含义。完整判断仍需结合主星、辅星、四化、流年与当前问题。
             </p>
           </div>
