@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.105.1",
-    "@ziweijs/core": "^0.3.0",
+    "@ziweijs/core": "file:./vendor/ziweijs-core-0.3.0.tgz",
     "lucide-react": "^0.468.0",
     "lunar-javascript": "^1.7.7",
     "next": "^15.0.0",
@@ -30,5 +30,8 @@
     "postcss": "^8.4.49",
     "tailwindcss": "^3.4.17",
     "typescript": "^5.7.2"
+  },
+  "overrides": {
+    "@ziweijs/i18n": "file:./vendor/ziweijs-i18n-0.2.0.tgz"
   }
 }
