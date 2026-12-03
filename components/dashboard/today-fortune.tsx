@@ -1,7 +1,25 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { CalendarDays, CheckCircle2, ChevronRight, Download, Flame, LockKeyhole, Palette, Share2, Sparkles, TrendingUp } from "lucide-react";
+import {
+  Ban,
+  CalendarDays,
+  CheckCircle2,
+  ChevronRight,
+  Clock,
+  Coins,
+  Compass,
+  Download,
+  Flame,
+  Heart,
+  LockKeyhole,
+  Palette,
+  Share2,
+  ShieldAlert,
+  Sparkles,
+  Sun,
+  TrendingUp
+} from "lucide-react";
 import { StatusPill } from "@/components/shell";
 import { dailyRituals, recentInsights } from "@/lib/data";
 import { getMingliCalendar } from "@/lib/mingli-calendar";
@@ -629,201 +647,261 @@ export function TodayFortune({
           onUnlockSevenDay={unlockSevenDayFortune}
         />
       ) : (
-        <section className="grid gap-5 lg:grid-cols-[1.05fr_0.95fr]">
-      <div className="rounded border border-white/10 bg-[#063F4A] p-6 text-white shadow-soft">
-        <div className="flex items-center justify-between">
-          <div>
-            <p className="text-sm text-white/85 font-medium">每日紫微气象站 · {matrix.dateLabel}</p>
-            <h2 className="mt-2 text-2xl font-semibold md:text-3xl text-white font-bold">{matrix.headline}</h2>
-            <p className="mt-2 text-xs text-white/70 font-medium">
-              {memberProfile.name} · {memberProfile.birthDate} · {memberProfile.birthTimeLabel} · {memberProfile.gender} · {matrix.lunarDate}
-            </p>
-          </div>
-          <CalendarDays className="size-9 text-[#C79A54]" />
-        </div>
-        <div className="mt-6 grid gap-3 sm:grid-cols-[150px_1fr]">
-          <div className="rounded border border-[#C79A54]/35 bg-[#C79A54]/12 p-4">
-            <p className="text-xs text-white/85 font-medium">今日评分</p>
-            <div className="mt-2 flex items-end gap-2">
-              <span className="text-5xl font-semibold leading-none text-[#C79A54] text-white font-bold">{matrix.overall}</span>
-              <span className="pb-1 text-sm text-white/85 font-medium">/100</span>
+        <section className="grid gap-4 lg:grid-cols-[1.08fr_0.92fr]">
+          {/* Primary Hero Card: Dark Obsidian Glass */}
+          <div className="rounded-2xl border border-[#C79A54]/35 bg-gradient-to-br from-[#13171A] via-[#0D1012] to-[#C79A54]/10 p-4 text-white shadow-[0_20px_50px_rgba(0,0,0,0.45)] sm:p-6">
+            {/* Header */}
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-1 rounded-full border border-[#C79A54]/35 bg-[#C79A54]/15 px-2.5 py-0.5 text-[11px] font-bold text-[#E8D4A8]">
+                    <Sun className="size-3 text-[#C79A54]" />
+                    {matrix.weather.label}
+                  </span>
+                  <span className="text-xs font-medium text-white/60">
+                    {matrix.dateLabel} · {matrix.lunarDate}
+                  </span>
+                </div>
+                <h2 className="mt-2 font-serif text-xl font-bold leading-snug text-white sm:text-2xl">
+                  {matrix.headline}
+                </h2>
+              </div>
+              <span className="grid size-11 shrink-0 place-items-center rounded-2xl border border-[#C79A54]/40 bg-[#C79A54]/15 text-[#C79A54]">
+                <CalendarDays className="size-5" />
+              </span>
             </div>
-            <p className="mt-3 text-xs text-white/62">{matrix.weather.description}</p>
+
+            {/* Score Ring + 3 Dimension Bars */}
+            <div className="mt-5 grid items-center gap-4 rounded-2xl border border-white/10 bg-[#080A0C]/75 p-4 sm:grid-cols-[168px_1fr]">
+              <div className="flex flex-col items-center">
+                <ScoreRing
+                  score={matrix.overall}
+                  label="今日综合"
+                  desc={matrix.weather.description}
+                />
+              </div>
+
+              <div className="grid gap-3.5">
+                {dailyScores.map((item) => {
+                  const DimIcon =
+                    item.key === "wealth"
+                      ? Coins
+                      : item.key === "career"
+                        ? TrendingUp
+                        : Heart;
+                  const iconColor =
+                    item.key === "wealth"
+                      ? "text-[#E8D4A8] bg-[#C79A54]/15 border-[#C79A54]/30"
+                      : item.key === "career"
+                        ? "text-[#04c9db] bg-[#04c9db]/15 border-[#04c9db]/30"
+                        : "text-rose-300 bg-rose-500/15 border-rose-500/30";
+
+                  return (
+                    <div key={item.key} className="rounded-xl border border-white/10 bg-[#13171A]/90 p-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-2">
+                          <span className={`grid size-7 place-items-center rounded-lg border ${iconColor}`}>
+                            <DimIcon className="size-3.5" />
+                          </span>
+                          <span className="text-sm font-bold text-white">{item.label}</span>
+                        </div>
+                        <span className="text-sm font-bold text-[#E8D4A8]">{item.score} 分</span>
+                      </div>
+                      <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10">
+                        <div
+                          className="h-full rounded-full bg-gradient-to-r from-[#C79A54] to-[#E8D4A8]"
+                          style={{ width: `${item.score}%` }}
+                        />
+                      </div>
+                      <p className="mt-1.5 text-xs text-white/65">{item.advice}</p>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* 2x2 Yi / Ji / Time / Avoid Grid with Icons */}
+            <div className="mt-4 grid grid-cols-2 gap-2.5">
+              <div className="rounded-2xl border border-emerald-500/25 bg-emerald-500/10 p-3.5">
+                <div className="flex items-center gap-2">
+                  <span className="grid size-7 place-items-center rounded-lg bg-emerald-500/20 text-emerald-300">
+                    <CheckCircle2 className="size-4" />
+                  </span>
+                  <span className="text-xs font-bold text-emerald-300">今日宜</span>
+                </div>
+                <p className="mt-2 text-sm font-semibold leading-snug text-white">
+                  {matrix.yi.join("、")}
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-rose-500/25 bg-rose-500/10 p-3.5">
+                <div className="flex items-center gap-2">
+                  <span className="grid size-7 place-items-center rounded-lg bg-rose-500/20 text-rose-300">
+                    <Ban className="size-4" />
+                  </span>
+                  <span className="text-xs font-bold text-rose-300">今日忌</span>
+                </div>
+                <p className="mt-2 text-sm font-semibold leading-snug text-white">
+                  {matrix.ji.join("、")}
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-[#C79A54]/30 bg-[#C79A54]/10 p-3.5">
+                <div className="flex items-center gap-2">
+                  <span className="grid size-7 place-items-center rounded-lg bg-[#C79A54]/20 text-[#E8D4A8]">
+                    <Clock className="size-4" />
+                  </span>
+                  <span className="text-xs font-bold text-[#E8D4A8]">吉时</span>
+                </div>
+                <p className="mt-2 text-sm font-semibold text-white">{matrix.luckyHour}</p>
+              </div>
+
+              <div className="rounded-2xl border border-amber-500/25 bg-amber-500/10 p-3.5">
+                <div className="flex items-center gap-2">
+                  <span className="grid size-7 place-items-center rounded-lg bg-amber-500/20 text-amber-300">
+                    <ShieldAlert className="size-4" />
+                  </span>
+                  <span className="text-xs font-bold text-amber-300">避开</span>
+                </div>
+                <p className="mt-2 text-sm font-semibold text-white">{matrix.avoidWindow}</p>
+              </div>
+            </div>
+
+            {/* 3-Column Compact Lucky Strip */}
+            <div className="mt-3 grid grid-cols-3 gap-2">
+              <div className="flex flex-col items-center rounded-2xl border border-white/10 bg-[#13171A] p-3 text-center">
+                <span className="grid size-8 place-items-center rounded-full bg-[#04c9db]/15 text-[#04c9db]">
+                  <Palette className="size-4" />
+                </span>
+                <span className="mt-1.5 text-[11px] text-white/55">幸运色</span>
+                <span className="mt-0.5 text-xs font-bold text-white sm:text-sm">{matrix.luckyColor}</span>
+              </div>
+
+              <div className="flex flex-col items-center rounded-2xl border border-white/10 bg-[#13171A] p-3 text-center">
+                <span className="grid size-8 place-items-center rounded-full bg-[#C79A54]/15 text-[#E8D4A8]">
+                  <Compass className="size-4" />
+                </span>
+                <span className="mt-1.5 text-[11px] text-white/55">贵人方</span>
+                <span className="mt-0.5 text-xs font-bold text-white sm:text-sm">{matrix.nobleDirection}</span>
+              </div>
+
+              <div className="flex flex-col items-center rounded-2xl border border-white/10 bg-[#13171A] p-3 text-center">
+                <span className="grid size-8 place-items-center rounded-full bg-amber-500/15 text-amber-300">
+                  <Flame className="size-4" />
+                </span>
+                <span className="mt-1.5 text-[11px] text-white/55">吉方</span>
+                <span className="mt-0.5 text-xs font-bold text-white sm:text-sm">{matrix.luckyDirection}</span>
+              </div>
+            </div>
+
+            {/* Action Secret */}
+            <div className={`mt-4 rounded-2xl border p-4 ${weatherToneClass}`}>
+              <div className="flex items-center gap-2">
+                <Sparkles className="size-4 text-[#C79A54]" />
+                <p className="text-sm font-bold text-[#E8D4A8]">今日开运秘方</p>
+              </div>
+              <p className="mt-2 text-sm leading-6 text-white/85">{matrix.actionSecret}</p>
+            </div>
+
+            {/* Primary CTA */}
+            <div className="mt-4">
+              <button
+                type="button"
+                onClick={generateDailyFortune}
+                disabled={isLoadingFortune}
+                className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#E8D4A8] via-[#C79A54] to-[#997233] px-5 py-3 text-sm font-bold text-[#050607] shadow-[0_6px_20px_rgba(199,154,84,0.3)] transition active:scale-[0.98] disabled:opacity-50"
+              >
+                <Sparkles className="size-4" />
+                <span>{isLoadingFortune ? "AI 解读生成中..." : currentTier === "free" ? "刷新今日运势" : "AI 生成今日深度解读"}</span>
+              </button>
+
+              {aiFortune ? (
+                <div className="mt-3 rounded-2xl border border-[#C79A54]/30 bg-[#13171A] p-4">
+                  <p className="text-xs font-semibold text-[#C79A54]">AI 今日专属解读</p>
+                  <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-white/85">{aiFortune.reading}</p>
+                  {currentTier === "free" ? <p className="mt-2 text-xs text-[#E8D4A8]">{matrix.upgradeHint}</p> : null}
+                </div>
+              ) : null}
+            </div>
           </div>
-          <div className="rounded border border-white/12 bg-white/8 p-4 sm:hidden">
-            <p className="text-xs text-white/85 font-medium">今日天气</p>
-            <p className="mt-2 text-2xl text-[#C79A54] text-white font-bold">{matrix.weather.label}</p>
-            <p className="mt-2 text-xs text-white/85 font-medium">宜：{matrix.yi.slice(0, 2).join("、")}；忌：{matrix.ji.join("、")}。</p>
-          </div>
-          <div className="rounded border border-white/12 bg-white/8 p-4">
-            <div className="grid gap-4">
-              {dailyScores.map((item) => (
-                <div key={item.key}>
-                  <div className="flex items-center justify-between gap-3 text-sm">
-                    <span className="font-semibold text-white">{item.label}</span>
-                    <span className="text-[#C79A54] text-white font-bold">{item.score}/100</span>
+
+          {/* Secondary Column */}
+          <div className="grid gap-4 content-start">
+            {/* Check-in Card */}
+            <div className="rounded-2xl border border-white/10 bg-[#0D1012]/90 p-4 shadow-xs sm:p-5">
+              <div className="flex items-center justify-between gap-4">
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#C79A54]">连续签到</p>
+                  <p className="mt-1 text-2xl font-bold text-white">7 天</p>
+                </div>
+                <span className="grid size-10 place-items-center rounded-xl border border-[#C79A54]/35 bg-[#C79A54]/15 text-[#E8D4A8]">
+                  <Sparkles className="size-5" />
+                </span>
+              </div>
+              <div className="mt-4 grid grid-cols-7 gap-1.5">
+                {["一", "二", "三", "四", "五", "六", "日"].map((day) => (
+                  <div
+                    key={day}
+                    className="grid aspect-square place-items-center rounded-xl border border-[#C79A54]/40 bg-[#C79A54]/15 text-xs font-bold text-[#E8D4A8]"
+                  >
+                    {day}
                   </div>
-                  <div className="mt-2 h-2 rounded-full bg-white/12">
-                    <div className="h-2 rounded-full bg-[#C79A54]" style={{ width: `${item.score}%` }} />
+                ))}
+              </div>
+            </div>
+
+            {/* Daily Tasks */}
+            <div className="rounded-2xl border border-white/10 bg-[#0D1012]/90 p-4 shadow-xs sm:p-5">
+              <div className="mb-3 flex items-center justify-between gap-3">
+                <h3 className="text-base font-bold text-white">今日开运任务</h3>
+                <span className="rounded-full border border-[#C79A54]/30 bg-[#C79A54]/15 px-2.5 py-0.5 text-xs font-bold text-[#E8D4A8]">3 / 3</span>
+              </div>
+              <div className="grid gap-2.5">
+                {dailyRituals.map((item) => (
+                  <div key={item.title} className="flex items-center gap-3 rounded-xl border border-white/10 bg-[#13171A] p-3">
+                    <CheckCircle2 className="size-5 shrink-0 text-[#C79A54]" />
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-sm font-bold text-white">{item.title}</p>
+                      <p className="truncate text-xs text-white/60">{item.desc}</p>
+                    </div>
+                    <span className="shrink-0 rounded-lg border border-white/10 bg-[#0D1012] px-2 py-1 text-[11px] font-bold text-[#E8D4A8]">
+                      {item.reward}
+                    </span>
                   </div>
-                  <p className="mt-1 text-xs text-white/85 font-medium">{item.advice}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-        <div className="mt-6 grid grid-cols-2 gap-3">
-          {[
-            ["今日宜", matrix.yi.join("、")],
-            ["今日忌", matrix.ji.join("、")],
-            ["吉时", matrix.luckyHour],
-            ["避开", matrix.avoidWindow]
-          ].map(([label, value]) => (
-            <div key={label} className="rounded border border-white/12 bg-white/8 p-4">
-              <p className="text-xs text-white/85 font-medium">{label}</p>
-              <p className="mt-2 font-semibold text-white font-bold">{value}</p>
-            </div>
-          ))}
-        </div>
-        <div className="mt-5 grid gap-3 sm:grid-cols-3">
-          <div className="rounded bg-white/8 p-3">
-            <Palette className="size-4 text-[#C79A54]" />
-            <div className="mt-2 flex items-center gap-2">
-              <span className="size-4 rounded-full bg-[#1495A0] text-white font-bold" />
-              <p className="text-sm">幸运色：{matrix.luckyColor}</p>
-            </div>
-          </div>
-          <div className="rounded bg-white/8 p-3">
-            <TrendingUp className="size-4 text-[#C79A54]" />
-            <div className="mt-2 flex items-center gap-2">
-              <span className="grid size-6 place-items-center rounded-full border border-[#C79A54]/45 text-[10px] text-[#C79A54] text-white font-bold">{matrix.nobleDirection.slice(0, 1)}</span>
-              <p className="text-sm">贵人方：{matrix.nobleDirection}</p>
-            </div>
-          </div>
-          <div className="rounded bg-white/8 p-3">
-            <Flame className="size-4 text-[#C79A54]" />
-            <p className="mt-2 text-sm">吉方：{matrix.luckyDirection}</p>
-          </div>
-        </div>
-
-        <div className={`mt-5 rounded border p-4 ${weatherToneClass}`}>
-          <p className="text-sm font-semibold">今日开运秘方</p>
-          <p className="mt-2 text-sm leading-6 text-white/75">{matrix.actionSecret}</p>
-          <p className="mt-2 text-xs leading-5 text-white/85 font-medium">今日线索：{matrix.clue}</p>
-        </div>
-
-        <div className="mt-6 rounded border border-[#C79A54]/35 bg-[#C79A54]/10 p-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <p className="text-sm font-semibold text-[#C79A54]">底层算法</p>
-              <p className="mt-1 text-sm text-white/65">{matrix.method}</p>
-            </div>
-          <button
-            type="button"
-              onClick={generateDailyFortune}
-              disabled={isLoadingFortune}
-              className="rounded bg-[#C79A54] px-4 py-2 text-sm font-semibold text-[#050607] disabled:opacity-60"
-            >
-              {isLoadingFortune ? "生成中..." : currentTier === "free" ? "刷新今日气象" : "AI 生成今日解读"}
-            </button>
-          </div>
-          <div className="mt-3 rounded bg-white/8 p-3">
-            <p className="text-xs text-white/70 font-medium">当前会员权限</p>
-            <p className="mt-1 text-sm font-semibold text-white">{activeTier.name} · {activeTier.positioning}</p>
-          </div>
-          {aiFortune ? (
-            <div className="mt-4 rounded bg-white/8 p-4">
-              <p className="text-xs text-white/70 font-medium">AI 算力引擎 · {aiFortune.model}{aiFortune.fallbackUsed ? " · fallback" : ""}</p>
-              <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-white/78">{aiFortune.reading}</p>
-              {currentTier === "free" ? <p className="mt-3 text-xs leading-5 text-[#E8D4A8]">{matrix.upgradeHint}</p> : null}
-            </div>
-          ) : null}
-        </div>
-      </div>
-
-      <div className="grid gap-5">
-        <div className="rounded-xl border border-white/10 bg-[#0D1012]/90 p-5 shadow-xs">
-          <div className="flex items-center justify-between gap-3">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#E8D4A8]">Daily Signals</p>
-              <h3 className="mt-2 text-xl font-bold text-white">今日评分来源</h3>
-            </div>
-            <StatusPill>{matrix.weather.label}</StatusPill>
-          </div>
-          <div className="mt-4 grid gap-3">
-            {dailyScores.map((item) => (
-              <div key={item.key} className="rounded-xl border border-white/10 bg-[#13171A] p-3.5 shadow-xs">
-                <div className="flex items-center justify-between gap-3">
-                  <p className="font-bold text-white text-base">{item.palace}</p>
-                  <span className="rounded-md border border-[#C79A54]/30 bg-[#C79A54]/15 px-2.5 py-1 text-xs font-bold text-[#E8D4A8]">{item.score}</span>
-                </div>
-                <p className="mt-1.5 text-xs leading-6 font-medium text-white/90">{item.signals.join(" / ")}</p>
-                <p className="mt-1.5 text-xs font-bold text-[#E8D4A8]">风险：{item.risks.join("、")}</p>
+                ))}
               </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="rounded-xl border border-white/10 bg-[#0D1012]/90 p-5 shadow-xs">
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-white/60">连续签到</p>
-              <p className="mt-2 text-4xl font-bold text-white font-bold">7 天</p>
             </div>
-            <span className="grid size-11 place-items-center rounded-xl bg-[#C79A54]/15 text-[#C79A54] text-white font-bold">
-              <Sparkles className="size-5" />
-            </span>
-          </div>
-          <div className="mt-5 grid grid-cols-7 gap-1">
-            {["一", "二", "三", "四", "五", "六", "日"].map((day) => (
-              <div key={day} className="grid aspect-square place-items-center rounded-lg bg-[#063F4A] text-xs font-bold text-white shadow-xs">
-                {day}
-              </div>
-            ))}
-          </div>
-          <p className="mt-4 text-xs leading-6 font-medium text-white/75">保持 14 天可解锁一次免费深度分析。</p>
-        </div>
 
-        <div className="rounded-xl border border-white/10 bg-[#0D1012]/90 p-5 shadow-xs">
-          <div className="mb-4 flex items-center justify-between gap-3">
-            <h2 className="text-xl font-bold text-white">今日开运任务</h2>
-            <span className="rounded-md border border-white/10 bg-[#13171A] px-2.5 py-1 text-xs font-bold text-[#E8D4A8]">3 / 3</span>
-          </div>
-          <div className="grid gap-3">
-            {dailyRituals.map((item) => (
-              <div key={item.title} className="flex gap-3 rounded-xl border border-white/10 bg-[#13171A] p-3.5 shadow-xs">
-                <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-[#E8D4A8]" />
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center justify-between gap-3">
-                    <p className="font-bold text-white text-sm">{item.title}</p>
-                    <span className="shrink-0 rounded-md border border-white/10 bg-[#0D1012]/90 px-2.5 py-1 text-xs font-bold text-[#E8D4A8] shadow-xs">{item.reward}</span>
+            {/* Collapsible Signals & Insights */}
+            <details className="rounded-2xl border border-white/10 bg-[#0D1012]/90 p-4">
+              <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-bold text-white">
+                <span>📊 查看评分来源与近期洞察</span>
+                <ChevronRight className="size-4 text-[#C79A54]" />
+              </summary>
+              <div className="mt-3 space-y-3 border-t border-white/10 pt-3">
+                {dailyScores.map((item) => (
+                  <div key={item.key} className="rounded-xl border border-white/10 bg-[#13171A] p-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="text-sm font-bold text-white">{item.palace}</p>
+                      <span className="text-xs font-bold text-[#E8D4A8]">{item.score} 分</span>
+                    </div>
+                    <p className="mt-1 text-xs text-white/70">{item.signals.join(" / ")}</p>
+                    <p className="mt-1 text-xs font-semibold text-rose-300">注意：{item.risks.join("、")}</p>
                   </div>
-                  <p className="mt-1 text-xs leading-5 font-medium text-white/75">{item.desc}</p>
-                </div>
+                ))}
+                {recentInsights.map((item) => (
+                  <div key={item.title} className="rounded-xl border border-white/10 bg-[#13171A] p-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="text-sm font-bold text-white">{item.title}</p>
+                      <span className="rounded bg-[#C79A54]/15 px-2 py-0.5 text-[11px] font-bold text-[#E8D4A8]">{item.tag}</span>
+                    </div>
+                    <p className="mt-1 text-xs text-white/65">{item.desc}</p>
+                  </div>
+                ))}
               </div>
-            ))}
+            </details>
           </div>
-        </div>
-
-        <div className="rounded-xl border border-white/10 bg-[#0D1012]/90 p-5 shadow-xs">
-          <div className="mb-4 flex items-center justify-between gap-3">
-            <h2 className="text-xl font-bold text-white">最近洞察</h2>
-            <span className="rounded-md border border-white/10 bg-[#13171A] px-2.5 py-1 text-xs font-bold text-[#E8D4A8]">AI 总结</span>
-          </div>
-          <div className="grid gap-3">
-            {recentInsights.map((item) => (
-              <div key={item.title} className="rounded-xl border border-white/10 bg-[#13171A] p-3.5 shadow-xs">
-                <div className="flex items-center justify-between gap-3">
-                  <p className="font-bold text-white text-base">{item.title}</p>
-                  <span className="rounded-md border border-[#C79A54]/30 bg-[#C79A54]/15 px-2.5 py-1 text-xs font-bold text-[#E8D4A8]">{item.tag}</span>
-                </div>
-                <p className="mt-2 text-xs leading-6 font-medium text-white/75">{item.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
+        </section>
       )}
     </div>
   );
