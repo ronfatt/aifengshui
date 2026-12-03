@@ -861,6 +861,7 @@ export function DivinationModule({
   onOpenModule: (module: DashboardModule) => void;
 }) {
   const { requestConfirm } = useCreditConfirm();
+  const [mobileView, setMobileView] = useState<"input" | "result" | "history">("input");
   const [numbers, setNumbers] = useState<[string, string, string]>(["3", "8", "9"]);
   const [rawQuestion, setRawQuestion] = useState("");
   const [domainPrimary, setDomainPrimary] = useState("商业");
@@ -1034,7 +1035,9 @@ export function DivinationModule({
       setReadings(nextReadings);
       setSelectedReading(reading);
       setActiveTab(0);
+      setMobileView("result");
       setError("");
+      window.scrollTo({ top: 0, behavior: "smooth" });
       window.localStorage.setItem(divinationStorageKey, JSON.stringify(nextReadings));
     } catch {
       setError("AI 决策演测生成异常，请重试。");
@@ -1072,35 +1075,77 @@ export function DivinationModule({
     window.localStorage.setItem(divinationCheckInKey, JSON.stringify(nextCheckIns));
   }
 
-  return (
-    <section className="grid gap-6 xl:grid-cols-[0.8fr_1.2fr]">
-      {/* LEFT COLUMN: Problem Intake & Control Console */}
-      <div className="grid gap-5">
-        <div className="rounded-xl border border-white/10 bg-[#0D1012]/90 p-5 shadow-sm">
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#E8D4A8]">AI Eastern Wisdom Decision System</p>
-              <h2 className="mt-1 text-2xl font-bold text-white">九运策局 (人生与商业决策引擎)</h2>
-              <p className="mt-2 text-xs leading-6 font-semibold text-white/75">
-                问 → 卦 → 势 → 体 → 证 → 险 → 策 → 局 → 验：融合易学象意、双轨证据链与 5D 战略风水。
-              </p>
-            </div>
-            <StatusPill>分析一次 {divinationCost} 点</StatusPill>
-          </div>
+  function randomizeNumbers() {
+    const n1 = String(Math.floor(Math.random() * 90) + 10);
+    const n2 = String(Math.floor(Math.random() * 90) + 10);
+    const n3 = String(Math.floor(Math.random() * 90) + 10);
+    setNumbers([n1, n2, n3]);
+  }
 
-          {/* Natural Language Question Input */}
-          <div className="mt-4">
-            <label className="block">
-              <span className="text-xs font-bold text-white">1. 你现在想解决什么问题？（自然语言输入）</span>
-              <textarea
-                value={rawQuestion}
-                onChange={(e) => setRawQuestion(e.target.value)}
-                rows={3}
-                className="mt-2 w-full rounded-lg border border-white/15 bg-[#0D1012]/90 px-3.5 py-2.5 text-sm font-semibold text-white outline-none focus:border-[#C79A54] focus:ring-1 focus:ring-[#C79A54] placeholder:text-white/60 placeholder:font-medium"
-                placeholder="请详细描述您当前面临的决策困境，例如：要不要在这个月签下某笔合作合同？或是如何处理目前的项目资金风险？"
-              />
-            </label>
-          </div>
+  return (
+    <div className="space-y-4">
+      {/* Mobile-only Segmented Control: Instant 1-tap switching without long scrolling */}
+      <div className="grid grid-cols-3 gap-1.5 rounded-2xl border border-white/10 bg-[#0D1012]/90 p-1.5 xl:hidden">
+        <button
+          type="button"
+          onClick={() => setMobileView("input")}
+          className={`min-h-[40px] rounded-xl px-2 py-2 text-xs font-bold transition ${
+            mobileView === "input"
+              ? "bg-gradient-to-r from-[#E8D4A8] to-[#C79A54] text-[#050607]"
+              : "text-white/70"
+          }`}
+        >
+          ⚡ 起卦
+        </button>
+        <button
+          type="button"
+          onClick={() => setMobileView("result")}
+          className={`min-h-[40px] rounded-xl px-2 py-2 text-xs font-bold transition ${
+            mobileView === "result"
+              ? "bg-gradient-to-r from-[#E8D4A8] to-[#C79A54] text-[#050607]"
+              : "text-white/70"
+          }`}
+        >
+          📊 策局结果
+        </button>
+        <button
+          type="button"
+          onClick={() => setMobileView("history")}
+          className={`min-h-[40px] rounded-xl px-2 py-2 text-xs font-bold transition ${
+            mobileView === "history"
+              ? "bg-gradient-to-r from-[#E8D4A8] to-[#C79A54] text-[#050607]"
+              : "text-white/70"
+          }`}
+        >
+          🕒 记录 ({readings.length})
+        </button>
+      </div>
+
+      <section className="grid gap-6 xl:grid-cols-[0.8fr_1.2fr]">
+        {/* LEFT COLUMN: Problem Intake & Control Console */}
+        <div className={mobileView === "result" ? "hidden xl:grid xl:gap-5" : "grid gap-5"}>
+          <div className={`rounded-2xl border border-white/10 bg-[#0D1012]/90 p-4 shadow-sm sm:p-5 ${mobileView === "input" ? "block" : "hidden xl:block"}`}>
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#C79A54]">AI Decision Engine</p>
+                <h2 className="mt-0.5 text-xl font-bold text-white sm:text-2xl">九运策局</h2>
+              </div>
+              <StatusPill>{divinationCost} 点 / 次</StatusPill>
+            </div>
+
+            {/* Natural Language Question Input */}
+            <div className="mt-3.5">
+              <label className="block">
+                <span className="text-xs font-bold text-white/85">1. 想解决什么事？</span>
+                <textarea
+                  value={rawQuestion}
+                  onChange={(e) => setRawQuestion(e.target.value)}
+                  rows={2}
+                  className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#080A0C] px-3.5 py-2.5 text-sm font-medium text-white outline-none focus:border-[#C79A54] placeholder:text-white/40"
+                  placeholder="例如：这个月适合签合作吗？"
+                />
+              </label>
+            </div>
 
           {/* 9 Domain Presets */}
           <div className="mt-4">
@@ -1130,17 +1175,26 @@ export function DivinationModule({
           </div>
 
           {/* Divination Numbers & Date/Time */}
-          <div className="mt-5">
-            <span className="text-xs font-bold text-white">3. 三数起卦（神意灵感抽爻）</span>
-            <div className="mt-2 grid grid-cols-3 gap-3">
+          <div className="mt-4">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-bold text-white/85">3. 三数起卦</span>
+              <button
+                type="button"
+                onClick={randomizeNumbers}
+                className="rounded-full border border-[#C79A54]/40 bg-[#C79A54]/15 px-3 py-1 text-[11px] font-bold text-[#E8D4A8] transition active:scale-95"
+              >
+                🎲 随机灵感
+              </button>
+            </div>
+            <div className="mt-2 grid grid-cols-3 gap-2.5">
               {numbers.map((value, index) => (
                 <label key={index} className="block">
-                  <span className="text-[11px] font-semibold text-white/60">数字 {index + 1}</span>
                   <input
                     value={value}
                     onChange={(event) => updateNumber(index, event.target.value)}
-                    className="mt-1 h-12 w-full rounded-lg border border-white/15 bg-[#13171A] text-center text-xl font-bold text-[#E8D4A8] outline-none focus:border-[#C79A54]"
+                    className="h-12 w-full rounded-xl border border-white/15 bg-[#13171A] text-center text-xl font-bold text-[#E8D4A8] outline-none focus:border-[#C79A54]"
                     inputMode="numeric"
+                    aria-label={`数字 ${index + 1}`}
                     placeholder={`${index + 1}`}
                   />
                 </label>
@@ -1148,46 +1202,50 @@ export function DivinationModule({
             </div>
           </div>
 
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            <label className="block">
-              <span className="text-[11px] font-semibold text-white/60">起卦日期（可选）</span>
-              <input
-                type="date"
-                value={divinationDate}
-                onChange={(event) => setDivinationDate(event.target.value)}
-                className="mt-1 h-10 w-full rounded-lg border border-white/15 bg-[#0D1012]/90 px-3 text-xs font-semibold text-white outline-none focus:border-[#C79A54]"
-              />
-            </label>
-            <label className="block">
-              <span className="text-[11px] font-semibold text-white/60">起卦时间（可选）</span>
-              <input
-                type="time"
-                value={divinationTime}
-                onChange={(event) => setDivinationTime(event.target.value)}
-                className="mt-1 h-10 w-full rounded-lg border border-white/15 bg-[#0D1012]/90 px-3 text-xs font-semibold text-white outline-none focus:border-[#C79A54]"
-              />
-            </label>
-          </div>
+          <details className="mt-3 rounded-xl border border-white/10 bg-[#13171A]/60 px-3 py-2">
+            <summary className="cursor-pointer text-xs font-semibold text-white/65">
+              可选：指定起卦时间（默认当前）
+            </summary>
+            <div className="mt-2.5 grid gap-2.5 sm:grid-cols-2">
+              <label className="block">
+                <span className="text-[11px] font-semibold text-white/60">起卦日期</span>
+                <input
+                  type="date"
+                  value={divinationDate}
+                  onChange={(event) => setDivinationDate(event.target.value)}
+                  className="mt-1 h-10 w-full rounded-lg border border-white/15 bg-[#080A0C] px-3 text-xs font-semibold text-white outline-none focus:border-[#C79A54]"
+                />
+              </label>
+              <label className="block">
+                <span className="text-[11px] font-semibold text-white/60">起卦时间</span>
+                <input
+                  type="time"
+                  value={divinationTime}
+                  onChange={(event) => setDivinationTime(event.target.value)}
+                  className="mt-1 h-10 w-full rounded-lg border border-white/15 bg-[#080A0C] px-3 text-xs font-semibold text-white outline-none focus:border-[#C79A54]"
+                />
+              </label>
+            </div>
+          </details>
 
           {/* Action Trigger Button */}
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
+          <div className="mt-4 pt-3 border-t border-white/10">
             <button
               type="button"
               onClick={handleGenerateReading}
               disabled={isGenerating}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#063F4A] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#042C34] disabled:cursor-not-allowed disabled:bg-slate-300"
+              className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#E8D4A8] via-[#C79A54] to-[#997233] px-5 py-3 text-sm font-bold text-[#050607] shadow-[0_6px_20px_rgba(199,154,84,0.3)] transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
             >
-              {isGenerating ? "AI 决策引擎计算中..." : `确认问题并起卦 (消耗 ${divinationCost} 点)`}
-              <Flame className="size-4 text-[#C79A54]" />
+              <Flame className="size-4" />
+              <span>{isGenerating ? "AI 决策引擎计算中..." : `立即解局 · ${divinationCost} 点`}</span>
             </button>
-            <span className="text-xs font-bold text-white/70">当前可用：{points.toLocaleString("en-US")} 点</span>
           </div>
 
-          {error ? <p className="mt-3 rounded-lg bg-[#FEE2E2] p-3 text-xs font-bold text-[#991B1B]">{error}</p> : null}
+          {error ? <p className="mt-3 rounded-xl border border-rose-500/30 bg-rose-500/15 p-3 text-xs font-bold text-rose-200">{error}</p> : null}
         </div>
 
         {/* History Readings Archive */}
-        <div className="rounded-xl border border-white/10 bg-[#13171A] p-4 shadow-xs">
+        <div className={`rounded-2xl border border-white/10 bg-[#13171A] p-4 shadow-xs ${mobileView === "history" ? "block" : "hidden xl:block"}`}>
           <div className="flex items-center gap-2">
             <Archive className="size-4 text-[#E8D4A8]" />
             <h3 className="font-bold text-white text-sm">历史决策推演档案</h3>
@@ -1201,6 +1259,8 @@ export function DivinationModule({
                   onClick={() => {
                     setSelectedReading(reading);
                     if (reading.userQuestion) setRawQuestion(reading.userQuestion);
+                    setMobileView("result");
+                    window.scrollTo({ top: 0, behavior: "smooth" });
                   }}
                   className={`rounded-lg border p-3 text-left transition ${
                     selectedReading?.id === reading.id ? "border-[#C79A54] bg-[#0D1012]/90 shadow-xs" : "border-white/10 bg-[#13171A]/85 hover:bg-[#0D1012]/90"
@@ -1235,11 +1295,11 @@ export function DivinationModule({
       </div>
 
       {/* RIGHT COLUMN: 6-Screen Decision Dashboard */}
-      <div className="rounded-xl border border-white/10 bg-[#0D1012]/90 p-5 shadow-sm">
+      <div className={`rounded-2xl border border-white/10 bg-[#0D1012]/90 p-4 shadow-sm sm:p-5 ${mobileView === "result" ? "block" : "hidden xl:block"}`}>
         {selectedReading ? (
           <div>
             {/* Dashboard Header Bar */}
-            <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+            <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-white/10">
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#E8D4A8]">6-Screen Panoramic Dashboard</p>
                 <h3 className="mt-1 text-2xl font-bold text-white">东方全景决策看板</h3>
@@ -1254,7 +1314,7 @@ export function DivinationModule({
             </div>
 
             {/* Navigation Tabs Header */}
-            <div className="mt-4 flex flex-wrap gap-1.5 border-b border-white/10 pb-2">
+            <div className="-mx-4 mt-4 flex gap-1.5 overflow-x-auto border-b border-white/10 px-4 pb-2 scrollbar-soft xl:mx-0 xl:flex-wrap xl:px-0">
               {dashboardTabs.map((tab) => {
                 const IconComp = tab.icon;
                 const isActive = activeTab === tab.id;
@@ -1773,7 +1833,8 @@ export function DivinationModule({
         subtitle="正在解构事实证据、体用卦象与 5D 战略闭环"
         onClose={() => setIsGenerating(false)}
       />
-    </section>
+      </section>
+    </div>
   );
 }
 

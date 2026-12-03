@@ -310,6 +310,7 @@ export function SigilModule({
   onSpendPoints: (amount: number, source?: string, description?: string) => boolean;
 }) {
   const { requestConfirm } = useCreditConfirm();
+  const [mobileView, setMobileView] = useState<"create" | "preview">("create");
   const [intent, setIntent] = useState("I AM EARNING STEADY MONEY EVERY WEEK");
   const [artifacts, setArtifacts] = useState<SigilArtifact[]>([]);
   const [selectedArtifact, setSelectedArtifact] = useState<SigilArtifact | null>(null);
@@ -421,8 +422,10 @@ export function SigilModule({
       const nextArtifacts = [generated, ...artifacts].slice(0, 9);
       setArtifacts(nextArtifacts);
       setSelectedArtifact(generated);
+      setMobileView("preview");
       setIntent("");
       setError("");
+      window.scrollTo({ top: 0, behavior: "smooth" });
       window.localStorage.setItem(sigilStorageKey, JSON.stringify(nextArtifacts));
     } catch {
       setError("AI 符印解读载入失败，请检查网络或稍后再试。本次未扣点。");
@@ -431,24 +434,77 @@ export function SigilModule({
     }
   }
 
-  return (
-    <section className="grid gap-5 lg:grid-cols-[0.86fr_1.14fr]">
-      <div className="rounded border border-white/10 bg-[#0D1012]/90 p-5 shadow-sm">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#E8D4A8]">Sigil Studio</p>
-            <h2 className="mt-2 text-2xl font-semibold text-white font-bold">符印生成器</h2>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-white/75 font-medium">
-              输入一个正向意图，系统会生成一枚专属金色符印，并由 AI 解释符号意义、激活方式与行动锚点。
-            </p>
-          </div>
-          <StatusPill>生成一次 {sigilCost} 点</StatusPill>
-        </div>
+  const sigilPresets = [
+    { label: "💰 招财聚宝", text: "I AM EARNING STEADY MONEY EVERY WEEK" },
+    { label: "🛡️ 平安护身", text: "I AM CALM FOCUSED AND PROTECTED" },
+    { label: "❤️ 贵人桃花", text: "I ATTRACT LOYAL PARTNERS AND HARMONY" },
+    { label: "🎯 专注破局", text: "I EXECUTE MY GOALS WITH CLARITY" }
+  ];
 
-        <div className="mt-5">
-          <label htmlFor="sigil-intent" className="text-sm font-semibold text-white/90 font-semibold">
-            Statement of Intent
-          </label>
+  return (
+    <div className="space-y-4">
+      <div className="grid grid-cols-2 gap-1.5 rounded-2xl border border-white/10 bg-[#0D1012]/90 p-1.5 lg:hidden">
+        <button
+          type="button"
+          onClick={() => setMobileView("create")}
+          className={`min-h-[40px] rounded-xl px-3 py-2 text-xs font-bold transition ${
+            mobileView === "create"
+              ? "bg-gradient-to-r from-[#E8D4A8] to-[#C79A54] text-[#050607]"
+              : "text-white/70"
+          }`}
+        >
+          ✨ 生成符印
+        </button>
+        <button
+          type="button"
+          onClick={() => setMobileView("preview")}
+          className={`min-h-[40px] rounded-xl px-3 py-2 text-xs font-bold transition ${
+            mobileView === "preview"
+              ? "bg-gradient-to-r from-[#E8D4A8] to-[#C79A54] text-[#050607]"
+              : "text-white/70"
+          }`}
+        >
+          🔮 查看符印 ({artifacts.length})
+        </button>
+      </div>
+
+      <section className="grid gap-5 lg:grid-cols-[0.86fr_1.14fr]">
+        <div className={`rounded-2xl border border-white/10 bg-[#0D1012]/90 p-4 shadow-sm sm:p-5 ${mobileView === "create" ? "block" : "hidden lg:block"}`}>
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C79A54]">Sigil Studio</p>
+              <h2 className="mt-0.5 text-xl font-bold text-white sm:text-2xl">符印生成器</h2>
+            </div>
+            <StatusPill>{sigilCost} 点 / 次</StatusPill>
+          </div>
+
+          <div className="mt-4">
+            <p className="text-xs font-bold text-white/80">1. 点击选择意图模板</p>
+            <div className="mt-2 grid grid-cols-2 gap-2">
+              {sigilPresets.map((preset) => (
+                <button
+                  key={preset.label}
+                  type="button"
+                  onClick={() => {
+                    setIntent(preset.text);
+                    setError("");
+                  }}
+                  className={`rounded-xl border px-3 py-2.5 text-left text-xs font-bold transition active:scale-95 ${
+                    intent === preset.text
+                      ? "border-[#C79A54] bg-[#C79A54]/15 text-[#FFF0D0]"
+                      : "border-white/10 bg-[#13171A] text-white/80 hover:border-white/20"
+                  }`}
+                >
+                  {preset.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-4">
+            <label htmlFor="sigil-intent" className="text-xs font-bold text-white/80">
+              2. 意图句（可直接使用模板）
+            </label>
           <textarea
             id="sigil-intent"
             value={intent}
@@ -500,7 +556,10 @@ export function SigilModule({
                 <button
                   key={artifact.id}
                   type="button"
-                  onClick={() => setSelectedArtifact(artifact)}
+                  onClick={() => {
+                    setSelectedArtifact(artifact);
+                    setMobileView("preview");
+                  }}
                   className={`flex items-center justify-between gap-3 rounded border p-3 text-left ${
                     selectedArtifact?.id === artifact.id ? "border-[#C79A54] bg-[#0D1012]/90" : "border-white/10 bg-white/70"
                   }`}
@@ -528,7 +587,7 @@ export function SigilModule({
         </div>
       </div>
 
-      <div className="rounded border border-[#C79A54]/30 bg-[#0D1012]/90 p-5 text-white shadow-sm">
+      <div className={`rounded-2xl border border-[#C79A54]/30 bg-[#0D1012]/90 p-4 text-white shadow-sm sm:p-5 ${mobileView === "preview" ? "block" : "hidden lg:block"}`}>
         {selectedArtifact ? (
           <div>
             <div className="flex flex-wrap items-start justify-between gap-3">
@@ -608,7 +667,8 @@ export function SigilModule({
         title="正在显化 Sigil 能量符印..."
         subtitle="结合您输入的意图文字，运用神圣几何与灵性粒子进行符印铸造"
       />
-    </section>
+      </section>
+    </div>
   );
 }
 

@@ -506,6 +506,7 @@ export function TodayFortune({
   onSpendPoints: (amount: number, source?: string, description?: string) => boolean;
 }) {
   const { requestConfirm } = useCreditConfirm();
+  const [fortuneTab, setFortuneTab] = useState<"personal" | "almanac">("personal");
   const [aiFortune, setAiFortune] = useState<DailyFortuneResponse | null>(null);
   const [isLoadingFortune, setIsLoadingFortune] = useState(false);
   const [sevenDayUnlocked, setSevenDayUnlocked] = useState(false);
@@ -592,15 +593,43 @@ export function TodayFortune({
   }
 
   return (
-    <>
-    <PublicDailyAlmanacPanel
-      almanac={publicAlmanac}
-      memberProfile={memberProfile}
-      sevenDayItems={sevenDayItems}
-      sevenDayUnlocked={sevenDayUnlocked}
-      onUnlockSevenDay={unlockSevenDayFortune}
-    />
-    <section className="mt-5 grid gap-5 lg:grid-cols-[1.05fr_0.95fr]">
+    <div className="space-y-4">
+      {/* Segmented Switcher: Personal Fortune First */}
+      <div className="grid grid-cols-2 gap-1.5 rounded-2xl border border-white/10 bg-[#0D1012]/90 p-1.5">
+        <button
+          type="button"
+          onClick={() => setFortuneTab("personal")}
+          className={`min-h-[42px] rounded-xl px-3 py-2 text-xs font-bold transition sm:text-sm ${
+            fortuneTab === "personal"
+              ? "bg-gradient-to-r from-[#E8D4A8] to-[#C79A54] text-[#050607] shadow-sm"
+              : "text-white/70 hover:text-white"
+          }`}
+        >
+          ✨ 我的今日运势
+        </button>
+        <button
+          type="button"
+          onClick={() => setFortuneTab("almanac")}
+          className={`min-h-[42px] rounded-xl px-3 py-2 text-xs font-bold transition sm:text-sm ${
+            fortuneTab === "almanac"
+              ? "bg-gradient-to-r from-[#E8D4A8] to-[#C79A54] text-[#050607] shadow-sm"
+              : "text-white/70 hover:text-white"
+          }`}
+        >
+          📅 每日老黄历 · 7天
+        </button>
+      </div>
+
+      {fortuneTab === "almanac" ? (
+        <PublicDailyAlmanacPanel
+          almanac={publicAlmanac}
+          memberProfile={memberProfile}
+          sevenDayItems={sevenDayItems}
+          sevenDayUnlocked={sevenDayUnlocked}
+          onUnlockSevenDay={unlockSevenDayFortune}
+        />
+      ) : (
+        <section className="grid gap-5 lg:grid-cols-[1.05fr_0.95fr]">
       <div className="rounded border border-white/10 bg-[#063F4A] p-6 text-white shadow-soft">
         <div className="flex items-center justify-between">
           <div>
@@ -795,7 +824,8 @@ export function TodayFortune({
         </div>
       </div>
     </section>
-    </>
+      )}
+    </div>
   );
 }
 
