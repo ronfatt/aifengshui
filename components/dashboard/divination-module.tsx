@@ -1326,7 +1326,7 @@ export function DivinationModule({
                     className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold transition ${
                       isActive
                         ? "bg-[#063F4A] text-white shadow-xs"
-                        : "bg-slate-100 text-white/75 hover:bg-slate-200"
+                        : "border border-white/10 bg-[#13171A] text-white/75 hover:bg-white/10 hover:text-white"
                     }`}
                   >
                     <IconComp className="size-3.5" />
@@ -1371,17 +1371,17 @@ export function DivinationModule({
                       </p>
                     </div>
 
-                    <div className="rounded-xl border border-white/10 bg-[#FFF5F5] p-4 shadow-xs">
-                      <div className="flex items-center gap-1.5 text-[#991B1B]">
+                    <div className="rounded-xl border border-white/10 bg-rose-500/10 p-4 shadow-xs">
+                      <div className="flex items-center gap-1.5 text-rose-300">
                         <AlertTriangle className="size-4" />
                         <p className="text-xs font-bold">最大风险</p>
                       </div>
-                      <p className="mt-2 text-xs font-bold leading-6 text-[#991B1B]">
+                      <p className="mt-2 text-xs font-bold leading-6 text-rose-300">
                         {selectedReading.executiveBrief?.maxRisk || "避免凭感觉过度承诺或遗漏契约条款"}
                       </p>
                     </div>
 
-                    <div className="rounded-xl border border-white/10 bg-[#FFFDF7] p-4 shadow-xs">
+                    <div className="rounded-xl border border-white/10 bg-[#13171A] p-4 shadow-xs">
                       <div className="flex items-center gap-1.5 text-[#C79A54]">
                         <HelpCircle className="size-4" />
                         <p className="text-xs font-bold">核心未知数</p>
@@ -1391,12 +1391,12 @@ export function DivinationModule({
                       </p>
                     </div>
 
-                    <div className="rounded-xl border border-white/10 bg-[#F0FDF4] p-4 shadow-xs lg:col-span-2">
-                      <div className="flex items-center gap-1.5 text-[#166534]">
+                    <div className="rounded-xl border border-white/10 bg-emerald-500/10 p-4 shadow-xs lg:col-span-2">
+                      <div className="flex items-center gap-1.5 text-emerald-300">
                         <Zap className="size-4" />
                         <p className="text-xs font-bold">72 小时第一步行动</p>
                       </div>
-                      <p className="mt-2 text-xs font-bold leading-6 text-[#166534]">
+                      <p className="mt-2 text-xs font-bold leading-6 text-emerald-300">
                         {selectedReading.executiveBrief?.immediateStep || selectedReading.actionPlan.action}
                       </p>
                     </div>
@@ -1424,7 +1424,7 @@ export function DivinationModule({
                           </ul>
                         </div>
                         <div className="rounded-lg bg-[#0D1012]/90 p-3 border border-white/10">
-                          <span className="text-[11px] font-bold text-[#991B1B]">❤️ 情绪状态 (Emotions)</span>
+                          <span className="text-[11px] font-bold text-rose-300">❤️ 情绪状态 (Emotions)</span>
                           <ul className="mt-1.5 list-disc pl-4 text-xs font-semibold text-white/90">
                             {selectedReading.decisionIntake.emotions.map((item, i) => (
                               <li key={i}>{item}</li>
@@ -1432,7 +1432,7 @@ export function DivinationModule({
                           </ul>
                         </div>
                         <div className="rounded-lg bg-[#0D1012]/90 p-3 border border-white/10">
-                          <span className="text-[11px] font-bold text-[#166534]">🎯 核心目标 (Goal)</span>
+                          <span className="text-[11px] font-bold text-emerald-300">🎯 核心目标 (Goal)</span>
                           <p className="mt-1.5 text-xs font-bold text-white/90">{selectedReading.decisionIntake.goal}</p>
                         </div>
                       </div>
@@ -1489,7 +1489,7 @@ export function DivinationModule({
                         </ul>
                       </div>
 
-                      <div className="rounded-lg border border-white/10 bg-[#FFFDF7] p-3.5">
+                      <div className="rounded-lg border border-white/10 bg-[#13171A] p-3.5">
                         <span className="text-xs font-bold text-[#C79A54]">🥈 中度证据 (Indicators)</span>
                         <ul className="mt-2 list-disc pl-4 text-xs font-semibold text-white/90">
                           {(selectedReading.evidenceEngine?.medium || ["当前社交与互动迹象", "行业普遍表现"]).map((item, i) => (
@@ -1498,7 +1498,7 @@ export function DivinationModule({
                         </ul>
                       </div>
 
-                      <div className="rounded-lg border border-white/10 bg-slate-50 p-3.5">
+                      <div className="rounded-lg border border-white/10 bg-[#13171A] p-3.5">
                         <span className="text-xs font-bold text-white/70">🥉 弱证据 / 假设 (Suppositions)</span>
                         <ul className="mt-2 list-disc pl-4 text-xs font-semibold text-white/90">
                           {(selectedReading.evidenceEngine?.weak || ["个人主观直觉与情绪猜想"]).map((item, i) => (
@@ -1507,9 +1507,9 @@ export function DivinationModule({
                         </ul>
                       </div>
 
-                      <div className="rounded-lg border border-red-200 bg-[#FFF5F5] p-3.5">
-                        <span className="text-xs font-bold text-[#991B1B]">🚨 逻辑矛盾点 (Contradictions)</span>
-                        <ul className="mt-2 list-disc pl-4 text-xs font-semibold text-[#991B1B]">
+                      <div className="rounded-lg border border-rose-500/30 bg-rose-500/10 p-3.5">
+                        <span className="text-xs font-bold text-rose-300">🚨 逻辑矛盾点 (Contradictions)</span>
+                        <ul className="mt-2 list-disc pl-4 text-xs font-semibold text-rose-300">
                           {(selectedReading.evidenceEngine?.contradictions || ["凭口头承诺预估收益", "未确认对方履约资金"]).map((item, i) => (
                             <li key={i}>{item}</li>
                           ))}
@@ -1561,11 +1561,11 @@ export function DivinationModule({
                               hexagramSignal: `互卦${selectedReading.mutualHexagram}`
                             }
                           ]).map((row, idx) => (
-                            <tr key={idx} className={idx % 2 === 0 ? "bg-[#0D1012]/90" : "bg-[#F9FAFB]"}>
+                            <tr key={idx} className={idx % 2 === 0 ? "bg-[#0D1012]/90" : "bg-[#13171A]"}>
                               <td className="p-3 font-bold text-white">{row.option}</td>
                               <td className="p-3 text-[#E8D4A8]">{row.targetFit}</td>
                               <td className="p-3">{row.return}</td>
-                              <td className="p-3 text-[#991B1B]">{row.risk}</td>
+                              <td className="p-3 text-rose-300">{row.risk}</td>
                               <td className="p-3">{row.cost}</td>
                               <td className="p-3">{row.reversibility}</td>
                               <td className="p-3 font-bold text-[#C79A54]">{row.hexagramSignal}</td>
@@ -1577,7 +1577,7 @@ export function DivinationModule({
                   </div>
 
                   {/* Strategic Mindset */}
-                  <div className="rounded-xl border border-[#C79A54]/40 bg-[#FFFDF7] p-4.5 shadow-xs">
+                  <div className="rounded-xl border border-[#C79A54]/40 bg-[#13171A] p-4.5 shadow-xs">
                     <div className="flex items-center gap-2 text-[#C79A54]">
                       <Sparkles className="size-5" />
                       <h4 className="text-sm font-bold text-white">今日决策心法</h4>
@@ -1673,9 +1673,9 @@ export function DivinationModule({
                     <h4 className="text-base font-bold text-white">Action Board (行动分类)</h4>
 
                     <div className="mt-4 grid gap-3 sm:grid-cols-3">
-                      <div className="rounded-lg border border-white/10 bg-[#F0FDF4] p-3.5">
-                        <span className="text-xs font-bold text-[#166534]">⚡ 72 小时内必做</span>
-                        <ul className="mt-2 list-disc pl-4 text-xs font-semibold text-[#166534]">
+                      <div className="rounded-lg border border-white/10 bg-emerald-500/10 p-3.5">
+                        <span className="text-xs font-bold text-emerald-300">⚡ 72 小时内必做</span>
+                        <ul className="mt-2 list-disc pl-4 text-xs font-semibold text-emerald-300">
                           {(selectedReading.actionBoard?.immediate72h || ["核对合同关键条款", "与核心当事人面对面确认"]).map((act, i) => (
                             <li key={i}>{act}</li>
                           ))}
@@ -1691,9 +1691,9 @@ export function DivinationModule({
                         </ul>
                       </div>
 
-                      <div className="rounded-lg border border-red-200 bg-[#FFF5F5] p-3.5">
-                        <span className="text-xs font-bold text-[#991B1B]">🛑 绝对禁止 (Stop Doing)</span>
-                        <ul className="mt-2 list-disc pl-4 text-xs font-semibold text-[#991B1B]">
+                      <div className="rounded-lg border border-rose-500/30 bg-rose-500/10 p-3.5">
+                        <span className="text-xs font-bold text-rose-300">🛑 绝对禁止 (Stop Doing)</span>
+                        <ul className="mt-2 list-disc pl-4 text-xs font-semibold text-rose-300">
                           {(selectedReading.actionBoard?.stopDoing || ["停止不必要的口头承诺", "避免凭情绪追加追加预算"]).map((act, i) => (
                             <li key={i}>{act}</li>
                           ))}
@@ -1707,7 +1707,7 @@ export function DivinationModule({
                     <h4 className="text-base font-bold text-white">四色信号灯触发机制 (Trigger Engine)</h4>
 
                     <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                      <div className="rounded-lg border border-emerald-300 bg-[#ECFDF5] p-3.5">
+                      <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-3.5">
                         <div className="flex items-center gap-1.5 text-[#047857]">
                           <CheckCircle2 className="size-4" />
                           <span className="text-xs font-bold">🟢 绿灯信号 (全面推进)</span>
@@ -1719,7 +1719,7 @@ export function DivinationModule({
                         </ul>
                       </div>
 
-                      <div className="rounded-lg border border-amber-300 bg-[#FFFBEB] p-3.5">
+                      <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-3.5">
                         <div className="flex items-center gap-1.5 text-[#B45309]">
                           <AlertCircle className="size-4" />
                           <span className="text-xs font-bold">🟡 黄灯信号 (减速观察)</span>
@@ -1731,7 +1731,7 @@ export function DivinationModule({
                         </ul>
                       </div>
 
-                      <div className="rounded-lg border border-orange-300 bg-[#FFF7ED] p-3.5">
+                      <div className="rounded-lg border border-orange-500/30 bg-orange-500/10 p-3.5">
                         <div className="flex items-center gap-1.5 text-[#C2410C]">
                           <AlertTriangle className="size-4" />
                           <span className="text-xs font-bold">🟠 橙灯信号 (启动 Plan B)</span>
@@ -1743,7 +1743,7 @@ export function DivinationModule({
                         </ul>
                       </div>
 
-                      <div className="rounded-lg border border-red-300 bg-[#FEF2F2] p-3.5">
+                      <div className="rounded-lg border border-rose-500/35 bg-rose-500/10 p-3.5">
                         <div className="flex items-center gap-1.5 text-[#B91C1C]">
                           <Ban className="size-4" />
                           <span className="text-xs font-bold">🔴 红灯信号 (坚决止损)</span>
@@ -1764,15 +1764,15 @@ export function DivinationModule({
                 <div className="grid gap-5">
                   {/* Devil's Advocate */}
                   <div className="rounded-xl border border-white/10 bg-[#0D1012]/90 p-4.5 shadow-xs">
-                    <div className="flex items-center gap-2 text-[#991B1B]">
+                    <div className="flex items-center gap-2 text-rose-300">
                       <ShieldAlert className="size-5" />
                       <h4 className="text-base font-bold text-white">魔鬼代言人 (Devil's Advocate Engine)</h4>
                     </div>
 
                     <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                      <div className="rounded-lg border border-red-200 bg-[#FFF5F5] p-3.5 sm:col-span-2">
-                        <span className="text-xs font-bold text-[#991B1B]">🥊 最强反方论点 (Strongest Counterargument)</span>
-                        <p className="mt-1.5 text-xs font-bold text-[#991B1B]">
+                      <div className="rounded-lg border border-rose-500/30 bg-rose-500/10 p-3.5 sm:col-span-2">
+                        <span className="text-xs font-bold text-rose-300">🥊 最强反方论点 (Strongest Counterargument)</span>
+                        <p className="mt-1.5 text-xs font-bold text-rose-300">
                           {selectedReading.devilsAdvocate?.strongestCounterargument || "如果市场大环境出现不可抗力调整，现有盈利预期将大幅打折。"}
                         </p>
                       </div>

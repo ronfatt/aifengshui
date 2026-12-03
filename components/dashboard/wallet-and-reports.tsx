@@ -1625,7 +1625,7 @@ export function WalletAndReports({
             <div className="mb-4 rounded border border-[#C79A54]/35 bg-[#13171A] p-4">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#3B1B66]">Paid Zi Wei Report</p>
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-purple-200">Paid Zi Wei Report</p>
                   <h3 className="mt-1 text-xl font-semibold text-[#E8D4A8]">紫微斗数命盘详细解析报告</h3>
                   <p className="mt-2 text-sm leading-6 text-white/75 font-medium">十二宫命盘、大限流年、星曜重点与人生策略建议。</p>
                 </div>
@@ -1685,7 +1685,7 @@ export function WalletAndReports({
             <div className="mb-4 rounded border border-[#C79A54]/35 bg-[#13171A] p-4">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#3B1B66]">Paid Numerology Report</p>
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-purple-200">Paid Numerology Report</p>
                   <h3 className="mt-1 text-xl font-semibold text-[#E8D4A8]">数字命理测算完整报告</h3>
                   <p className="mt-2 text-sm leading-6 text-white/75 font-medium">生命路径、姓名数字、1-9 能量图、人生周期、十年流年与幸运指南。</p>
                 </div>

@@ -451,7 +451,7 @@ export function NumerologyReportPanel({ report }: { report: SavedReport }) {
                   <p className="font-semibold text-[#102F38] text-white font-bold">{label}</p>
                   <span className="grid size-10 place-items-center rounded-full bg-[#C79A54] font-semibold text-white">{value}</span>
                 </div>
-                <p className="mt-3 font-semibold text-[#3B1B66] text-white font-bold">{meaning.title}</p>
+                <p className="mt-3 font-semibold text-purple-200 text-white font-bold">{meaning.title}</p>
                 <p className="mt-2 text-sm leading-6 text-white/90 font-semibold">优势：{meaning.strength}。挑战：{meaning.weakness}。课题：{meaning.lesson}。</p>
               </article>
             );
@@ -464,7 +464,7 @@ export function NumerologyReportPanel({ report }: { report: SavedReport }) {
         <div className="mt-4 grid gap-3">
           {energyRows.map((row) => (
             <div key={row.number} className="grid gap-3 rounded border border-[#C79A54]/20 bg-[#13171A] p-3 md:grid-cols-[60px_1fr_90px] md:items-center">
-              <p className="text-2xl font-semibold text-[#3B1B66] text-white font-bold">{row.number}</p>
+              <p className="text-2xl font-semibold text-purple-200 text-white font-bold">{row.number}</p>
               <div>
                 <div className="h-3 overflow-hidden rounded-full bg-[#0D1012]/90">
                   <div className="h-full rounded-full bg-gradient-to-r from-[#3B1B66] via-[#1495A0] to-[#C79A54]" style={{ width: `${row.strength}%` }} />
@@ -484,7 +484,7 @@ export function NumerologyReportPanel({ report }: { report: SavedReport }) {
           ["六、灵魂渴望分析", core.soulUrge, "内在动力来自真实感与意义感。越能把选择和价值观对齐，行动越稳定。"]
         ].map(([title, value, content]) => (
           <article key={title} className="rounded border border-[#C79A54]/35 bg-white/85 p-4">
-            <h4 className="font-semibold text-[#3B1B66] text-white font-bold">{title}</h4>
+            <h4 className="font-semibold text-purple-200 text-white font-bold">{title}</h4>
             <p className="mt-3 text-5xl font-semibold text-[#C79A54] text-white font-bold">{value}</p>
             <p className="mt-3 text-sm leading-6 text-white/90 font-semibold">{content}</p>
           </article>
@@ -509,7 +509,7 @@ export function NumerologyReportPanel({ report }: { report: SavedReport }) {
         <h4 className="rounded bg-[#3B1B66] px-4 py-2 font-semibold text-white">七、人生周期表</h4>
         <div className="mt-4 overflow-x-auto rounded border border-[#C79A54]/25">
           <table className="w-full min-w-[860px] text-left text-sm">
-            <thead className="bg-[#13171A] text-[#3B1B66]">
+            <thead className="bg-[#13171A] text-purple-200">
               <tr>{["年龄", "年份", "周期数", "主题", "运势分", "建议"].map((head) => <th key={head} className="px-3 py-2">{head}</th>)}</tr>
             </thead>
             <tbody className="divide-y divide-[#C79A54]/15">
@@ -517,7 +517,7 @@ export function NumerologyReportPanel({ report }: { report: SavedReport }) {
                 <tr key={row.age}>
                   <td className="px-3 py-2 font-semibold">{row.age}</td>
                   <td className="px-3 py-2">{row.yearRange}</td>
-                  <td className="px-3 py-2 text-[#3B1B66]">{row.number}</td>
+                  <td className="px-3 py-2 text-purple-200">{row.number}</td>
                   <td className="px-3 py-2">{row.theme}</td>
                   <td className="px-3 py-2 text-[#C79A54]">{row.score}</td>
                   <td className="px-3 py-2 text-white/90 font-semibold">{row.advice}</td>
@@ -539,7 +539,7 @@ export function NumerologyReportPanel({ report }: { report: SavedReport }) {
               {annualRows.map((row) => (
                 <tr key={row.year}>
                   <td className="px-3 py-2 font-semibold">{row.year}</td>
-                  <td className="px-3 py-2 text-[#3B1B66]">{row.number}</td>
+                  <td className="px-3 py-2 text-purple-200">{row.number}</td>
                   <td className="px-3 py-2">{row.theme}</td>
                   <td className="px-3 py-2 text-white/90 font-semibold">{row.career}</td>
                   <td className="px-3 py-2 text-white/90 font-semibold">{row.wealth}</td>
@@ -558,7 +558,7 @@ export function NumerologyReportPanel({ report }: { report: SavedReport }) {
           <div className="mt-4 grid grid-cols-2 gap-3">
             {scoreRows.map(([label, score]) => (
               <div key={label} className="rounded border border-[#C79A54]/20 bg-[#13171A] p-3 text-center">
-                <p className="text-3xl font-semibold text-[#3B1B66] text-white font-bold">{score}</p>
+                <p className="text-3xl font-semibold text-purple-200 text-white font-bold">{score}</p>
                 <p className="mt-1 text-xs text-white/75 font-medium">{label}</p>
                 <p className="mt-1 text-xs tracking-widest text-[#C79A54]">★★★★★</p>
               </div>
@@ -594,7 +594,7 @@ export function NumerologyReportPanel({ report }: { report: SavedReport }) {
         <div className="mt-4 grid gap-3 md:grid-cols-3">
           {normalizedReportContent(report).sections.map((section) => (
             <div key={section.title} className="rounded border border-[#C79A54]/20 bg-[#13171A] p-4">
-              <p className="font-semibold text-[#3B1B66] text-white font-bold">{section.title}</p>
+              <p className="font-semibold text-purple-200 text-white font-bold">{section.title}</p>
               <p className="mt-2 text-sm leading-6 text-white/90 font-semibold">{section.content}</p>
             </div>
           ))}
@@ -947,11 +947,11 @@ export function ZiweiReportPanel({ report }: { report: SavedReport }) {
         const isWarning = paragraph.startsWith("【警示】") || paragraph.startsWith("【黑榜】");
         const isBasis = paragraph.startsWith("【盘面依据】");
         const toneClass = isAction
-          ? "border-[#C79A54]/25 bg-[#FBF7EE] text-white/90 font-semibold"
+          ? "border-[#C79A54]/25 bg-[#13171A] text-white/90 font-semibold"
           : isWarning
-            ? "border-[#7A1F16]/20 bg-[#FFF7F4] text-[#E8D4A8]"
+            ? "border-[#7A1F16]/20 bg-[#13171A] text-[#E8D4A8]"
             : isBasis
-              ? "border-[#3B1B66]/15 bg-[#F7F4FF] text-[#3B1B66]"
+              ? "border-[#3B1B66]/15 bg-purple-500/10 text-purple-200"
               : "border-transparent bg-transparent text-white/90 font-semibold";
 
         return (
@@ -964,14 +964,14 @@ export function ZiweiReportPanel({ report }: { report: SavedReport }) {
     <div key={`${row.palace}-${index}`} className="min-h-44 border border-[#C79A54]/25 bg-[#0D1012]/90 p-3 text-sm shadow-[inset_0_0_0_1px_rgba(199,154,84,0.08)]">
       <div className="flex items-start justify-between gap-2">
         <div>
-          <p className="text-base font-semibold text-[#3B1B66]">{row.palace}</p>
+          <p className="text-base font-semibold text-purple-200">{row.palace}</p>
           <p className="mt-1 text-xs font-semibold text-[#C79A54]">{row.age}</p>
         </div>
-        <span className="rounded bg-[#3B1B66]/8 px-2 py-1 text-[11px] font-semibold text-[#3B1B66] text-white font-bold">{row.transform}</span>
+        <span className="rounded bg-[#3B1B66]/8 px-2 py-1 text-[11px] font-semibold text-purple-200 text-white font-bold">{row.transform}</span>
       </div>
       <p className="mt-3 text-lg font-semibold leading-6 text-[#E8D4A8]">{row.stars}</p>
       <p className="mt-2 text-xs leading-5 text-white/75 font-medium">辅曜：{row.minor}</p>
-      {row.flying?.length ? <p className="mt-2 text-[11px] leading-5 text-[#3B1B66]/70 text-white font-bold">飞化：{row.flying.slice(0, 4).join(" · ")}</p> : null}
+      {row.flying?.length ? <p className="mt-2 text-[11px] leading-5 text-purple-200/70 text-white font-bold">飞化：{row.flying.slice(0, 4).join(" · ")}</p> : null}
       <p className="mt-2 text-xs leading-5 text-white/90 font-semibold">{row.summary}</p>
     </div>
   );
@@ -1105,14 +1105,14 @@ export function ZiweiReportPanel({ report }: { report: SavedReport }) {
               ].map(([label, value]) => (
                 <p key={label} className="rounded border border-[#C79A54]/20 bg-[#13171A] p-3 text-white font-bold">
                   <span className="text-white/75 font-medium text-white font-bold">{label}</span>
-                  <span className="ml-2 font-semibold text-[#3B1B66] text-white font-bold">{value}</span>
+                  <span className="ml-2 font-semibold text-purple-200 text-white font-bold">{value}</span>
                 </p>
               ))}
             </div>
           </div>
           <div className="grid place-items-center rounded border border-[#C79A54]/25 bg-[#13171A] p-5 text-center">
-            <p className="text-7xl text-[#3B1B66] text-white font-bold">✦</p>
-            <p className="mt-3 text-2xl font-semibold text-[#3B1B66] text-white font-bold">紫微星曜 · 洞悉天命</p>
+            <p className="text-7xl text-purple-200 text-white font-bold">✦</p>
+            <p className="mt-3 text-2xl font-semibold text-purple-200 text-white font-bold">紫微星曜 · 洞悉天命</p>
             <p className="mt-2 max-w-md text-sm leading-6 text-white/90 font-semibold">以十二宫为人生数据桶，读取命宫、身宫、官禄、财帛、夫妻与流年触发，转化为可执行的人生规划。</p>
           </div>
         </div>
@@ -1120,8 +1120,8 @@ export function ZiweiReportPanel({ report }: { report: SavedReport }) {
 
       <section className="rounded border border-[#C79A54]/40 bg-white/85 p-4">
         <h4 className="rounded bg-[#3B1B66] px-4 py-2 font-semibold text-white">二、十二宫命盘</h4>
-        <div className="mt-4 rounded border border-[#C79A54]/35 bg-[#FBF7EE] p-3">
-          <div className="mb-3 grid gap-2 text-xs font-semibold text-[#3B1B66] sm:grid-cols-4">
+        <div className="mt-4 rounded border border-[#C79A54]/35 bg-[#13171A] p-3">
+          <div className="mb-3 grid gap-2 text-xs font-semibold text-purple-200 sm:grid-cols-4">
             {["正南方", "南偏西", "正西方", "北偏西"].map((direction) => (
               <span key={direction} className="rounded bg-[#0D1012]/90 px-3 py-2 text-center">{direction}</span>
             ))}
@@ -1132,7 +1132,7 @@ export function ZiweiReportPanel({ report }: { report: SavedReport }) {
             <div className="grid min-h-72 place-items-center border border-[#C79A54]/25 bg-gradient-to-br from-white via-[#FBF7EE] to-[#EFE6FF] p-5 text-center md:col-span-2 md:row-span-2">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C79A54]">Zi Wei Core</p>
-                <h5 className="mt-3 text-2xl font-semibold text-[#3B1B66] text-white font-bold">{input?.fullName || reportSubjectName(report)}</h5>
+                <h5 className="mt-3 text-2xl font-semibold text-purple-200 text-white font-bold">{input?.fullName || reportSubjectName(report)}</h5>
                 <div className="mx-auto mt-4 grid max-w-md gap-2 text-sm text-white/90 font-semibold sm:grid-cols-2">
                   <span className="rounded border border-[#C79A54]/20 bg-[#0D1012]/90 p-2 text-white font-bold">命宫：{chart?.mainPalaceBranch ? `${chart.mainPalaceBranch}宫` : calendar?.mingGong || "待排盘"}</span>
                   <span className="rounded border border-[#C79A54]/20 bg-[#0D1012]/90 p-2 text-white font-bold">身宫：{chart?.bodyPalaceBranch ? `${chart.bodyPalaceBranch}宫` : calendar?.shenGong || "待排盘"}</span>
@@ -1163,7 +1163,7 @@ export function ZiweiReportPanel({ report }: { report: SavedReport }) {
             <h4 className="rounded bg-[#3B1B66] px-4 py-2 font-semibold text-white">三、关键宫位专业拆解</h4>
             <p className="mt-3 text-sm leading-6 text-white/75 font-medium">以下内容直接读取本盘十二宫星曜与四化，不使用固定示例文案。</p>
           </div>
-          <span className="rounded bg-[#EFE6FF] px-3 py-2 text-xs font-semibold text-[#3B1B66]">{chart?.engine ? "真实排盘" : "基础预览"}</span>
+          <span className="rounded bg-purple-500/15 px-3 py-2 text-xs font-semibold text-purple-200">{chart?.engine ? "真实排盘" : "基础预览"}</span>
         </div>
         <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
           {keyPalaceCards.map(({ title, badge, palace, note }) => (
@@ -1171,14 +1171,14 @@ export function ZiweiReportPanel({ report }: { report: SavedReport }) {
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C79A54]">{badge}</p>
-                  <h5 className="mt-2 text-lg font-semibold text-[#3B1B66]">{title}</h5>
+                  <h5 className="mt-2 text-lg font-semibold text-purple-200">{title}</h5>
                 </div>
-                <span className="rounded bg-[#0D1012]/90 px-2 py-1 text-xs font-semibold text-[#3B1B66]">{palace?.branch || "待"}</span>
+                <span className="rounded bg-[#0D1012]/90 px-2 py-1 text-xs font-semibold text-purple-200">{palace?.branch || "待"}</span>
               </div>
               <div className="mt-4 rounded border border-white bg-white/85 p-3">
                 <p className="text-sm font-semibold text-[#E8D4A8]">{palace?.stars || "星曜待排盘"}</p>
                 <p className="mt-1 text-xs leading-5 text-white/75 font-medium">辅曜：{palace?.minor || "待会照"} · 四化：{palace?.transform || "平"}</p>
-                {palace?.flying?.length ? <p className="mt-1 text-xs leading-5 text-[#3B1B66]/70">飞化：{palace.flying.slice(0, 4).join(" · ")}</p> : null}
+                {palace?.flying?.length ? <p className="mt-1 text-xs leading-5 text-purple-200/70">飞化：{palace.flying.slice(0, 4).join(" · ")}</p> : null}
               </div>
               <p className="mt-3 text-sm leading-6 text-white/90 font-semibold">{palace?.summary || note}</p>
               <p className="mt-3 rounded bg-[#0D1012]/90 px-3 py-2 text-xs leading-5 text-white/75 font-medium">{note}</p>
@@ -1188,7 +1188,7 @@ export function ZiweiReportPanel({ report }: { report: SavedReport }) {
       </section>
 
       <section className="rounded border border-[#C79A54]/40 bg-white/85 p-4">
-        <div className="overflow-hidden rounded border border-[#C79A54]/40 bg-[#FFFDF7]">
+        <div className="overflow-hidden rounded border border-[#C79A54]/40 bg-[#13171A]">
           <div className="grid gap-5 bg-[#3B1B66] p-5 text-white lg:grid-cols-[1fr_0.8fr]">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#C79A54]">Zi Wei Strategy Report</p>
@@ -1210,13 +1210,13 @@ export function ZiweiReportPanel({ report }: { report: SavedReport }) {
           </div>
 
           {structuredSections[0] ? (
-            <article className="border-b border-[#C79A54]/25 bg-[#FBF7EE] p-5">
+            <article className="border-b border-[#C79A54]/25 bg-[#13171A] p-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C79A54]">Core Reading</p>
-                  <h5 className="mt-2 text-2xl font-semibold text-[#3B1B66] text-white font-bold">{structuredSections[0].title}</h5>
+                  <h5 className="mt-2 text-2xl font-semibold text-purple-200 text-white font-bold">{structuredSections[0].title}</h5>
                 </div>
-                <span className="rounded-full border border-[#C79A54]/40 bg-[#0D1012]/90 px-4 py-2 text-xs font-semibold text-[#3B1B66]">命盘主轴</span>
+                <span className="rounded-full border border-[#C79A54]/40 bg-[#0D1012]/90 px-4 py-2 text-xs font-semibold text-purple-200">命盘主轴</span>
               </div>
               <div className="mt-4 grid gap-3 lg:grid-cols-2">{renderReportParagraphs(structuredSections[0].content)}</div>
             </article>
@@ -1238,7 +1238,7 @@ export function ZiweiReportPanel({ report }: { report: SavedReport }) {
                     </div>
                     <div className="min-w-0 flex-1">
                       <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C79A54]">Palace Analysis</p>
-                      <h5 className="mt-1 text-xl font-semibold text-[#3B1B66]">{section.title}</h5>
+                      <h5 className="mt-1 text-xl font-semibold text-purple-200">{section.title}</h5>
                     </div>
                   </div>
                   <div className={`mt-4 grid gap-2 ${isWide ? "lg:grid-cols-2" : ""}`}>{renderReportParagraphs(section.content)}</div>
@@ -1256,7 +1256,7 @@ export function ZiweiReportPanel({ report }: { report: SavedReport }) {
           ["使用提醒", "紫微报告适合做长期规划和自我觉察；重大投资、医疗、法律事项仍应咨询对应专业人士。"]
         ].map(([title, content]) => (
           <article key={title} className="rounded border border-[#C79A54]/35 bg-white/85 p-4">
-            <h4 className="font-semibold text-[#3B1B66] text-white font-bold">{title}</h4>
+            <h4 className="font-semibold text-purple-200 text-white font-bold">{title}</h4>
             <p className="mt-3 text-sm leading-6 text-white/90 font-semibold">{content}</p>
           </article>
         ))}
@@ -1266,7 +1266,7 @@ export function ZiweiReportPanel({ report }: { report: SavedReport }) {
         <h4 className="rounded bg-[#3B1B66] px-4 py-2 font-semibold text-white">五、大限运势表</h4>
         <div className="mt-4 overflow-x-auto rounded border border-[#C79A54]/25">
           <table className="w-full min-w-[840px] text-left text-sm">
-            <thead className="bg-[#13171A] text-[#3B1B66]">
+            <thead className="bg-[#13171A] text-purple-200">
               <tr>{["年龄", "宫位", "主星", "运势简评"].map((head) => <th key={head} className="px-3 py-2">{head}</th>)}</tr>
             </thead>
             <tbody className="divide-y divide-[#C79A54]/15">
@@ -1282,14 +1282,14 @@ export function ZiweiReportPanel({ report }: { report: SavedReport }) {
         <h4 className="rounded bg-[#3B1B66] px-4 py-2 font-semibold text-white">六、未来十年流年</h4>
         <div className="mt-4 overflow-x-auto rounded border border-[#C79A54]/25">
           <table className="w-full min-w-[980px] text-left text-sm">
-            <thead className="bg-[#13171A] text-[#3B1B66]">
+            <thead className="bg-[#13171A] text-purple-200">
               <tr>{["年份", "触发宫位", "主题", "事业", "财运", "感情", "提醒"].map((head) => <th key={head} className="px-3 py-2">{head}</th>)}</tr>
             </thead>
             <tbody className="divide-y divide-[#C79A54]/15">
               {annualRows.map((row) => (
                 <tr key={row.year}>
                   <td className="px-3 py-2 font-semibold">{row.year}</td>
-                  <td className="px-3 py-2 text-[#3B1B66]">{row.palace}</td>
+                  <td className="px-3 py-2 text-purple-200">{row.palace}</td>
                   <td className="px-3 py-2">{row.theme}</td>
                   <td className="px-3 py-2 text-white/90 font-semibold">{row.career}</td>
                   <td className="px-3 py-2 text-white/90 font-semibold">{row.wealth}</td>
@@ -1308,7 +1308,7 @@ export function ZiweiReportPanel({ report }: { report: SavedReport }) {
           <div className="mt-4 grid grid-cols-2 gap-3">
             {scoreRows.map(([label, score]) => (
               <div key={label} className="rounded border border-[#C79A54]/20 bg-[#13171A] p-3 text-center">
-                <p className="text-3xl font-semibold text-[#3B1B66] text-white font-bold">{score}</p>
+                <p className="text-3xl font-semibold text-purple-200 text-white font-bold">{score}</p>
                 <p className="mt-1 text-xs text-white/75 font-medium">{label}</p>
               </div>
             ))}
@@ -1328,7 +1328,7 @@ export function ZiweiReportPanel({ report }: { report: SavedReport }) {
               ["风水建议", "办公桌后方宜稳，文件区分明，财务资料不可杂乱。"]
             ].map(([label, content]) => (
               <div key={label} className="rounded border border-[#C79A54]/20 bg-[#13171A] p-3">
-                <p className="font-semibold text-[#3B1B66] text-white font-bold">{label}</p>
+                <p className="font-semibold text-purple-200 text-white font-bold">{label}</p>
                 <p className="mt-1 text-sm leading-6 text-white/90 font-semibold">{content}</p>
               </div>
             ))}
@@ -1531,7 +1531,7 @@ export function FullReportView({ report, memberProfile, onClose }: { report: Sav
             </div>
             <div className="text-sm leading-7">
               <h2 className="text-center text-4xl font-semibold tracking-[0.12em] text-[#E8D4A8]">{reportHeading}</h2>
-              <div className="mt-4 grid gap-1 rounded border border-[#C79A54]/25 bg-white/70 p-4">
+              <div className="mt-4 grid gap-1 rounded border border-[#C79A54]/25 bg-[#13171A] p-4">
                 <p>公历：{finalBirthDate || "未填写"}　{finalBirthTime || "未填写"}　{finalHourBranch}</p>
                 <p>农历：{finalLunarDate}</p>
                 <p>性别：{finalGender}　地区：{finalBirthLocation}</p>
@@ -1540,7 +1540,7 @@ export function FullReportView({ report, memberProfile, onClose }: { report: Sav
                 <p>生成时间：{report.createdAt}　消耗：{report.points} 点</p>
               </div>
             </div>
-            <div className="rounded border border-[#C79A54]/25 bg-white/70 p-4 text-sm leading-6">
+            <div className="rounded border border-[#C79A54]/25 bg-[#13171A] p-4 text-sm leading-6">
               <p className="font-semibold text-[#E8D4A8] text-white font-bold">命理格言</p>
               <p className="mt-2 text-white/90 font-semibold text-white font-bold">命由天定，运由己造。知命而乐，修身而行，趋吉避凶，福慧双修。</p>
             </div>

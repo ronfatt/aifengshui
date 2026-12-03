@@ -45,8 +45,8 @@ function toneClass(tone: "good" | "steady" | "caution") {
 function clothingToneClass(tone: "good" | "steady" | "neutral" | "caution" | "danger") {
   if (tone === "good") return "border-[#1495A0]/25 bg-[#1495A0]/10";
   if (tone === "steady") return "border-[#C79A54]/30 bg-[#C79A54]/12";
-  if (tone === "neutral") return "border-[#DDEEF2] bg-[#F5FAFA]";
-  if (tone === "caution") return "border-[#E8D4A8] bg-[#FFF8E8]";
+  if (tone === "neutral") return "border-white/10 bg-[#13171A]";
+  if (tone === "caution") return "border-[#C79A54]/35 bg-[#C79A54]/10";
   return "border-[#7A1F16]/25 bg-[#7A1F16]/8";
 }
 
@@ -237,7 +237,7 @@ export function PublicDailyAlmanacPanel({
   const personalDayMasterFlow = almanac.dayMasterFlow.find((item) => item.stem === personalDayMaster);
 
   return (
-    <section className="rounded-2xl border border-[#C79A54]/35 bg-[#FFF8E8] shadow-soft">
+    <section className="rounded-2xl border border-[#C79A54]/35 bg-[#13171A] shadow-soft">
       <div className="rounded-t-2xl border-b border-[#C79A54]/25 bg-[#7A1F16] px-5 py-5 text-[#F8F1DF] md:px-7">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
@@ -307,7 +307,7 @@ export function PublicDailyAlmanacPanel({
             )}
           </div>
 
-          <div className="rounded-xl border border-[#C79A54]/35 bg-[#FFFDF7] p-4">
+          <div className="rounded-xl border border-[#C79A54]/35 bg-[#13171A] p-4">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C79A54]">Share Poster</p>
             <h3 className="mt-2 text-lg font-bold text-white">生成今日分享图</h3>
             <p className="mt-2 text-xs leading-6 font-medium text-white/75">把每日吉方、穿衣和宜忌做成 JPG 海报，适合 WhatsApp / Facebook 分享。</p>
@@ -407,7 +407,7 @@ export function PublicDailyAlmanacPanel({
               const advice = buildSevenDaySimpleAdvice(item, { zodiac: personalZodiac, dayMaster: personalDayMaster }, index);
 
               return (
-                <div key={item.date} className={`rounded-xl border p-3.5 shadow-xs ${index === 0 ? "border-[#C79A54]/60 bg-[#FFF8E8]" : "border-white/10 bg-[#13171A]"}`}>
+                <div key={item.date} className={`rounded-xl border p-3.5 shadow-xs ${index === 0 ? "border-[#C79A54]/60 bg-[#13171A]" : "border-white/10 bg-[#13171A]"}`}>
                   <p className="text-xs font-bold text-white/60">{item.date}</p>
                   <p className="mt-1 font-bold text-white text-base">{item.dayPillar}日</p>
                   <p className="mt-2 text-xs font-bold text-white">财：{item.wealthDirection.direction} · 喜：{item.joyDirection.direction}</p>
@@ -423,7 +423,7 @@ export function PublicDailyAlmanacPanel({
               );
             })}
             {!sevenDayUnlocked ? (
-              <div className="rounded border border-dashed border-[#C79A54]/45 bg-[#FFFDF7] p-3 md:col-span-2 xl:col-span-2">
+              <div className="rounded border border-dashed border-[#C79A54]/45 bg-[#13171A] p-3 md:col-span-2 xl:col-span-2">
                 <LockKeyhole className="size-5 text-[#C79A54]" />
                 <p className="mt-2 font-semibold text-[#E8D4A8] text-white font-bold">解锁完整 7 天预报</p>
                 <p className="mt-1 text-sm leading-6 text-white/75 font-medium">包含每日财位、喜神、相冲、宜忌和行动窗口，适合提前规划一周。</p>

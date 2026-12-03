@@ -531,7 +531,7 @@ export function SigilModule({
           </div>
         </div>
 
-        {error ? <p className="mt-3 rounded bg-[#E8D4A8] p-3 text-sm text-[#1495A0]">{error}</p> : null}
+        {error ? <p className="mt-3 rounded border border-rose-500/30 bg-rose-500/15 p-3 text-sm text-rose-200">{error}</p> : null}
 
         <div className="mt-5 flex flex-wrap items-center gap-3">
           <button
@@ -561,7 +561,7 @@ export function SigilModule({
                     setMobileView("preview");
                   }}
                   className={`flex items-center justify-between gap-3 rounded border p-3 text-left ${
-                    selectedArtifact?.id === artifact.id ? "border-[#C79A54] bg-[#0D1012]/90" : "border-white/10 bg-white/70"
+                    selectedArtifact?.id === artifact.id ? "border-[#C79A54] bg-[#0D1012]/90" : "border-white/10 bg-[#13171A]"
                   }`}
                 >
                   <span>
