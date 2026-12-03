@@ -147,8 +147,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       <main className="relative pb-28 sm:pb-0">{children}</main>
 
-      {/* Responsive Mobile Bottom Navigation Bar (<640px Viewports) - Safe Area Aware 5-Item Layout */}
-      <div className="fixed bottom-0 inset-x-0 z-50 border-t border-white/10 bg-[#080A0C]/95 px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 backdrop-blur-2xl sm:hidden shadow-[0_-10px_30px_rgba(0,0,0,0.8)]">
+      {/* Responsive Mobile Bottom Navigation Bar (<640px Viewports) - Hidden on /dashboard which uses its own WebApp 5-tab bar */}
+      {!pathname.startsWith("/dashboard") ? (
+        <div className="fixed bottom-0 inset-x-0 z-50 border-t border-white/10 bg-[#080A0C]/95 px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 backdrop-blur-2xl sm:hidden shadow-[0_-10px_30px_rgba(0,0,0,0.8)]">
         <div className="grid grid-cols-5 items-end justify-items-center">
           {(() => {
             const HomeIcon = navItems[0].icon;
@@ -231,6 +232,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           })()}
         </div>
       </div>
+      ) : null}
     </div>
   );
 
