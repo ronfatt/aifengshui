@@ -252,6 +252,7 @@ export function WalletAndReports({
   const [selectedPaidReport, setSelectedPaidReport] = useState<"integrated" | "bazi" | "ziwei" | "meihua" | "numerology">("integrated");
   const [generatingReportTitle, setGeneratingReportTitle] = useState("");
   const [reportStep, setReportStep] = useState<1 | 2 | 3>(1);
+  const [walletTab, setWalletTab] = useState<"generate" | "archive" | "credits">("generate");
   const activeTier = membershipTiers.find((tier) => tier.id === currentTier) || membershipTiers[1];
   const strategicReportTitles = new Set(["流年报告", "开业择日报告", "公司风水初步分析报告"]);
   const mobileStepClass = (step: 1 | 2 | 3) => (reportStep === step ? "block" : "hidden xl:block");
@@ -738,6 +739,7 @@ export function WalletAndReports({
     setSelectedReport(persistedReport);
     setIsFullReportOpen(true);
     setReportStep(3);
+    setWalletTab("archive");
     setReportMessage(`${report.title} 已按四术框架生成并保存，点数已完成扣减。`);
     window.localStorage.setItem(reportStorageKey, JSON.stringify(nextReports));
     setGeneratingReportTitle("");
@@ -813,6 +815,7 @@ export function WalletAndReports({
     setSelectedReport(persistedReport);
     setIsFullReportOpen(true);
     setReportStep(3);
+    setWalletTab("archive");
     setBaziActionMessage("报告已生成、扣点并保存。");
     setReportMessage("八字命理测算完整报告已保存，之后可以在报告档案找回。");
     window.localStorage.setItem(reportStorageKey, JSON.stringify(nextReports));
@@ -879,6 +882,7 @@ export function WalletAndReports({
     setSelectedReport(persistedReport);
     setIsFullReportOpen(true);
     setReportStep(3);
+    setWalletTab("archive");
     setMeihuaActionMessage("报告已生成、扣点并保存。");
     setReportMessage("梅花易数测算完整报告已保存，之后可以在报告档案找回。");
     window.localStorage.setItem(reportStorageKey, JSON.stringify(nextReports));
@@ -949,6 +953,7 @@ export function WalletAndReports({
     setSelectedReport(persistedReport);
     setIsFullReportOpen(true);
     setReportStep(3);
+    setWalletTab("archive");
     setZiweiActionMessage("报告已生成、扣点并保存。");
     setReportMessage("紫微斗数命盘详细解析报告已保存，之后可以在报告档案找回。");
     window.localStorage.setItem(reportStorageKey, JSON.stringify(nextReports));
@@ -1015,6 +1020,7 @@ export function WalletAndReports({
     setSelectedReport(persistedReport);
     setIsFullReportOpen(true);
     setReportStep(3);
+    setWalletTab("archive");
     setNumerologyActionMessage("报告已生成、扣点并保存。");
     setReportMessage("数字命理测算完整报告已保存，之后可以在报告档案找回。");
     window.localStorage.setItem(reportStorageKey, JSON.stringify(nextReports));
@@ -1135,6 +1141,7 @@ export function WalletAndReports({
     setSelectedReport(persistedReport);
     setIsFullReportOpen(true);
     setReportStep(3);
+    setWalletTab("archive");
     setIntegratedActionMessage("综合报告已生成、扣点并保存。");
     setReportMessage("综合命理合参完整报告已保存，之后可以在报告档案找回。");
     window.localStorage.setItem(reportStorageKey, JSON.stringify(nextReports));
@@ -1143,6 +1150,7 @@ export function WalletAndReports({
 
   function handleSelectSaved(report: SavedReport) {
     setSelectedReport(report);
+    setWalletTab("archive");
   }
 
   const creditSpentTotal = creditHistory
@@ -1153,81 +1161,100 @@ export function WalletAndReports({
     .reduce((sum, record) => sum + record.amount, 0);
 
   return (
-    <section className="space-y-5">
-      <div className="rounded border border-white/10 bg-[#0D1012]/90 p-4 shadow-sm">
-        <div className="grid gap-4 lg:grid-cols-[1fr_auto] lg:items-center">
-          <div className="grid gap-3 sm:grid-cols-3">
-            <div className="rounded border border-[#C79A54]/30 bg-[#C79A54]/10 p-4">
-              <div className="flex items-center gap-2">
-                <Coins className="size-4 text-[#C79A54]" />
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#E8D4A8]">Credit Balance</p>
-              </div>
-              <p className="mt-2 text-3xl font-semibold text-[#E8D4A8] text-white font-bold">{points.toLocaleString("en-US")} 点</p>
-                <p className="mt-1 text-xs text-white/75 font-medium">点数只用于平台功能，不可提现。</p>
-              </div>
-            <div className="rounded border border-white/10 bg-[#13171A] p-4">
-              <p className="text-xs text-white/60 font-medium">已保存报告</p>
-              <p className="mt-2 text-lg font-semibold text-[#E8D4A8]">{savedReports.length} 份</p>
-              <p className="mt-1 text-xs text-white/60 font-medium">付费生成后可重复下载</p>
-            </div>
-            <div className="rounded border border-white/10 bg-[#13171A] p-4">
-              <p className="text-xs text-white/60 font-medium">点数收支</p>
-              <p className="mt-2 text-lg font-semibold text-[#E8D4A8]">
-                -{creditSpentTotal.toLocaleString("en-US")} / +{creditEarnedTotal.toLocaleString("en-US")}
-              </p>
-              <p className="mt-1 text-xs text-white/60 font-medium">支出 / 收入，来自真实流水</p>
-            </div>
+    <section className="space-y-4">
+      {/* Compact Wallet Summary Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#C79A54]/30 bg-[#0D1012]/90 p-3.5 sm:p-4">
+        <div className="flex items-center gap-3">
+          <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-[#C79A54]/40 bg-[#C79A54]/15 text-[#C79A54]">
+            <Coins className="size-5" />
+          </span>
+          <div>
+            <p className="text-[11px] font-semibold text-white/60">可用点数余额</p>
+            <p className="text-xl font-bold text-[#E8D4A8] sm:text-2xl">{points.toLocaleString("en-US")} 点</p>
           </div>
-          <button className="inline-flex items-center justify-center gap-2 rounded bg-[#1495A0] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#0F7F88]">
-            充值点数 <CreditCard className="size-4" />
+        </div>
+
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setWalletTab("credits")}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#13171A] px-3 py-2 text-xs font-semibold text-white/80 hover:border-[#C79A54]/40 hover:text-white"
+          >
+            <WalletCards className="size-3.5 text-[#04c9db]" />
+            <span>流水 ({creditHistory.length})</span>
           </button>
         </div>
       </div>
 
-      <div className="rounded border border-white/10 bg-[#0D1012]/90 p-5 shadow-sm">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#E8D4A8]">AI Report Center</p>
-            <h2 className="mt-2 text-2xl font-semibold text-white font-bold">专业报告生成</h2>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-white/75 font-medium">
-              先选择你要解决的问题，系统会以综合命理合参生成可保存、可下载、可回看的高级报告。
-            </p>
+      {/* 3-Tab Segmented Control */}
+      <div className="grid grid-cols-3 gap-1.5 rounded-2xl border border-white/10 bg-[#0D1012]/90 p-1.5">
+        <button
+          type="button"
+          onClick={() => setWalletTab("generate")}
+          className={`min-h-[40px] rounded-xl px-2 py-2 text-xs font-bold transition sm:text-sm ${
+            walletTab === "generate"
+              ? "bg-gradient-to-r from-[#E8D4A8] to-[#C79A54] text-[#050607]"
+              : "text-white/70 hover:text-white"
+          }`}
+        >
+          📄 生成报告
+        </button>
+        <button
+          type="button"
+          onClick={() => setWalletTab("archive")}
+          className={`min-h-[40px] rounded-xl px-2 py-2 text-xs font-bold transition sm:text-sm ${
+            walletTab === "archive"
+              ? "bg-gradient-to-r from-[#E8D4A8] to-[#C79A54] text-[#050607]"
+              : "text-white/70 hover:text-white"
+          }`}
+        >
+          📚 档案 ({savedReports.length})
+        </button>
+        <button
+          type="button"
+          onClick={() => setWalletTab("credits")}
+          className={`min-h-[40px] rounded-xl px-2 py-2 text-xs font-bold transition sm:text-sm ${
+            walletTab === "credits"
+              ? "bg-gradient-to-r from-[#E8D4A8] to-[#C79A54] text-[#050607]"
+              : "text-white/70 hover:text-white"
+          }`}
+        >
+          💳 钱包流水
+        </button>
+      </div>
+
+      <div className="rounded-2xl border border-white/10 bg-[#0D1012]/90 p-4 shadow-sm sm:p-5">
+        {walletTab === "generate" ? (
+          <div className="mb-4 grid grid-cols-2 gap-2 rounded-xl border border-white/10 bg-[#13171A] p-2">
+            {[
+              ["01", "选需求"],
+              ["02", "确认资料并生成"]
+            ].map(([step, title], index) => {
+              const stepNumber = (index + 1) as 1 | 2;
+              const active = reportStep === stepNumber;
+              return (
+                <button
+                  key={step}
+                  type="button"
+                  onClick={() => setReportStep(stepNumber)}
+                  className={`flex items-center justify-center gap-2 rounded-lg py-2 text-xs font-bold transition ${
+                    active ? "bg-[#C79A54]/20 text-[#FFF0D0] border border-[#C79A54]/45" : "text-white/60 hover:text-white"
+                  }`}
+                >
+                  <span className={`grid size-5 place-items-center rounded text-[10px] font-bold ${
+                    active ? "bg-[#C79A54] text-[#050607]" : "bg-white/10 text-white/70"
+                  }`}>{step}</span>
+                  <span>{title}</span>
+                </button>
+              );
+            })}
           </div>
-          <StatusPill>{activeTier.name} · 云端保存</StatusPill>
-        </div>
+        ) : null}
 
-        <div className="mt-5 grid gap-3 rounded border border-[#063F4A]/10 bg-[#13171A] p-3 md:grid-cols-3">
-          {[
-            ["01", "选择需求", "先选事业、财运、感情或年度方向"],
-            ["02", "确认资料", "使用会员资料或为客户填写新资料"],
-            ["03", "生成交付", "扣点后自动保存，可打开和下载"]
-          ].map(([step, title, desc], index) => {
-            const stepNumber = (index + 1) as 1 | 2 | 3;
-            const active = reportStep === stepNumber;
-
-            return (
-            <button
-              key={step}
-              type="button"
-              onClick={() => setReportStep(stepNumber)}
-              className={`flex gap-3 rounded p-3 text-left transition ${
-                active ? "bg-[#063F4A] text-white shadow-sm" : "bg-[#0D1012]/90 text-white"
-              }`}
-            >
-              <span className={`grid size-8 shrink-0 place-items-center rounded text-xs font-semibold ${
-                active ? "bg-[#C79A54] text-[#050607]" : "bg-[#063F4A] text-white"
-              }`}>{step}</span>
-              <span>
-                <span className={`block text-sm font-semibold ${active ? "text-white" : "text-[#E8D4A8]"}`}>{title}</span>
-                <span className={`mt-1 block text-xs leading-5 ${active ? "text-white/62" : "text-white/75 font-medium"}`}>{desc}</span>
-              </span>
-            </button>
-            );
-          })}
-        </div>
-
-        <div className="mt-6 grid gap-5 xl:grid-cols-[0.82fr_1.18fr]">
+        <div className={`grid gap-5 ${walletTab === "credits" ? "hidden" : walletTab === "generate" ? "xl:grid-cols-[0.82fr_1.18fr]" : "xl:grid-cols-[0.82fr_1.18fr]"}`}>
           <div>
+            {walletTab === "generate" ? (
+            <>
             <div className={`${mobileStepClass(1)} mb-4 rounded border border-[#C79A54]/35 bg-[#13171A] p-4`}>
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
@@ -1778,8 +1805,11 @@ export function WalletAndReports({
               })}
             </div>
             </details>
+            </>
+            ) : null}
 
-            <div className={`${mobileStepClass(3)} mt-5 rounded border border-[#C79A54]/25 bg-[#0D1012]/90 p-4 shadow-sm`}>
+            {walletTab === "credits" ? (
+            <div className="rounded-2xl border border-[#C79A54]/25 bg-[#13171A] p-4 shadow-sm">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#C79A54]">Reward Wallets</p>
@@ -1822,8 +1852,10 @@ export function WalletAndReports({
                 ))}
               </div>
             </div>
+            ) : null}
 
-            <div className={`${mobileStepClass(3)} mt-5 rounded border border-white/10 bg-[#13171A] p-4`}>
+            {walletTab === "archive" ? (
+            <div className="rounded-2xl border border-white/10 bg-[#13171A] p-4">
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
                   <Archive className="size-4 text-[#E8D4A8]" />
@@ -1883,13 +1915,18 @@ export function WalletAndReports({
                     title="还没有报告档案"
                     desc="先选择一个需求生成报告。完成后会自动云端保存，之后可随时回看与下载。"
                     action="去选择报告"
-                    onAction={() => setReportStep(1)}
+                    onAction={() => {
+                      setWalletTab("generate");
+                      setReportStep(1);
+                    }}
                   />
                 )}
               </div>
             </div>
+            ) : null}
 
-            <div className={`${mobileStepClass(3)} mt-5 rounded border border-white/10 bg-[#0D1012]/90 p-4`}>
+            {walletTab === "credits" ? (
+            <div className="mt-5 rounded-2xl border border-white/10 bg-[#13171A] p-4">
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
                   <WalletCards className="size-4 text-[#E8D4A8]" />
@@ -1912,8 +1949,8 @@ export function WalletAndReports({
                             <p className="mt-1 text-[11px] text-white/38">{record.createdAt}</p>
                           </div>
                           <span
-                            className={`shrink-0 rounded px-2.5 py-1 text-xs font-semibold ${
-                              isIncome ? "bg-[#1495A0]/10 text-[#0F7F88]" : "bg-[#8B1E18]/10 text-[#8B1E18]"
+                            className={`shrink-0 rounded-lg px-2.5 py-1 text-xs font-semibold ${
+                              isIncome ? "bg-[#04c9db]/15 text-[#04c9db]" : "bg-rose-500/15 text-rose-300"
                             }`}
                           >
                             {formatCreditAmount(record.amount)}
@@ -1929,9 +1966,11 @@ export function WalletAndReports({
                 )}
               </div>
             </div>
+            ) : null}
           </div>
 
-          <div className={`${mobileStepClass(3)} rounded border border-white/10 bg-[#13171A] p-5 shadow-sm`}>
+          {walletTab === "archive" ? (
+          <div className="rounded-2xl border border-white/10 bg-[#13171A] p-4 shadow-sm sm:p-5">
             {selectedReport ? (
               <div>
                 {(() => {
@@ -2056,7 +2095,8 @@ export function WalletAndReports({
               </div>
             )}
           </div>
-          <p className="mt-3 rounded bg-[#13171A] px-4 py-3 text-sm text-white/75 font-medium">{reportMessage}</p>
+          ) : null}
+          <p className="mt-3 rounded-xl bg-[#13171A] px-4 py-3 text-xs text-white/75 font-medium">{reportMessage}</p>
         </div>
       </div>
       {selectedReport && isFullReportOpen ? (

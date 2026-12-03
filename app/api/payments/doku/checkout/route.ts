@@ -73,6 +73,46 @@ const checkoutProducts: Record<string, CheckoutProduct> = {
     partnerPackage: "regional_38888",
     detail: "AI Feng Shui Master - Regional Partner Package",
     description: "RM38,000 区域代理配套"
+  },
+  "five-element-bracelet": {
+    productId: "five-element-bracelet",
+    orderType: "credit_topup",
+    amountCents: 18800,
+    creditAmount: 80,
+    detail: "AI Feng Shui - Five Element Bracelet",
+    description: "五行平衡手串（RM188 · 赠 80 点）"
+  },
+  "wealth-crystal-ornament": {
+    productId: "wealth-crystal-ornament",
+    orderType: "credit_topup",
+    amountCents: 32800,
+    creditAmount: 150,
+    detail: "AI Feng Shui - Wealth Crystal Ornament",
+    description: "招财水晶摆件（RM328 · 赠 150 点）"
+  },
+  "energy-aroma-box": {
+    productId: "energy-aroma-box",
+    orderType: "credit_topup",
+    amountCents: 12800,
+    creditAmount: 50,
+    detail: "AI Feng Shui - Energy Aroma Box",
+    description: "开运香氛能量盒（RM128 · 赠 50 点）"
+  },
+  "office-layout-kit": {
+    productId: "office-layout-kit",
+    orderType: "credit_topup",
+    amountCents: 68800,
+    creditAmount: 300,
+    detail: "AI Feng Shui - Office Layout Kit",
+    description: "办公室布局套装（RM688 · 赠 300 点）"
+  },
+  "wealth-wallet-card": {
+    productId: "wealth-wallet-card",
+    orderType: "credit_topup",
+    amountCents: 9800,
+    creditAmount: 30,
+    detail: "AI Feng Shui - Wealth Wallet Card",
+    description: "招财能量钱包卡（RM98 · 赠 30 点）"
   }
 };
 

@@ -7,6 +7,7 @@ import {
   LogOut,
   Network,
   Share2,
+  ShoppingBag,
   Trophy,
   UserRound,
   WalletCards
@@ -32,10 +33,11 @@ import { SigilModule } from "@/components/dashboard/sigil-module";
 import { DestinyProfileModule } from "@/components/dashboard/destiny-profile-module";
 import { InviteFriendsModule, PartnerCommandCenter } from "@/components/dashboard/partner-modules";
 import { MembershipPlanPanel, WalletAndReports } from "@/components/dashboard/wallet-and-reports";
+import { ProductModule } from "@/components/dashboard/product-module";
 import { CreditConfirmProvider } from "@/components/dashboard/credit-confirm-sheet";
 import type { ReportDemandPreset } from "@/components/dashboard/report-helpers";
 
-type WalletSubView = "wallet" | "membership" | "profile" | "invite" | "team" | "partner";
+type WalletSubView = "wallet" | "products" | "membership" | "profile" | "invite" | "team" | "partner";
 
 export default function DashboardPage() {
   const router = useRouter();
@@ -315,6 +317,7 @@ export default function DashboardPage() {
 
   const accountSubTabs: { id: WalletSubView; label: string; icon: typeof WalletCards }[] = [
     { id: "wallet", label: "钱包与报告", icon: WalletCards },
+    { id: "products", label: "开运好物", icon: ShoppingBag },
     { id: "membership", label: "会员方案", icon: Crown },
     { id: "profile", label: "个人命盘", icon: UserRound },
     { id: "invite", label: "邀请好友", icon: Share2 },
@@ -402,7 +405,7 @@ export default function DashboardPage() {
                         type="button"
                         onClick={() => {
                           setWalletSubView(sub.id);
-                          if (sub.id !== "membership") {
+                          if (sub.id !== "membership" && sub.id !== "products") {
                             setActiveModule(sub.id);
                           } else {
                             setActiveModule("wallet");
@@ -440,6 +443,8 @@ export default function DashboardPage() {
                     reportPreset={reportPreset}
                   />
                 ) : null}
+
+                {walletSubView === "products" ? <ProductModule /> : null}
 
                 {walletSubView === "membership" ? (
                   <MembershipPlanPanel
