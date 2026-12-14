@@ -5,6 +5,10 @@ import Link from "next/link";
 import { ArrowDownLeft, ArrowUpRight, ChevronRight, Coins, Landmark, X } from "lucide-react";
 import { MemberShell } from "@/components/layout/MemberShell";
 import { AnimatedAmount } from "@/components/shared/AnimatedAmount";
+import {
+  CloudSectionTitle,
+  PavilionLandscapeOverlay
+} from "@/components/shared/OrientalMotifs";
 import { PillSelect } from "@/components/shared/PillSelect";
 import { SubPageHeader } from "@/components/shared/SubPageHeader";
 import { filterLedger } from "@/services/wallet";
@@ -54,14 +58,9 @@ export default function WalletPage() {
       />
 
       <div className="space-y-4 px-4 pt-4 lg:px-8">
-        {/* Main Light Cyan Wallet Card */}
-        <section className="fujing-primary-gradient relative overflow-hidden rounded-[24px] border border-brand-primary p-5 shadow-hero">
-          <img
-            src="/assets/landscape/hero-ink-cyan.svg"
-            alt=""
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35"
-          />
+        {/* Main Light Cyan Wallet Card (White pill button + Pavilion line art) */}
+        <section className="fujing-primary-gradient relative overflow-hidden rounded-[24px] border border-white/80 p-5 shadow-hero">
+          <PavilionLandscapeOverlay />
           <div className="relative z-10 flex items-center justify-between gap-4">
             <div>
               <div className="text-xs font-medium text-fujing-textSecondary">可提现余额</div>
@@ -76,7 +75,7 @@ export default function WalletPage() {
             </div>
             <Link
               href="/wallet/withdraw"
-              className="fujing-btn-gradient inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-full px-5 text-sm font-semibold text-white shadow-sm active:scale-95"
+              className="inline-flex min-h-[42px] shrink-0 items-center justify-center rounded-full bg-white px-5 text-sm font-bold text-fujing-btn shadow-card transition hover:bg-white/90 active:scale-95"
             >
               申请提现
             </Link>
@@ -137,7 +136,7 @@ export default function WalletPage() {
         {/* Wallet Ledger */}
         <section className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-serif text-lg font-semibold text-fujing-text">钱包流水</h2>
+            <CloudSectionTitle title="钱包流水" />
             <PillSelect
               ariaLabel="月份筛选"
               value={monthFilter}

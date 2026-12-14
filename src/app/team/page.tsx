@@ -24,6 +24,10 @@ import {
 } from "recharts";
 import { MemberShell } from "@/components/layout/MemberShell";
 import { AnimatedAmount } from "@/components/shared/AnimatedAmount";
+import {
+  CloudSectionTitle,
+  PavilionLandscapeOverlay
+} from "@/components/shared/OrientalMotifs";
 import { PillSelect } from "@/components/shared/PillSelect";
 import { V2PoolAndPlanCard } from "@/components/shared/V2PlanSummaryCard";
 import { getTeamStats } from "@/services/referral";
@@ -136,14 +140,9 @@ export default function TeamPage() {
           />
         </header>
 
-        {/* Light Cyan Landscape Commission Card */}
-        <section className="fujing-primary-gradient relative overflow-hidden rounded-[24px] border border-brand-primary p-5 shadow-hero">
-          <img
-            src="/assets/landscape/hero-ink-cyan.svg"
-            alt=""
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-40"
-          />
+        {/* Light Cyan Landscape Commission Card (White pill button + Pavilion line art) */}
+        <section className="fujing-primary-gradient relative overflow-hidden rounded-[24px] border border-white/80 p-5 shadow-hero">
+          <PavilionLandscapeOverlay />
           <div className="relative z-10 flex items-center justify-between gap-4">
             <div>
               <div className="text-xs font-medium text-fujing-textSecondary">可提现佣金</div>
@@ -159,7 +158,7 @@ export default function TeamPage() {
             </div>
             <Link
               href="/wallet/withdraw"
-              className="fujing-btn-gradient inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-full px-6 text-sm font-semibold text-white shadow-sm transition active:scale-95"
+              className="inline-flex min-h-[42px] shrink-0 items-center justify-center rounded-full bg-white px-6 text-sm font-bold text-fujing-btn shadow-card transition hover:bg-white/90 active:scale-95"
             >
               提现
             </Link>
@@ -227,7 +226,7 @@ export default function TeamPage() {
         {/* Sales Trend Area Chart */}
         <section className="fujing-card p-4 sm:p-5">
           <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
-            <h2 className="font-serif text-base font-bold text-fujing-text">销售趋势</h2>
+            <CloudSectionTitle title="销售趋势" />
             <div className="grid grid-cols-4 gap-1 rounded-full bg-fujing-surfaceSecondary p-1">
               {(
                 [
@@ -312,16 +311,18 @@ export default function TeamPage() {
 
         {/* Latest Commission */}
         <section className="space-y-2.5">
-          <div className="flex items-center justify-between">
-            <h2 className="font-serif text-lg font-semibold text-fujing-text">最新佣金</h2>
-            <Link
-              href="/commissions"
-              className="inline-flex items-center gap-0.5 text-xs font-medium text-fujing-btn"
-            >
-              全部明细
-              <ChevronRight className="h-4 w-4" />
-            </Link>
-          </div>
+          <CloudSectionTitle
+            title="佣金明细"
+            rightSlot={
+              <Link
+                href="/commissions"
+                className="inline-flex items-center gap-0.5 text-xs font-semibold text-fujing-btn"
+              >
+                全部明细
+                <ChevronRight className="h-4 w-4" />
+              </Link>
+            }
+          />
           <div className="space-y-2.5">
             {commissions.slice(0, 3).map((item) => (
               <Link

@@ -304,10 +304,10 @@ export default function ShopPage() {
               return (
                 <div
                   key={prod.id}
-                  className="fujing-card flex flex-col justify-between overflow-hidden p-2.5"
+                  className="fujing-card flex flex-col justify-between overflow-hidden"
                 >
                   <div>
-                    <div className="relative aspect-square overflow-hidden rounded-2xl bg-fujing-surfaceSecondary">
+                    <div className="relative aspect-square overflow-hidden bg-fujing-surfaceSecondary">
                       <Link href={`/shop/product/${prod.slug}`}>
                         <img
                           src={prod.image}
@@ -327,30 +327,21 @@ export default function ShopPage() {
                           }`}
                         />
                       </button>
-                      {prod.badge && (
-                        <span className="absolute left-2 top-2 rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-semibold text-fujing-btn">
-                          {prod.badge}
-                        </span>
-                      )}
                     </div>
 
-                    <Link href={`/shop/product/${prod.slug}`} className="mt-2.5 block">
-                      <h3 className="truncate font-serif text-sm font-semibold text-fujing-text">
+                    <Link href={`/shop/product/${prod.slug}`} className="block px-3 pt-2.5">
+                      <h3 className="truncate font-serif text-sm font-bold text-fujing-text">
                         {prod.name}
                       </h3>
-                      <div className="mt-1 flex items-center justify-between text-[11px] text-fujing-textMuted">
-                        <span>{prod.category}</span>
-                        <span>库存 {prod.stock}</span>
-                      </div>
                     </Link>
                   </div>
 
-                  <div className="mt-2.5 flex items-end justify-between gap-1">
+                  <div className="flex items-center justify-between gap-1 px-3 pb-3 pt-1.5">
                     <div>
                       <div className="tabular-nums font-inter text-base font-bold text-fujing-btn">
                         {formatRMCompact(prod.priceSen)}
                       </div>
-                      <div className="tabular-nums text-[11px] font-medium text-fujing-warning">
+                      <div className="tabular-nums text-[10px] font-medium text-fujing-warning">
                         VIP {formatRMCompact(prod.memberPriceSen)}
                       </div>
                     </div>
@@ -358,7 +349,7 @@ export default function ShopPage() {
                       type="button"
                       onClick={() => openQuickSheet(prod)}
                       aria-label={`选择规格加入购物车 ${prod.name}`}
-                      className="fujing-btn-gradient flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white shadow-sm transition active:scale-90"
+                      className="fujing-btn-gradient flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white shadow-sm transition active:scale-90"
                     >
                       <Plus className="h-4 w-4" />
                     </button>

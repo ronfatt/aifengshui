@@ -5,6 +5,7 @@ import { toPng } from "html-to-image";
 import { Check, Copy, Download, MessageCircle, Share2, X } from "lucide-react";
 import { BRAND_CONFIG } from "@/config/brand";
 import { MemberShell } from "@/components/layout/MemberShell";
+import { CloudSectionTitle } from "@/components/shared/OrientalMotifs";
 import { QrCodeCanvas } from "@/components/shared/QrCodeCanvas";
 import { SubPageHeader } from "@/components/shared/SubPageHeader";
 import { buildReferralUrl } from "@/services/referral";
@@ -240,7 +241,7 @@ export default function PromotionPage() {
 
         {/* Promo Materials Library (6 templates) */}
         <section className="space-y-3">
-          <h3 className="font-serif text-base font-semibold text-fujing-text">推广素材模板</h3>
+          <CloudSectionTitle title="推广素材" />
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             {promoMaterials.map((mat) => {
               const selected = mat.id === selectedMaterialId;

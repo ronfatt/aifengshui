@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Calendar, ChevronRight, Clock, MapPin, Users } from "lucide-react";
 import { MemberShell } from "@/components/layout/MemberShell";
+import { CloudSectionTitle } from "@/components/shared/OrientalMotifs";
 import { useDemoStore } from "@/store/useDemoStore";
 import type { CourseFormat } from "@/types/domain";
 import { formatRMCompact } from "@/utils/format";
@@ -121,7 +122,7 @@ export default function AcademyPage() {
 
         {/* Popular Courses List */}
         <section className="space-y-3">
-          <h2 className="font-serif text-lg font-semibold text-fujing-text">热门课程</h2>
+          <CloudSectionTitle title="热门课程" />
           <div className="grid gap-3 md:grid-cols-2">
             {filteredCourses.map((course) => (
               <Link

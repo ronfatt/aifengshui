@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { MemberShell } from "@/components/layout/MemberShell";
 import { AnimatedAmount } from "@/components/shared/AnimatedAmount";
+import { PavilionLandscapeOverlay } from "@/components/shared/OrientalMotifs";
 import { PillSelect } from "@/components/shared/PillSelect";
 import { SubPageHeader } from "@/components/shared/SubPageHeader";
 import { demoCommissionService } from "@/services/commission";
@@ -58,31 +59,34 @@ export default function CommissionsPage() {
       />
 
       <div className="space-y-4 px-4 pt-4 lg:px-8">
-        {/* Top Summary Card */}
-        <section className="fujing-primary-gradient relative overflow-hidden rounded-[22px] border border-brand-primary p-5 shadow-hero">
-          <div className="text-xs text-fujing-textSecondary">
-            {month === "ALL" ? "累计示范佣金" : `${month} 本月佣金`}
-          </div>
-          <div className="mt-1 text-3xl font-bold text-fujing-text">
-            <AnimatedAmount sen={summary.totalSen} hidden={hideAmounts} />
-          </div>
-          <div className="mt-4 grid grid-cols-2 gap-3 rounded-2xl bg-white/80 p-3 text-xs backdrop-blur-sm">
-            <div>
-              <span className="text-fujing-textMuted">已结算</span>
-              <div className="mt-0.5 tabular-nums font-inter text-base font-bold text-fujing-success">
-                {formatRM(summary.settledSen, hideAmounts)}
+        {/* Top Summary Card with Pavilion Line-Art */}
+        <section className="fujing-primary-gradient relative overflow-hidden rounded-[24px] border border-white/80 p-5 shadow-hero">
+          <PavilionLandscapeOverlay />
+          <div className="relative z-10">
+            <div className="text-xs text-fujing-textSecondary">
+              {month === "ALL" ? "累计示范佣金" : `${month} 本月佣金`}
+            </div>
+            <div className="mt-1 text-3xl font-bold text-fujing-text">
+              <AnimatedAmount sen={summary.totalSen} hidden={hideAmounts} />
+            </div>
+            <div className="mt-4 grid grid-cols-2 gap-3 rounded-2xl bg-white/80 p-3 text-xs backdrop-blur-sm">
+              <div>
+                <span className="text-fujing-textMuted">已结算</span>
+                <div className="mt-0.5 tabular-nums font-inter text-base font-bold text-fujing-success">
+                  {formatRM(summary.settledSen, hideAmounts)}
+                </div>
+              </div>
+              <div>
+                <span className="text-fujing-textMuted">待结算</span>
+                <div className="mt-0.5 tabular-nums font-inter text-base font-bold text-fujing-warning">
+                  {formatRM(summary.pendingSen, hideAmounts)}
+                </div>
               </div>
             </div>
-            <div>
-              <span className="text-fujing-textMuted">待结算</span>
-              <div className="mt-0.5 tabular-nums font-inter text-base font-bold text-fujing-warning">
-                {formatRM(summary.pendingSen, hideAmounts)}
-              </div>
-            </div>
+            <p className="mt-3 text-[11px] text-fujing-textSecondary">
+              易玺玉印 V2 制度：直推+级差封顶 20%（青玉合伙人 5% / 金印合伙人 10% / 易玺尊享总代 20%）· 平级培育奖（下级佣金 10%，金印 1% 剩 1% 上移，易玺总代 2% 封顶）· 14天防退款冷静期。
+            </p>
           </div>
-          <p className="mt-3 text-[11px] text-fujing-textSecondary">
-            易玺玉印 V2 制度：直推+级差封顶 20%（青玉合伙人 5% / 金印合伙人 10% / 易玺尊享总代 20%）· 平级培育奖（下级佣金 10%，金印 1% 剩 1% 上移，易玺总代 2% 封顶）· 14天防退款冷静期。
-          </p>
         </section>
 
         {/* Status Tabs */}

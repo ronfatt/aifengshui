@@ -24,6 +24,10 @@ import {
   Wallet
 } from "lucide-react";
 import { MemberShell } from "@/components/layout/MemberShell";
+import {
+  CloudSectionTitle,
+  PavilionLandscapeOverlay
+} from "@/components/shared/OrientalMotifs";
 import { getBrowserSupabaseClient } from "@/lib/supabase/client";
 import { useDemoStore } from "@/store/useDemoStore";
 import { formatRM } from "@/utils/format";
@@ -89,14 +93,9 @@ export default function ProfilePage() {
           </div>
         </header>
 
-        {/* VIP Member Card */}
-        <section className="fujing-primary-gradient relative overflow-hidden rounded-[24px] border border-brand-primary p-5 shadow-hero">
-          <img
-            src="/assets/landscape/hero-ink-cyan.svg"
-            alt=""
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35"
-          />
+        {/* VIP Member Card with Pavilion Line-Art */}
+        <section className="fujing-primary-gradient relative overflow-hidden rounded-[24px] border border-white/80 p-5 shadow-hero">
+          <PavilionLandscapeOverlay />
           <div className="relative z-10 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3.5">
               <div className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-white bg-fujing-btn font-inter text-lg font-bold text-white shadow-sm">
@@ -199,12 +198,14 @@ export default function ProfilePage() {
 
         {/* My Orders */}
         <section className="fujing-card p-4">
-          <div className="flex items-center justify-between">
-            <h2 className="font-serif text-base font-semibold text-fujing-text">我的订单</h2>
-            <Link href="/orders" className="inline-flex items-center text-xs text-fujing-btn">
-              全部订单 <ChevronRight className="h-3.5 w-3.5" />
-            </Link>
-          </div>
+          <CloudSectionTitle
+            title="我的订单"
+            rightSlot={
+              <Link href="/orders" className="inline-flex items-center text-xs font-semibold text-fujing-btn">
+                全部订单 <ChevronRight className="h-3.5 w-3.5" />
+              </Link>
+            }
+          />
           <div className="mt-4 grid grid-cols-5 gap-1 text-center">
             {orderShortcuts.map((item) => {
               const Icon = item.icon;

@@ -16,16 +16,17 @@ import {
 import "@xyflow/react/dist/style.css";
 import dagre from "dagre";
 import {
-  ChevronDown,
   ChevronUp,
   Crosshair,
   Maximize2,
   Minimize2,
+  Plus,
   Search,
   Users,
   X
 } from "lucide-react";
 import { MemberShell } from "@/components/layout/MemberShell";
+import { PavilionLandscapeOverlay } from "@/components/shared/OrientalMotifs";
 import { SubPageHeader } from "@/components/shared/SubPageHeader";
 import { getTeamStats } from "@/services/referral";
 import { useDemoStore } from "@/store/useDemoStore";
@@ -93,17 +94,9 @@ function TeamMemberNode({ data }: NodeProps<Node<MemberNodeData>>) {
               onToggleExpand(member.id);
             }}
             aria-label={expanded ? `收起 ${member.name}` : `展开 ${member.name}`}
-            className="inline-flex items-center gap-0.5 rounded-full bg-fujing-surfaceSecondary px-2 py-0.5 font-semibold text-fujing-btn hover:bg-brand-primary/50"
+            className="fujing-btn-gradient flex h-6 w-6 items-center justify-center rounded-full text-white shadow-sm transition active:scale-90"
           >
-            {expanded ? (
-              <>
-                收起 <ChevronUp className="h-3 w-3" />
-              </>
-            ) : (
-              <>
-                展开 <ChevronDown className="h-3 w-3" />
-              </>
-            )}
+            {expanded ? <ChevronUp className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
           </button>
         )}
       </div>
@@ -258,6 +251,8 @@ export default function TeamStructurePage() {
   const [highlightedId, setHighlightedId] = useState<string | null>(null);
   const [selectedMember, setSelectedMember] = useState<TeamMember | null>(null);
   const [fullscreen, setFullscreen] = useState(false);
+  const featuredDirect = teamMembers.find((m) => m.id === "tm-mei") || teamMembers[1];
+  const previewMember = selectedMember || featuredDirect;
 
   const toggleExpand = useCallback((id: string) => {
     setExpandedIds((prev) => {
@@ -318,9 +313,15 @@ export default function TeamStructurePage() {
       />
 
       <div className="space-y-4 px-4 pt-4 lg:px-8">
-        {/* Landscape Header Stats */}
-        <section className="fujing-primary-gradient relative overflow-hidden rounded-[22px] border border-brand-primary p-4 shadow-card">
-          <div className="grid grid-cols-3 divide-x divide-fujing-text/10 text-center">
+        {/* Landscape Header Stats (Full Light Cyan Ink Mountain Banner) */}
+        <section className="relative overflow-hidden rounded-[22px] border border-white/80 p-4 shadow-card">
+          <img
+            src="/assets/landscape/hero-ink-cyan.svg"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+          />
+          <div className="relative z-10 grid grid-cols-3 divide-x divide-fujing-text/10 text-center">
             <div>
               <div className="text-[11px] text-fujing-textSecondary">团队人数</div>
               <div className="mt-1 tabular-nums font-inter text-xl font-bold text-fujing-text">
@@ -380,7 +381,7 @@ export default function TeamStructurePage() {
         {viewMode === "tree" ? (
           <div
             className={`fujing-card overflow-hidden ${
-              fullscreen ? "fixed inset-4 z-50 h-auto" : "h-[460px]"
+              fullscreen ? "fixed inset-4 z-50 h-auto" : "h-[400px]"
             }`}
           >
             {fullscreen && (
@@ -445,6 +446,41 @@ export default function TeamStructurePage() {
           </div>
         )}
       </div>
+
+      {/* Persistent Light Cyan Ink-Wash Selected Member Bar (matching Reference 1) */}
+      {previewMember && !fullscreen && (
+        <div className="mx-auto mt-3 max-w-[1200px] px-4 lg:px-8">
+          <div className="fujing-primary-gradient relative flex items-center justify-between gap-3 overflow-hidden rounded-[22px] border border-white/85 px-4 py-3.5 shadow-card">
+            <PavilionLandscapeOverlay />
+            <div className="relative z-10 flex items-center gap-3 min-w-0">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-white bg-white font-bold text-fujing-btn shadow-sm">
+                {previewMember.name.slice(0, 2).toUpperCase()}
+              </div>
+              <div className="min-w-0">
+                <div className="truncate font-serif text-sm font-bold text-fujing-text">
+                  {previewMember.name}
+                </div>
+                <div className="font-inter text-[11px] text-fujing-textSecondary">
+                  ID {previewMember.memberNo}
+                </div>
+              </div>
+            </div>
+            <div className="relative z-10 text-center">
+              <div className="text-[10px] text-fujing-textSecondary">本月个人销售</div>
+              <div className="tabular-nums font-inter text-sm font-bold text-fujing-text">
+                {formatRMCompact(previewMember.personalSalesSen)}
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setSelectedMember(previewMember)}
+              className="fujing-btn-gradient relative z-10 shrink-0 rounded-full px-4 py-2 text-xs font-semibold text-white shadow-sm active:scale-95"
+            >
+              查看成员
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Member Detail Bottom Sheet */}
       {selectedMember && (
