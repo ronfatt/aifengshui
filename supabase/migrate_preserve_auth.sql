@@ -403,6 +403,6 @@ insert into public.catalog_items (
   slug, sku, title, item_type, category, price_sen, member_price_sen, commission_base_sen,
   is_commissionable, counts_toward_pool, counts_toward_p3_upgrade, is_initial_package, grants_agent_tier, stock_qty
 ) values
-  ('package-p1-50000', 'PKG-P1-50K', 'Package 1 · 战略总代批发配套 (RM 50,000)', 'package', 'bulk_package', 5000000, 5000000, 5000000, true, false, false, true, 'p1_50000', 999),
-  ('package-p2-20000', 'PKG-P2-20K', 'Package 2 · 核心经销批发配套 (RM 20,000)', 'package', 'bulk_package', 2000000, 2000000, 2000000, true, false, false, true, 'p2_20000', 999)
+  ('package-p1-50000', 'PKG-P1-50K', '易玺尊享总代批发配套 · IMPERIAL SEAL (RM 50,000)', 'package', 'bulk_package', 5000000, 5000000, 5000000, true, false, false, true, 'p1_50000', 999),
+  ('package-p2-20000', 'PKG-P2-20K', '金印合伙人批发配套 · GOLD SEAL (RM 20,000)', 'package', 'bulk_package', 2000000, 2000000, 2000000, true, false, false, true, 'p2_20000', 999)
 on conflict (slug) do nothing;

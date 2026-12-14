@@ -81,7 +81,7 @@ export default function CommissionsPage() {
             </div>
           </div>
           <p className="mt-3 text-[11px] text-fujing-textSecondary">
-            V2 制度：直推+级差封顶 20%（P3 5% / P2 10% / P1 20%）· 平级培育奖（下级佣金 10%，P2 1% 剩 1% 上移，P1 2% 封顶）· 14天防退款冷静期。
+            易玺玉印 V2 制度：直推+级差封顶 20%（青玉合伙人 5% / 金印合伙人 10% / 易玺尊享总代 20%）· 平级培育奖（下级佣金 10%，金印 1% 剩 1% 上移，易玺总代 2% 封顶）· 14天防退款冷静期。
           </p>
         </section>
 

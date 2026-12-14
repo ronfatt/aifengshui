@@ -446,19 +446,19 @@ export default function AdminDashboardPage() {
               </h2>
               <div className="grid gap-3 sm:grid-cols-3">
                 <div className="rounded-2xl bg-fujing-surfaceSecondary p-3.5">
-                  <div className="font-bold text-fujing-text">Package 3 · RM 9,800</div>
+                  <div className="font-bold text-fujing-text">青玉合伙人（JADE PARTNER）· RM 9,800</div>
                   <div className="mt-1 text-fujing-textSecondary">
                     6 个月滚动累计（自购+直推）达标 · 5% 佣金 · 无平级奖 · 无分红池
                   </div>
                 </div>
                 <div className="rounded-2xl bg-fujing-surfaceSecondary p-3.5">
-                  <div className="font-bold text-fujing-text">Package 2 · RM 20,000</div>
+                  <div className="font-bold text-fujing-text">金印合伙人（GOLD SEAL）· RM 20,000</div>
                   <div className="mt-1 text-fujing-textSecondary">
                     整套重买（不补差价）· 10% 佣金 + 1% 平级奖（剩 1% 上移）· 自然年业绩 ≥ RM 60,000 进 5% 分红池
                   </div>
                 </div>
                 <div className="rounded-2xl border border-fujing-gold/50 bg-fujing-goldLight/60 p-3.5">
-                  <div className="font-bold text-fujing-text">Package 1 · RM 50,000</div>
+                  <div className="font-bold text-fujing-text">易玺尊享总代（IMPERIAL SEAL）· RM 50,000</div>
                   <div className="mt-1 text-fujing-textSecondary">
                     整套重买（不补差价）· 20% 佣金 + 2% 平级池（含上移承接）· 自然年业绩 ≥ RM 60,000 进 5% 分红池
                   </div>

@@ -32,7 +32,7 @@ export function V2PoolAndPlanCard({
             </h3>
           </div>
           <span className="rounded-full bg-fujing-goldLight px-2.5 py-0.5 text-[10px] font-bold text-fujing-warning">
-            P1 / P2 专属 · 自然年
+            金印 / 易玺总代专属 · 自然年
           </span>
         </div>
 

@@ -16,10 +16,10 @@ export const V2_TIER_CONFIG: Record<AgentTier, V2TierConfig> = {
   member: {
     id: "member",
     rank: 0,
-    label: "普通会员",
-    shortLabel: "Member (0%)",
+    label: "青云会员",
+    shortLabel: "青云会员 (0%)",
     packagePriceSen: 0,
-    upgradeRule: "6 个月滚动累计自购 + 直推销售满 RM 9,800 自动升级 P3",
+    upgradeRule: "6 个月滚动累计自购 + 直推销售满 RM 9,800 自动升级青玉合伙人",
     commissionRateBps: 0,
     peerBonusBps: 0,
     poolEligible: false
@@ -27,8 +27,8 @@ export const V2_TIER_CONFIG: Record<AgentTier, V2TierConfig> = {
   p3_9800: {
     id: "p3_9800",
     rank: 1,
-    label: "Package 3 · 进阶代理",
-    shortLabel: "P3 (5%)",
+    label: "青玉合伙人 · JADE PARTNER",
+    shortLabel: "青玉合伙人 (5%)",
     packagePriceSen: 980_000,
     upgradeRule: "6 个月滚动累计满 RM 9,800 · 享 5% 佣金（无平级奖）",
     commissionRateBps: 500,
@@ -38,8 +38,8 @@ export const V2_TIER_CONFIG: Record<AgentTier, V2TierConfig> = {
   p2_20000: {
     id: "p2_20000",
     rank: 2,
-    label: "Package 2 · 核心经销",
-    shortLabel: "P2 (10%)",
+    label: "金印合伙人 · GOLD SEAL",
+    shortLabel: "金印合伙人 (10%)",
     packagePriceSen: 2_000_000,
     upgradeRule: "整套重买 RM 20,000（不补差价）· 10% 佣金 + 1% 平级（剩 1% 上移）+ 5% 分红池资格",
     commissionRateBps: 1000,
@@ -49,8 +49,8 @@ export const V2_TIER_CONFIG: Record<AgentTier, V2TierConfig> = {
   p1_50000: {
     id: "p1_50000",
     rank: 3,
-    label: "Package 1 · 战略总代",
-    shortLabel: "P1 (20%)",
+    label: "易玺尊享总代 · IMPERIAL SEAL",
+    shortLabel: "易玺尊享总代 (20%)",
     packagePriceSen: 5_000_000,
     upgradeRule: "整套重买 RM 50,000（不补差价）· 20% 佣金 + 2% 平级池（含上移承接）+ 5% 分红池资格",
     commissionRateBps: 2000,
