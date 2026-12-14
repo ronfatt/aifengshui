@@ -352,3 +352,57 @@ create policy "Members read own commissions" on public.commission_entries for se
 create policy "Members read own withdrawals" on public.withdrawal_requests for select using (auth.uid() = user_id);
 create policy "Members read own enrollments" on public.course_enrollments for select using (auth.uid() = user_id);
 create policy "Members manage own wishes" on public.wishes for all using (auth.uid() = user_id);
+
+-- ============================================================================
+-- Step 7: V2 全局制度参数、年度 5% 分红池表与 P1/P2 代理配套初始化
+-- ============================================================================
+create table if not exists public.system_settings (
+  id integer primary key default 1 check (id = 1),
+  cooling_off_days integer not null default 14,
+  p3_window_days integer not null default 180,
+  p3_threshold_sen integer not null default 980000,
+  pool_min_volume_sen integer not null default 6000000,
+  pool_total_bps integer not null default 500,
+  pool_contribution_bps integer not null default 400,
+  pool_equal_bps integer not null default 100,
+  peer_pool_cap_bps integer not null default 200,
+  p2_peer_bps integer not null default 100,
+  p1_peer_bps integer not null default 200,
+  updated_at timestamptz not null default now()
+);
+insert into public.system_settings (id) values (1) on conflict (id) do nothing;
+
+create table if not exists public.annual_pool_periods (
+  id uuid primary key default gen_random_uuid(),
+  year integer not null unique,
+  net_revenue_sen bigint not null default 0,
+  pool_5pct_sen bigint not null default 0,
+  contribution_4pct_sen bigint not null default 0,
+  equal_1pct_sen bigint not null default 0,
+  qualified_member_count integer not null default 0,
+  status text not null default 'open' check (status in ('open', 'calculated', 'approved', 'paid')),
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.annual_pool_allocations (
+  id uuid primary key default gen_random_uuid(),
+  period_id uuid not null references public.annual_pool_periods(id) on delete cascade,
+  user_id uuid not null references public.profiles(id) on delete cascade,
+  agent_tier text not null check (agent_tier in ('p2_20000', 'p1_50000')),
+  qualified_volume_sen bigint not null default 0,
+  contribution_ratio numeric(12, 8) not null default 0,
+  share_4pct_sen bigint not null default 0,
+  share_1pct_sen bigint not null default 0,
+  total_payout_sen bigint not null default 0,
+  created_at timestamptz not null default now(),
+  unique (period_id, user_id)
+);
+
+-- Seed Official V2 Bulk Packages (P1 RM 50,000 & P2 RM 20,000 — initial package excluded from 60k pool)
+insert into public.catalog_items (
+  slug, sku, title, item_type, category, price_sen, member_price_sen, commission_base_sen,
+  is_commissionable, counts_toward_pool, counts_toward_p3_upgrade, is_initial_package, grants_agent_tier, stock_qty
+) values
+  ('package-p1-50000', 'PKG-P1-50K', 'Package 1 · 战略总代批发配套 (RM 50,000)', 'package', 'bulk_package', 5000000, 5000000, 5000000, true, false, false, true, 'p1_50000', 999),
+  ('package-p2-20000', 'PKG-P2-20K', 'Package 2 · 核心经销批发配套 (RM 20,000)', 'package', 'bulk_package', 2000000, 2000000, 2000000, true, false, false, true, 'p2_20000', 999)
+on conflict (slug) do nothing;

@@ -4,6 +4,7 @@ import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { BRAND_CONFIG } from "@/config/brand";
+import { getBrowserSupabaseClient, isSupabaseConfigured } from "@/lib/supabase/client";
 import { useDemoStore } from "@/store/useDemoStore";
 
 function RegisterInner() {
@@ -26,7 +27,7 @@ function RegisterInner() {
     if (ref) setSponsorCode(ref.toUpperCase());
   }, [params]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
     if (password !== confirmPassword) {
@@ -37,6 +38,28 @@ function RegisterInner() {
       setError("请先同意用户条款与隐私政策。");
       return;
     }
+
+    const supabase = getBrowserSupabaseClient();
+    if (supabase && isSupabaseConfigured) {
+      const { error: signUpErr } = await supabase.auth.signUp({
+        email: email.trim(),
+        password,
+        options: {
+          data: {
+            full_name: name.trim() || "新会员",
+            phone: phone.trim(),
+            sponsor_code: sponsorCode.trim().toUpperCase() || null
+          }
+        }
+      });
+      if (signUpErr) {
+        setError(signUpErr.message);
+        return;
+      }
+      router.push("/onboarding");
+      return;
+    }
+
     const res = registerDemo({
       name: name || "新会员",
       displayName: displayName || name || "新会员",

@@ -81,7 +81,7 @@ export default function CommissionsPage() {
             </div>
           </div>
           <p className="mt-3 text-[11px] text-fujing-textSecondary">
-            * Phase 1 展示静态示范记录，正式佣金制度待确认后于 Phase 3 启用。
+            V2 制度：直推+级差封顶 20%（P3 5% / P2 10% / P1 20%）· 平级培育奖（下级佣金 10%，P2 1% 剩 1% 上移，P1 2% 封顶）· 14天防退款冷静期。
           </p>
         </section>
 

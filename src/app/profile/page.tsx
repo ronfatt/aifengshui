@@ -24,6 +24,7 @@ import {
   Wallet
 } from "lucide-react";
 import { MemberShell } from "@/components/layout/MemberShell";
+import { getBrowserSupabaseClient } from "@/lib/supabase/client";
 import { useDemoStore } from "@/store/useDemoStore";
 import { formatRM } from "@/utils/format";
 
@@ -251,7 +252,10 @@ export default function ProfilePage() {
 
           <Link
             href="/login"
-            onClick={() => logoutDemo()}
+            onClick={() => {
+              getBrowserSupabaseClient()?.auth.signOut().catch(() => {});
+              logoutDemo();
+            }}
             className="flex min-h-[52px] items-center justify-between px-4 py-3 text-sm font-medium text-fujing-danger hover:bg-fujing-danger/5"
           >
             <span className="flex items-center gap-3">

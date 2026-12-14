@@ -437,6 +437,41 @@ export default function AdminDashboardPage() {
           </div>
         )}
 
+        {/* 11. V2 Commission & Annual 5% Pool Plan */}
+        {activeMod === "commission-plans" && (
+          <div className="space-y-4">
+            <div className="fujing-card space-y-3 p-5 text-xs">
+              <h2 className="font-serif text-base font-bold text-fujing-text">
+                新版 V2 正式分润与年度 5% 分红池制度（已锁定参数）
+              </h2>
+              <div className="grid gap-3 sm:grid-cols-3">
+                <div className="rounded-2xl bg-fujing-surfaceSecondary p-3.5">
+                  <div className="font-bold text-fujing-text">Package 3 · RM 9,800</div>
+                  <div className="mt-1 text-fujing-textSecondary">
+                    6 个月滚动累计（自购+直推）达标 · 5% 佣金 · 无平级奖 · 无分红池
+                  </div>
+                </div>
+                <div className="rounded-2xl bg-fujing-surfaceSecondary p-3.5">
+                  <div className="font-bold text-fujing-text">Package 2 · RM 20,000</div>
+                  <div className="mt-1 text-fujing-textSecondary">
+                    整套重买（不补差价）· 10% 佣金 + 1% 平级奖（剩 1% 上移）· 自然年业绩 ≥ RM 60,000 进 5% 分红池
+                  </div>
+                </div>
+                <div className="rounded-2xl border border-fujing-gold/50 bg-fujing-goldLight/60 p-3.5">
+                  <div className="font-bold text-fujing-text">Package 1 · RM 50,000</div>
+                  <div className="mt-1 text-fujing-textSecondary">
+                    整套重买（不补差价）· 20% 佣金 + 2% 平级池（含上移承接）· 自然年业绩 ≥ RM 60,000 进 5% 分红池
+                  </div>
+                </div>
+              </div>
+              <div className="rounded-2xl border border-brand-primary/50 bg-brand-light/40 p-3.5 text-fujing-text">
+                <strong>年度 5% 公司净营收分红池（自然年 1月1日–12月31日）：</strong>
+                首购配套不计入 RM 60,000；入池后 <strong>4% 按个人贡献占比分配</strong>，<strong>1% 由所有入池者平分</strong>。单笔订单总拨比严格封顶 <strong>22%</strong>（20% 直推级差 + 2% 平级池），设 14 天冷静期。
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* Remaining Reserved Phase 2-5 Admin Modules */}
         {![
           "dashboard",
@@ -448,6 +483,7 @@ export default function AdminDashboardPage() {
           "team",
           "orders",
           "bookings",
+          "commission-plans",
           "commission-settlements",
           "wallet-ledger"
         ].includes(activeMod) && (

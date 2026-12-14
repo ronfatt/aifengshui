@@ -10,6 +10,7 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.109.0",
     "@tanstack/react-query": "^5.66.0",
     "@xyflow/react": "^12.4.4",
     "clsx": "^2.1.1",

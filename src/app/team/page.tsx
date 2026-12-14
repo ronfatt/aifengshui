@@ -25,6 +25,7 @@ import {
 import { MemberShell } from "@/components/layout/MemberShell";
 import { AnimatedAmount } from "@/components/shared/AnimatedAmount";
 import { PillSelect } from "@/components/shared/PillSelect";
+import { V2PoolAndPlanCard } from "@/components/shared/V2PlanSummaryCard";
 import { getTeamStats } from "@/services/referral";
 import { useDemoStore } from "@/store/useDemoStore";
 import { formatRM, formatRMCompact } from "@/utils/format";
@@ -219,6 +220,9 @@ export default function TeamPage() {
             </div>
           </div>
         </section>
+
+        {/* V2 Annual 5% Revenue Pool & Differential + Peer Roll-Up Summary */}
+        <V2PoolAndPlanCard />
 
         {/* Sales Trend Area Chart */}
         <section className="fujing-card p-4 sm:p-5">
