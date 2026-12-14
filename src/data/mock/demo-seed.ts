@@ -9,6 +9,7 @@ import type {
   MemberProfile,
   NotificationItem,
   Order,
+  PointsGiftItem,
   Product,
   PromotionMaterial,
   ShippingAddress,
@@ -36,9 +37,72 @@ export const INITIAL_MEMBER: MemberProfile = {
   birthDate: "1990-08-18",
   birthTime: "09:30",
   birthPlace: "Kuala Lumpur, Malaysia",
-  points: 1280,
+  points: 3680,
   couponsCount: 3
 };
+
+export const INITIAL_POINTS_GIFTS: PointsGiftItem[] = [
+  {
+    id: "gift-1",
+    name: "商城 RM 20 满减礼券",
+    subtitle: "全场满 RM 150 可用 · 自动发放到账",
+    pointsCost: 300,
+    stock: 99,
+    image: "/assets/brand/logo.jpg",
+    badge: "人气推荐",
+    giftType: "电子礼券"
+  },
+  {
+    id: "gift-2",
+    name: "易玺定制丝绸手串锦囊",
+    subtitle: "浅青云纹绒布 · 居家随身收纳玉石",
+    pointsCost: 480,
+    stock: 60,
+    image: "/assets/products/jade-bracelet.jpg",
+    badge: "限量周边",
+    giftType: "实体赠品"
+  },
+  {
+    id: "gift-3",
+    name: "老山檀便携随身香管",
+    subtitle: "15 支装天然老山檀 · 差旅静心好物",
+    pointsCost: 680,
+    stock: 45,
+    image: "/assets/products/sandalwood-box.jpg",
+    badge: "香道精选",
+    giftType: "实体赠品"
+  },
+  {
+    id: "gift-4",
+    name: "迷你白水晶消磁晶瓶",
+    subtitle: "天然白水晶碎石 · 手串日常净场必备",
+    pointsCost: 880,
+    stock: 35,
+    image: "/assets/products/clear-quartz.jpg",
+    badge: "实用好礼",
+    giftType: "实体赠品"
+  },
+  {
+    id: "gift-5",
+    name: "学院课程 RM 50 抵扣券",
+    subtitle: "适用于任意线下实体课或直播精修课",
+    pointsCost: 1200,
+    stock: 50,
+    image: "/assets/courses/home-fengshui-cover.jpg",
+    badge: "学习礼遇",
+    giftType: "电子礼券"
+  },
+  {
+    id: "gift-6",
+    name: "易玺限量鎏金书签礼盒",
+    subtitle: "黄铜精雕东方云纹 · 附品牌礼盒包装",
+    pointsCost: 1500,
+    stock: 20,
+    image: "/assets/products/brass-gourd.jpg",
+    badge: "尊享藏品",
+    giftType: "实体赠品"
+  }
+];
 
 export const INITIAL_ADDRESSES: ShippingAddress[] = [
   {

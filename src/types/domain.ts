@@ -42,7 +42,29 @@ export type TeamMember = {
   totalSubCount: number;
 };
 
-export type ProductCategory = "精选" | "手串" | "摆件" | "香道" | "水晶" | "书籍" | "其他";
+export type ProductCategory = "精选" | "福气赠品" | "手串" | "摆件" | "香道" | "水晶" | "书籍" | "其他";
+
+export type PointsGiftItem = {
+  id: string;
+  name: string;
+  subtitle: string;
+  pointsCost: number;
+  stock: number;
+  image: string;
+  badge: string;
+  giftType: "实体赠品" | "电子礼券";
+};
+
+export type GiftRedemption = {
+  id: string;
+  redeemCode: string;
+  giftId: string;
+  giftName: string;
+  pointsSpent: number;
+  giftType: "实体赠品" | "电子礼券";
+  status: "已兑换" | "待发货";
+  redeemedAt: string;
+};
 
 export type Product = {
   id: string;

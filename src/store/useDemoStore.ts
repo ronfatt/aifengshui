@@ -17,6 +17,7 @@ import {
   INITIAL_MEMBER,
   INITIAL_NOTIFICATIONS,
   INITIAL_ORDERS,
+  INITIAL_POINTS_GIFTS,
   INITIAL_PRODUCTS,
   INITIAL_PROMO_MATERIALS,
   INITIAL_TEAM_MEMBERS,
@@ -35,10 +36,12 @@ import type {
   Course,
   DemoIdentityPreset,
   EnrolledCourse,
+  GiftRedemption,
   MemberProfile,
   NotificationItem,
   Order,
   OrderStatus,
+  PointsGiftItem,
   Product,
   PromotionMaterial,
   ShippingAddress,
@@ -74,6 +77,8 @@ type DemoState = {
 
   // Domain Collections
   products: Product[];
+  pointsGifts: PointsGiftItem[];
+  giftRedemptions: GiftRedemption[];
   courses: Course[];
   enrolledCourses: EnrolledCourse[];
   consultants: Consultant[];
@@ -121,7 +126,8 @@ type DemoState = {
   addWish: (content: string, category: WishItem["category"]) => void;
   claimDailyBlessing: () => { ok: boolean; message: string };
 
-  // Shop & Cart & Checkout
+  // Shop & Cart & Checkout & Points Gift Redemption
+  redeemPointsGift: (giftId: string) => { ok: boolean; redeemCode?: string; error?: string };
   toggleFavoriteProduct: (productId: string) => void;
   addToCart: (productId: string, quantity?: number, spec?: string) => void;
   updateCartQuantity: (productId: string, spec: string, delta: number) => void;
@@ -203,6 +209,8 @@ function getInitialSnapshot() {
     checkInStreak: 3,
     lastBlessingDate: null as string | null,
     products: INITIAL_PRODUCTS.map((p) => ({ ...p })),
+    pointsGifts: INITIAL_POINTS_GIFTS.map((g) => ({ ...g })),
+    giftRedemptions: [] as GiftRedemption[],
     courses: INITIAL_COURSES.map((c) => ({ ...c })),
     enrolledCourses: INITIAL_ENROLLED_COURSES.map((e) => ({ ...e })),
     consultants: INITIAL_CONSULTANTS.map((c) => ({ ...c })),
@@ -417,6 +425,59 @@ export const useDemoStore = create<DemoState>()(
         }));
         get().showToast("已领取今日财神祝福卡，附赠 +10 福气值");
         return { ok: true, message: "喜迎今日祝福卡！福气值 +10" };
+      },
+
+      redeemPointsGift: (giftId) => {
+        const state = get();
+        const gift = state.pointsGifts.find((g) => g.id === giftId);
+        if (!gift) return { ok: false, error: "找不到该赠品。" };
+        if (gift.stock <= 0) return { ok: false, error: "该赠品已兑完。" };
+        if (state.member.points < gift.pointsCost) {
+          return {
+            ok: false,
+            error: `福气值不足，还差 ${(gift.pointsCost - state.member.points).toLocaleString()} 福气值。`
+          };
+        }
+
+        const now = new Date();
+        const redeemCode = `GIFT-${getMalaysiaDateKey(now).replace(/-/g, "")}-${Math.floor(100 + Math.random() * 899)}`;
+        const entry: GiftRedemption = {
+          id: `gr-${Date.now()}`,
+          redeemCode,
+          giftId: gift.id,
+          giftName: gift.name,
+          pointsSpent: gift.pointsCost,
+          giftType: gift.giftType,
+          status: gift.giftType === "电子礼券" ? "已兑换" : "待发货",
+          redeemedAt: `${getMalaysiaDateKey(now)} ${now.toTimeString().slice(0, 5)}`
+        };
+
+        set((s) => ({
+          member: {
+            ...s.member,
+            points: s.member.points - gift.pointsCost,
+            couponsCount:
+              gift.giftType === "电子礼券" ? s.member.couponsCount + 1 : s.member.couponsCount
+          },
+          pointsGifts: s.pointsGifts.map((g) =>
+            g.id === giftId ? { ...g, stock: Math.max(0, g.stock - 1) } : g
+          ),
+          giftRedemptions: [entry, ...s.giftRedemptions],
+          notifications: [
+            {
+              id: `nt-${Date.now()}`,
+              category: "活动通知",
+              title: `福气赠品兑换成功 · ${gift.name}`,
+              body: `已消耗 ${gift.pointsCost.toLocaleString()} 福气值，兑换码：${redeemCode}。`,
+              href: "/shop",
+              read: false,
+              createdAt: entry.redeemedAt
+            },
+            ...s.notifications
+          ]
+        }));
+        get().showToast(`兑换成功！消耗 ${gift.pointsCost.toLocaleString()} 福气值`);
+        return { ok: true, redeemCode };
       },
 
       toggleFavoriteProduct: (productId) => {
@@ -910,7 +971,7 @@ export const useDemoStore = create<DemoState>()(
       }
     }),
     {
-      name: "fujing-demo-store-v3",
+      name: "fujing-demo-store-v4",
       partialize: (state) => {
         const { toast: _t, ...rest } = state;
         void _t;

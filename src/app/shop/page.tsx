@@ -3,17 +3,42 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowUpDown, Heart, Minus, Plus, Search, ShoppingCart, X } from "lucide-react";
+import {
+  ArrowUpDown,
+  CheckCircle2,
+  Coins,
+  Gift,
+  Heart,
+  Minus,
+  Plus,
+  Search,
+  ShoppingCart,
+  X
+} from "lucide-react";
 import { MemberShell } from "@/components/layout/MemberShell";
 import { useDemoStore } from "@/store/useDemoStore";
 import type { Product, ProductCategory } from "@/types/domain";
 import { formatRMCompact } from "@/utils/format";
 
-const CATEGORIES: ProductCategory[] = ["精选", "手串", "摆件", "香道", "水晶", "书籍", "其他"];
+const CATEGORIES: ProductCategory[] = [
+  "精选",
+  "福气赠品",
+  "手串",
+  "摆件",
+  "香道",
+  "水晶",
+  "书籍",
+  "其他"
+];
 
 export default function ShopPage() {
   const router = useRouter();
+  const member = useDemoStore((s) => s.member);
   const products = useDemoStore((s) => s.products);
+  const pointsGifts = useDemoStore((s) => s.pointsGifts);
+  const giftRedemptions = useDemoStore((s) => s.giftRedemptions);
+  const redeemPointsGift = useDemoStore((s) => s.redeemPointsGift);
+  const showToast = useDemoStore((s) => s.showToast);
   const cart = useDemoStore((s) => s.cart);
   const favoriteIds = useDemoStore((s) => s.favoriteProductIds);
   const toggleFavorite = useDemoStore((s) => s.toggleFavoriteProduct);
@@ -120,6 +145,37 @@ export default function ShopPage() {
           </div>
         </Link>
 
+        {/* 福气赠品区 Banner Shortcut */}
+        <button
+          type="button"
+          onClick={() => setActiveCategory("福气赠品")}
+          className="flex w-full items-center justify-between gap-3 rounded-[20px] border border-fujing-gold/50 bg-gradient-to-r from-[#FFF8E8] via-white to-[#E6FBFE] px-4 py-3 text-left shadow-card transition active:scale-[0.99]"
+        >
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-fujing-goldLight text-fujing-warning">
+              <Gift className="h-5 w-5" />
+            </div>
+            <div>
+              <div className="flex items-center gap-1.5 font-serif text-sm font-bold text-fujing-text">
+                福气赠品兑换区
+                <span className="rounded-full bg-fujing-goldLight px-2 py-0.5 text-[10px] font-bold text-fujing-warning">
+                  纯福气值兑换
+                </span>
+              </div>
+              <div className="mt-0.5 text-xs text-fujing-textSecondary">
+                当前可用：
+                <strong className="tabular-nums font-inter text-fujing-btn">
+                  {member.points.toLocaleString()} 福气值
+                </strong>
+                （独立于现金钱包）
+              </div>
+            </div>
+          </div>
+          <span className="shrink-0 rounded-full bg-fujing-btn px-3 py-1.5 text-[11px] font-semibold text-white">
+            去兑换
+          </span>
+        </button>
+
         {/* Category Tabs with right fade mask */}
         <div className="relative">
           <div className="no-scrollbar flex gap-2 overflow-x-auto py-1 pr-6">
@@ -144,8 +200,90 @@ export default function ShopPage() {
           <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-fujing-bg to-transparent" />
         </div>
 
-        {/* 2-Column Mobile Grid */}
-        {filteredProducts.length === 0 ? (
+        {/* 福气赠品区 View OR Standard Product Grid */}
+        {activeCategory === "福气赠品" ? (
+          <section className="space-y-4">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+              {pointsGifts.map((gift) => {
+                const canAfford = member.points >= gift.pointsCost && gift.stock > 0;
+                return (
+                  <div
+                    key={gift.id}
+                    className="fujing-card flex flex-col justify-between overflow-hidden p-2.5"
+                  >
+                    <div>
+                      <div className="relative aspect-square overflow-hidden rounded-2xl bg-fujing-surfaceSecondary">
+                        <img
+                          src={gift.image}
+                          alt={gift.name}
+                          className="h-full w-full object-cover"
+                        />
+                        <span className="absolute left-2 top-2 rounded-full bg-fujing-goldLight/95 px-2 py-0.5 text-[10px] font-bold text-fujing-warning">
+                          {gift.badge}
+                        </span>
+                      </div>
+                      <h3 className="mt-2.5 line-clamp-1 font-serif text-sm font-bold text-fujing-text">
+                        {gift.name}
+                      </h3>
+                      <p className="mt-0.5 line-clamp-2 text-[11px] text-fujing-textMuted">
+                        {gift.subtitle}
+                      </p>
+                    </div>
+
+                    <div className="mt-3 space-y-2">
+                      <div className="flex items-center justify-between">
+                        <span className="inline-flex items-center gap-1 tabular-nums font-inter text-sm font-bold text-fujing-warning">
+                          <Coins className="h-3.5 w-3.5 text-fujing-gold" />
+                          {gift.pointsCost.toLocaleString()} 福气值
+                        </span>
+                        <span className="text-[10px] text-fujing-textMuted">余 {gift.stock}</span>
+                      </div>
+                      <button
+                        type="button"
+                        disabled={!canAfford}
+                        onClick={() => {
+                          const res = redeemPointsGift(gift.id);
+                          if (!res.ok && res.error) showToast(res.error, "error");
+                        }}
+                        className="fujing-btn-gradient w-full rounded-xl py-2 text-xs font-semibold text-white transition active:scale-95 disabled:opacity-45"
+                      >
+                        {gift.stock <= 0 ? "已兑完" : canAfford ? "立即兑换" : "福气值不足"}
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {giftRedemptions.length > 0 && (
+              <div className="fujing-card space-y-2.5 p-4">
+                <h3 className="flex items-center gap-1.5 font-serif text-sm font-bold text-fujing-text">
+                  <CheckCircle2 className="h-4 w-4 text-fujing-success" />
+                  我的福气赠品兑换记录
+                </h3>
+                {giftRedemptions.map((r) => (
+                  <div
+                    key={r.id}
+                    className="flex items-center justify-between rounded-xl bg-fujing-surfaceSecondary px-3 py-2.5 text-xs"
+                  >
+                    <div>
+                      <div className="font-semibold text-fujing-text">{r.giftName}</div>
+                      <div className="font-inter text-[11px] text-fujing-textMuted">
+                        兑换码：{r.redeemCode} · {r.redeemedAt}
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <div className="font-inter font-bold text-fujing-warning">
+                        -{r.pointsSpent.toLocaleString()} 福气值
+                      </div>
+                      <div className="text-[10px] text-fujing-success">{r.status}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
+        ) : filteredProducts.length === 0 ? (
           <div className="fujing-card py-14 text-center">
             <p className="text-sm font-medium text-fujing-textSecondary">未找到匹配的商品</p>
             <button
