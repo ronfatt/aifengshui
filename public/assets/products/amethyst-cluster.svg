@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <linearGradient id="pbg" x1="0" y1="0" x2="400" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F3FCFE"/>
+      <stop offset="100%" stop-color="#D9F4FA"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="100" y1="80" x2="300" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#8F7AC9"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#pbg)"/>
+  <ellipse cx="200" cy="316" rx="112" ry="20" fill="#07384C" fill-opacity="0.08"/>
+  <rect x="92" y="294" width="216" height="24" rx="12" fill="#FFFFFF" fill-opacity="0.88"/>
+  
+  <polygon points="200,104 236,196 226,294 174,294 164,196" fill="#B7A3EA"/>
+  <polygon points="154,158 184,218 176,294 134,294 128,214" fill="#9D85DA"/>
+  <polygon points="246,166 272,224 262,294 224,294 220,218" fill="#CBBDF3"/>
+  <polygon points="200,104 218,196 200,294 182,196" fill="#EDE6FF" fill-opacity="0.55"/>
+
+</svg>

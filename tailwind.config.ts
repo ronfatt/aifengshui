@@ -2,61 +2,53 @@ import type { Config } from "tailwindcss";
 
 const config: Config = {
   content: [
-    "./app/**/*.{js,ts,jsx,tsx,mdx}",
-    "./components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./lib/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/app/**/*.{js,ts,jsx,tsx,mdx}"
   ],
   theme: {
     extend: {
       colors: {
-        obsidian: {
-          DEFAULT: "#050607",
-          deep: "#030405",
-          surface: "#080A0C",
-          elevated: "#0D1012"
+        brand: {
+          primary: "#A5EDF5",
+          light: "#DDF9FC",
+          dark: "#009BB2"
         },
-        charcoal: {
-          DEFAULT: "#13171A",
-          light: "#1A1F24",
-          border: "rgba(255, 255, 255, 0.08)"
-        },
-        ink: "#102F38",
-        jade: {
-          DEFAULT: "#0F5C54",
-          bright: "#1495A0",
-          glow: "rgba(20, 149, 160, 0.25)"
-        },
-        cyan: {
-          DEFAULT: "#04c9db",
-          bright: "#04c9db",
-          glow: "rgba(4, 201, 219, 0.35)",
-          light: "#7DF9FF"
-        },
-        cinnabar: "#1495A0",
-        gold: {
-          DEFAULT: "#C79A54",
-          light: "#E8D4A8",
-          dark: "#8C6527",
-          glow: "rgba(199, 154, 84, 0.28)"
-        },
-        cloud: "#DDEFF2",
-        rice: "#F5FAFA"
-      },
-      boxShadow: {
-        soft: "0 18px 60px rgba(0, 0, 0, 0.35)",
-        "gold-glow": "0 0 25px rgba(199, 154, 84, 0.25)",
-        "jade-glow": "0 0 25px rgba(20, 149, 160, 0.25)",
-        "panel-dark": "0 20px 50px rgba(0, 0, 0, 0.5)",
-        "glass": "0 8px 32px 0 rgba(0, 0, 0, 0.37)"
+        fujing: {
+          bg: "#F3FCFE",
+          surface: "#FFFFFF",
+          surfaceSecondary: "#EAF9FC",
+          text: "#07384C",
+          textSecondary: "#496B79",
+          textMuted: "#627D89",
+          btn: "#006D82",
+          btnHover: "#00576B",
+          gold: "#D6AC61",
+          goldLight: "#FFF2D6",
+          success: "#087B65",
+          warning: "#985C08",
+          danger: "#BC3F45",
+          border: "#D5EDF2"
+        }
       },
       fontFamily: {
-        serif: ["Noto Serif SC", "Songti SC", "SimSun", "serif"],
-        sans: ["Inter", "-apple-system", "BlinkMacSystemFont", "PingFang SC", "Microsoft YaHei", "sans-serif"]
+        sans: ['"Noto Sans SC"', '"Inter"', '"PingFang SC"', '"Microsoft YaHei"', "sans-serif"],
+        serif: ['"Noto Serif SC"', '"Songti SC"', "Georgia", "serif"],
+        calligraphy: ['"Ma Shan Zheng"', '"Noto Serif SC"', "serif"],
+        inter: ['"Inter"', "system-ui", "sans-serif"]
+      },
+      boxShadow: {
+        card: "0 4px 18px rgba(7, 56, 76, 0.06)",
+        hero: "0 10px 30px rgba(0, 155, 178, 0.14)",
+        nav: "0 -4px 20px rgba(7, 56, 76, 0.06)"
+      },
+      borderRadius: {
+        card: "20px",
+        hero: "24px"
       }
-    },
+    }
   },
-  plugins: [],
+  plugins: []
 };
 
 export default config;
-

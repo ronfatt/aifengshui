@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" fill="none" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="900" y2="460" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E6FBFE"/>
+      <stop offset="48%" stop-color="#B6F2FA"/>
+      <stop offset="100%" stop-color="#6DD9EB"/>
+    </linearGradient>
+    <linearGradient id="m1" x1="450" y1="140" x2="450" y2="460" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7BDDEB" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#DDF9FC" stop-opacity="0.1"/>
+    </linearGradient>
+    <linearGradient id="m2" x1="450" y1="210" x2="450" y2="460" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#35B8CF" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#C7F8FC" stop-opacity="0.18"/>
+    </linearGradient>
+    <linearGradient id="mist" x1="0" y1="300" x2="0" y2="460" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#F3FCFE" stop-opacity="0.95"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="460" fill="url(#sky)"/>
+  <circle cx="710" cy="96" r="52" fill="#FFFDF5" fill-opacity="0.68"/>
+  <path d="M0 300C110 230 220 190 340 245C450 295 560 155 695 190C790 215 845 250 900 225V460H0V300Z" fill="url(#m1)"/>
+  <path d="M0 345C150 275 270 305 395 270C520 235 615 290 745 245C820 220 865 255 900 275V460H0V345Z" fill="url(#m2)"/>
+  <!-- Minimalist Oriental Pavilion Silhouette -->
+  <g stroke="#006D82" stroke-opacity="0.28" stroke-width="2" fill="none">
+    <path d="M625 220L652 204L679 220"/>
+    <path d="M632 220H672"/>
+    <path d="M638 220V242M666 220V242M652 220V242"/>
+    <path d="M628 242H676"/>
+  </g>
+  <!-- Pine Silhouette -->
+  <g stroke="#006D82" stroke-opacity="0.24" stroke-width="2.2" stroke-linecap="round">
+    <path d="M108 320C115 292 128 274 148 265"/>
+    <path d="M126 285C110 278 96 280 86 288"/>
+    <path d="M138 272C155 264 170 266 180 274"/>
+  </g>
+  <!-- Soft Auspicious White Clouds -->
+  <g fill="#FFFFFF" fill-opacity="0.68">
+    <path d="M80 120C95 104 128 104 142 118C156 110 182 114 190 128C208 130 212 146 192 148H72C56 146 60 124 80 120Z"/>
+    <path d="M460 90C476 74 510 74 525 88C542 82 566 86 574 100C592 102 595 118 575 120H452C435 118 440 94 460 90Z"/>
+    <path d="M270 340C295 322 335 322 355 338C375 330 408 335 420 352H255C238 350 245 342 270 340Z"/>
+  </g>
+  <rect y="300" width="900" height="160" fill="url(#mist)"/>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <linearGradient id="wbg" x1="0" y1="0" x2="400" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E6FBFE"/>
+      <stop offset="100%" stop-color="#B9F2FA"/>
+    </linearGradient>
+    <radialGradient id="blossom1" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#FFE6EE"/>
+      <stop offset="65%" stop-color="#F7A8C4"/>
+      <stop offset="100%" stop-color="#E57BA1"/>
+    </radialGradient>
+    <radialGradient id="blossom2" cx="45%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#FFF0F5"/>
+      <stop offset="70%" stop-color="#F9B8CE"/>
+      <stop offset="100%" stop-color="#E284A7"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="400" rx="36" fill="url(#wbg)"/>
+  <ellipse cx="200" cy="336" rx="126" ry="26" fill="#7ADCEB" fill-opacity="0.45"/>
+  <ellipse cx="200" cy="330" rx="94" ry="18" fill="#FFFFFF" fill-opacity="0.72"/>
+  <!-- Trunk -->
+  <path d="M188 326C190 278 184 240 162 204L178 196C194 218 200 232 202 246C208 225 224 202 242 188L252 200C226 226 218 265 218 326H188Z" fill="#8C624A"/>
+  <!-- Blossom Canopies -->
+  <circle cx="145" cy="172" r="56" fill="url(#blossom1)"/>
+  <circle cx="252" cy="166" r="54" fill="url(#blossom1)"/>
+  <circle cx="200" cy="128" r="68" fill="url(#blossom2)"/>
+  <circle cx="176" cy="162" r="46" fill="#FFD5E4" fill-opacity="0.82"/>
+  <circle cx="228" cy="154" r="44" fill="#FFD5E4" fill-opacity="0.75"/>
+  <!-- Red Silk Wishing Ribbons -->
+  <g>
+    <rect x="130" y="218" width="12" height="28" rx="4" fill="#D9535F"/>
+    <rect x="133" y="222" width="6" height="18" rx="2" fill="#FFF2D6" fill-opacity="0.6"/>
+    <rect x="250" y="212" width="12" height="30" rx="4" fill="#D9535F"/>
+    <rect x="253" y="216" width="6" height="19" rx="2" fill="#FFF2D6" fill-opacity="0.6"/>
+    <rect x="206" y="196" width="11" height="26" rx="4" fill="#E3656F"/>
+  </g>
+  <!-- Floating Petals -->
+  <ellipse cx="96" cy="252" rx="7" ry="4" transform="rotate(-24 96 252)" fill="#F9B8CE"/>
+  <ellipse cx="308" cy="242" rx="8" ry="4" transform="rotate(28 308 242)" fill="#F7A8C4"/>
+  <ellipse cx="292" cy="112" rx="6" ry="3.5" transform="rotate(-15 292 112)" fill="#FFE6EE"/>
+  <ellipse cx="104" cy="118" rx="6" ry="3.5" transform="rotate(20 104 118)" fill="#FFE6EE"/>
+</svg>

@@ -1,0 +1,24 @@
+{
+  "name": "AI 东方智慧决策系统",
+  "short_name": "AI 东方智慧",
+  "description": "AI Eastern Wisdom Decision System · 探索东方智慧，体验精选好物、专业课程与会员专属服务。",
+  "start_url": "/home",
+  "display": "standalone",
+  "background_color": "#F3FCFE",
+  "theme_color": "#A5EDF5",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

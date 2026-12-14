@@ -1,8 +1,12 @@
+import path from "node:path";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  outputFileTracingRoot: process.cwd(),
-  serverExternalPackages: ["@ziweijs/core"]
+  outputFileTracingRoot: path.join(__dirname),
+  devIndicators: false,
+  images: {
+    unoptimized: true
+  }
 };
 
 export default nextConfig;
